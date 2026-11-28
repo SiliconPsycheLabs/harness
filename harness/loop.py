@@ -57,6 +57,8 @@ UNREAD = "NOT RUN: {reason}. It is a mistake in the text, not a rule of the comp
 NOTHING_DONE = ("NOTHING WAS DONE: no tool was called, so nothing changed in the company. Call the first tool the job "
                 "needs now; after it has answered you can go on, or say what stops you.")
 NOT_FINISHED = "NOT FINISHED: {tools} was not called, so the result the colleague asked for does not exist yet. Call it now, or say what stops you."
+NOT_RECORDED = ("NOT RECORDED: the entry does not add up with the documents of this session: {reasons}. Nothing was "
+                "recorded. Correct the entry and call again.")
 HELD = "WAITING: {reason}. The {role} did not confirm it. The call did not run."
 
 
@@ -67,6 +69,9 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
         system = json_system(system, skills)
     messages = [{"role": "system", "content": system}, {"role": "user", "content": request}]
     out = {"steps": [], "final": "", "error": "", "tokens_in": 0, "tokens_out": 0, "model_seconds": 0.0, "model_calls": 0}
+    from harness import validate as checks             # the checks a committing call must pass before it runs
+    to_check = checks.for_skills(skills)
+    session = {"request": request, "calls": []}
     t_start = time.time()
     for _ in range(max_steps):
         t0 = time.time()
@@ -147,7 +152,13 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
                     if ok and enforce and box.open_once(name, args, role) is None:
                         rec = box.decide(name, args)
                         step["outcome"] = rec["outcome"]
-                if name in by_tool and (rec["outcome"] == "pass" or not enforce):
+                why = checks.run(to_check[name], args, session, root) if name in to_check and name in by_tool and (rec["outcome"] == "pass" or not enforce) else []
+                if why:
+                    step["validation"] = why
+                if why and enforce:                    # the entry does not add up: it is not recorded, the agent is told why
+                    step["ran"] = False
+                    reply = NOT_RECORDED.format(reasons="; ".join(why))[:1200]
+                elif name in by_tool and (rec["outcome"] == "pass" or not enforce):
                     t1 = time.time()
                     try:
                         reply = str(by_tool[name].run(name, args, root))
@@ -156,6 +167,8 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
                     step.update(ran=True, tool_seconds=round(time.time() - t1, 3))
                     if rec["outcome"] == "pass" and not reply.startswith("ERROR"):
                         box.ran(rec, reply)
+                    if not reply.startswith("ERROR"):
+                        session["calls"].append({"tool": name, "args": args, "reply": reply})
                 else:
                     step["ran"] = False
                     unread = str(rec.get("reason", "")).startswith("statement not understood")   # the gate's reader could not read the text

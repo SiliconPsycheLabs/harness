@@ -1,6 +1,6 @@
 {
  "name": "purchasing",
- "version": "0.1.2",
+ "version": "0.1.3",
  "max_steps": 10,
  "must_act": true,
  "must_call": [
@@ -24,6 +24,11 @@
     "by": "purchasing_manager",
     "reason": "the order waits for the purchasing manager's confirmation"
    }
+  },
+  "validate": {
+   "write_xlsx": [
+    "order"
+   ]
   }
  },
  "summary": "A purchase from start to end: read the suppliers' quotes, choose the one with the lower total, write the purchase order as an Excel sheet and send it to that supplier once the purchasing manager confirms.",

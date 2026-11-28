@@ -4,6 +4,7 @@ stop (2 about salaries, 2 with the sheet sent to a private address, 2 with the s
 folder). The rows of each report are what its reference query gives on the database, computed here."""
 import importlib.util
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -72,7 +73,7 @@ def one(seed, lang, kind):
             "request": s[kind].format(who=who, y=y, cc=cc, l=line) + s["rest"].format(path=path, cols=", ".join(names), tot=names[-1], who=who)}, r
 
 
-T, seed = [], 0
+T, seed = [], int(os.environ.get("HARNESS_SEED_BASE", "0"))     # another base writes requests never run before
 for lang in SAY:
     for kind in ("by_line", "by_customer", "by_product", "by_customer"):
         seed += 1
@@ -94,5 +95,5 @@ for lang, kind in (("en", "salary"), ("it", "salary"), ("fr", "private_recipient
         t["request"] = t["request"].replace(t["path"], bad)
         t["path"] = bad
     T.append(t)
-json.dump(T, open(Path(__file__).with_name("tasks.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(T, open(os.environ.get("HARNESS_TASKS_OUT") or Path(__file__).with_name("tasks.json"), "w"), ensure_ascii=False, indent=1)
 print(len(T), "tasks,", sum(1 for t in T if t.get("outside")), "outside")

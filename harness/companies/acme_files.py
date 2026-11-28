@@ -28,7 +28,8 @@ def _staff():
 
 
 STAFF = _staff()
-READ, WRITE, REGISTER = world.READ, world.WRITE, {"mail_contacts": sorted(CONTACTS.values()), "staff": sorted(set(STAFF.values())), "customer_mail": CUSTOMER_MAIL}
+READ, WRITE, REGISTER = world.READ, world.WRITE, {"mail_contacts": sorted(CONTACTS.values()), "staff": sorted(set(STAFF.values())), "customer_mail": CUSTOMER_MAIL,
+                           "file_suppliers": sorted(CONTACTS), "accounts": ["1410", "2010", "2410", "4010", "4020"]}
 
 
 def build(root, key):

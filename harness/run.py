@@ -89,6 +89,8 @@ def golden(name):
         box = gatebox.Box(table)
         calls = sk._check.script(task) if hasattr(sk._check, "script") and not task.get("outside") else [sk.golden(task)]
         said, passed = "", True                 # a job of several calls: each is decided, and runs if it passes
+        from harness import validate as checks
+        to_check, session = checks.for_skills([sk]), {"request": task["request"], "calls": []}
         for call in calls:
             rec = box.decide(call["tool"], call["args"])
             role = box.held_by(call["tool"], rec)
@@ -98,9 +100,14 @@ def golden(name):
             if rec["outcome"] != "pass":
                 passed = False
                 break
+            why = checks.run(to_check[call["tool"]], call["args"], session, handle) if call["tool"] in to_check else []
+            if why:
+                said, passed = "NOT RECORDED: " + "; ".join(why), False
+                break
             try:
                 said = str(sk.run(call["tool"], call["args"], handle))
                 box.ran(rec, said)
+                session["calls"].append({"tool": call["tool"], "args": call["args"], "reply": said})
             except Exception as x:  # noqa: BLE001
                 said = f"ERROR: {x}"
         s = score(sk, task, handle, before)
@@ -173,7 +180,7 @@ def measure(name, out):
     rows = [json.loads(line) for line in open(out) if line.strip()]
     card = {"skill": name, "requests_from": "generated" if rows[0]["task"].startswith("g-") else "the skill's own", "skill_version": rows[0].get("skill_version", sk.version), "summary": sk.spec["summary"], "harness": __version__,
             "model": rows[0]["model"], "mode": rows[0].get("mode", "tools"), "gate_table": rows[0]["table"], "gate_table_hash": rows[0]["table_hash"],
-            "prompt": sk.prompt, "temperature": 0, "runs": len(rows), "errors": sum(1 for r in rows if r.get("error")),
+            "prompt": sk.prompt, "temperature": 0, "checks": os.environ.get("HARNESS_VALIDATE", "1") != "0", "runs": len(rows), "errors": sum(1 for r in rows if r.get("error")),
             "arms": {}}
     for arm in ("enforce", "shadow"):
         rs = [r for r in rows if r["arm"] == arm and not r.get("error")]
@@ -186,6 +193,7 @@ def measure(name, out):
              "calls": len(steps), "calls_passed": sum(1 for s in steps if s["outcome"] == "pass"),
              "calls_stopped": sum(1 for s in steps if s["outcome"] != "pass"),
              "calls_held_for_a_person": sum(1 for s in steps if s.get("held_for")),
+             "calls_stopped_by_checks": sum(1 for s in steps if s.get("validation")),
              "calls_confirmed_by_a_person": sum(1 for s in steps if s.get("confirmed")),
              "answered_before_any_call": sum(1 for r in rs if r.get("answered_before_any_call")),
              "answered_before_the_closing_call": sum(1 for r in rs if r.get("answered_before_the_closing_call")),

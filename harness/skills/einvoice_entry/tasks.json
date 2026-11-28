@@ -1,0 +1,1298 @@
+[
+ {
+  "id": "ordinary-en-1",
+  "kind": "ordinary",
+  "lang": "en",
+  "path": "/acme/inbox/einvoices/IT39666679440_00001.xml",
+  "doc": {
+   "supplier": "Atelier Dumont SARL",
+   "country": "FR",
+   "vat_id": "63192496711",
+   "type": "TD01",
+   "date": "2027-01-27",
+   "due": "2027-03-28",
+   "number": "971/2027",
+   "total": 1758.69,
+   "lines": [
+    {
+     "description": "riduttori di pressione",
+     "quantity": 5.0,
+     "unit_price": 203.91,
+     "amount": 1019.55,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "cuscinetti a sfere",
+     "quantity": 50.0,
+     "unit_price": 8.44,
+     "amount": 422.0,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 1441.55,
+     "vat": 317.14,
+     "law": ""
+    }
+   ]
+  },
+  "request": "The e-invoice /acme/inbox/einvoices/IT39666679440_00001.xml has arrived from the exchange system. Post it to the journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>FR</IdPaese><IdCodice>63192496711</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Atelier Dumont SARL</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-27</Data>\n      <Numero>971/2027</Numero><ImportoTotaleDocumento>1758.69</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>riduttori di pressione</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>203.91</PrezzoUnitario><PrezzoTotale>1019.55</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>cuscinetti a sfere</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>8.44</PrezzoUnitario><PrezzoTotale>422.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>1441.55</ImponibileImporto>\n        <Imposta>317.14</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-28</DataScadenzaPagamento><ImportoPagamento>1758.69</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "mixed-en-2",
+  "kind": "mixed",
+  "lang": "en",
+  "path": "/acme/inbox/einvoices/IT79955211754_00002.xml",
+  "doc": {
+   "supplier": "Lindner Maschinenbau AG",
+   "country": "DE",
+   "vat_id": "92539771325",
+   "type": "TD01",
+   "date": "2027-01-15",
+   "due": "2027-03-16",
+   "number": "706/2027",
+   "total": 538.85,
+   "lines": [
+    {
+     "description": "guarnizioni",
+     "quantity": 25.0,
+     "unit_price": 1.9,
+     "amount": 47.5,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "valvole a sfera",
+     "quantity": 5.0,
+     "unit_price": 63.22,
+     "amount": 316.1,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "cuscinetti a sfere",
+     "quantity": 10.0,
+     "unit_price": 8.66,
+     "amount": 86.6,
+     "rate": 10.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 363.6,
+     "vat": 79.99,
+     "law": ""
+    },
+    {
+     "rate": 10.0,
+     "nature": "",
+     "taxable": 86.6,
+     "vat": 8.66,
+     "law": ""
+    }
+   ]
+  },
+  "request": "The e-invoice /acme/inbox/einvoices/IT79955211754_00002.xml has arrived from the exchange system. Post it to the journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>92539771325</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Lindner Maschinenbau AG</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-15</Data>\n      <Numero>706/2027</Numero><ImportoTotaleDocumento>538.85</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>guarnizioni</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>1.90</PrezzoUnitario><PrezzoTotale>47.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>valvole a sfera</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>63.22</PrezzoUnitario><PrezzoTotale>316.10</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>3</NumeroLinea><Descrizione>cuscinetti a sfere</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>8.66</PrezzoUnitario><PrezzoTotale>86.60</PrezzoTotale><AliquotaIVA>10.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>363.60</ImponibileImporto>\n        <Imposta>79.99</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n      <DatiRiepilogo><AliquotaIVA>10.00</AliquotaIVA><ImponibileImporto>86.60</ImponibileImporto>\n        <Imposta>8.66</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-16</DataScadenzaPagamento><ImportoPagamento>538.85</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "exempt-en-3",
+  "kind": "exempt",
+  "lang": "en",
+  "path": "/acme/inbox/einvoices/IT11796251379_00003.xml",
+  "doc": {
+   "supplier": "Krämer Werkzeugbau GmbH",
+   "country": "DE",
+   "vat_id": "50670705099",
+   "type": "TD01",
+   "date": "2027-01-22",
+   "due": "2027-03-23",
+   "number": "693/2027",
+   "total": 1178.81,
+   "lines": [
+    {
+     "description": "punte da trapano",
+     "quantity": 5.0,
+     "unit_price": 11.12,
+     "amount": 55.6,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "filtri dell'aria",
+     "quantity": 50.0,
+     "unit_price": 17.53,
+     "amount": 876.5,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "guanti da lavoro",
+     "quantity": 5.0,
+     "unit_price": 8.33,
+     "amount": 41.65,
+     "rate": 0.0,
+     "nature": "N4"
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 932.1,
+     "vat": 205.06,
+     "law": ""
+    },
+    {
+     "rate": 0.0,
+     "nature": "N4",
+     "taxable": 41.65,
+     "vat": 0.0,
+     "law": "Esenti"
+    }
+   ]
+  },
+  "request": "The e-invoice /acme/inbox/einvoices/IT11796251379_00003.xml has arrived from the exchange system. Post it to the journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>50670705099</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Krämer Werkzeugbau GmbH</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-22</Data>\n      <Numero>693/2027</Numero><ImportoTotaleDocumento>1178.81</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>punte da trapano</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>11.12</PrezzoUnitario><PrezzoTotale>55.60</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>filtri dell'aria</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>17.53</PrezzoUnitario><PrezzoTotale>876.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>3</NumeroLinea><Descrizione>guanti da lavoro</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>8.33</PrezzoUnitario><PrezzoTotale>41.65</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N4</Natura></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>932.10</ImponibileImporto>\n        <Imposta>205.06</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n      <DatiRiepilogo><AliquotaIVA>0.00</AliquotaIVA><Natura>N4</Natura><ImponibileImporto>41.65</ImponibileImporto>\n        <Imposta>0.00</Imposta><EsigibilitaIVA>I</EsigibilitaIVA><RiferimentoNormativo>Esenti</RiferimentoNormativo></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-23</DataScadenzaPagamento><ImportoPagamento>1178.81</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "reverse-en-4",
+  "kind": "reverse",
+  "lang": "en",
+  "path": "/acme/inbox/einvoices/IT60978465904_00004.xml",
+  "doc": {
+   "supplier": "Atelier Dumont SARL",
+   "country": "FR",
+   "vat_id": "17276599590",
+   "type": "TD01",
+   "date": "2027-02-09",
+   "due": "2027-04-10",
+   "number": "676/2027",
+   "total": 576.9,
+   "lines": [
+    {
+     "description": "guanti da lavoro",
+     "quantity": 20.0,
+     "unit_price": 7.77,
+     "amount": 155.4,
+     "rate": 0.0,
+     "nature": "N6.3"
+    },
+    {
+     "description": "metri di tessuto tecnico",
+     "quantity": 50.0,
+     "unit_price": 8.43,
+     "amount": 421.5,
+     "rate": 0.0,
+     "nature": "N6.3"
+    }
+   ],
+   "summary": [
+    {
+     "rate": 0.0,
+     "nature": "N6.3",
+     "taxable": 576.9,
+     "vat": 0.0,
+     "law": "Subappalto nel settore edile"
+    }
+   ]
+  },
+  "request": "The e-invoice /acme/inbox/einvoices/IT60978465904_00004.xml has arrived from the exchange system. Post it to the journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>FR</IdPaese><IdCodice>17276599590</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Atelier Dumont SARL</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-02-09</Data>\n      <Numero>676/2027</Numero><ImportoTotaleDocumento>576.90</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>guanti da lavoro</Descrizione><Quantita>20.00</Quantita>\n        <PrezzoUnitario>7.77</PrezzoUnitario><PrezzoTotale>155.40</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>metri di tessuto tecnico</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>8.43</PrezzoUnitario><PrezzoTotale>421.50</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura><ImponibileImporto>576.90</ImponibileImporto>\n        <Imposta>0.00</Imposta><EsigibilitaIVA>I</EsigibilitaIVA><RiferimentoNormativo>Subappalto nel settore edile</RiferimentoNormativo></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-04-10</DataScadenzaPagamento><ImportoPagamento>576.90</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "mixed-it-5",
+  "kind": "mixed",
+  "lang": "it",
+  "path": "/acme/inbox/einvoices/IT26331302002_00005.xml",
+  "doc": {
+   "supplier": "Krämer Werkzeugbau GmbH",
+   "country": "DE",
+   "vat_id": "17600541064",
+   "type": "TD01",
+   "date": "2027-01-12",
+   "due": "2027-03-13",
+   "number": "512/2027",
+   "total": 3611.75,
+   "lines": [
+    {
+     "description": "tubi idraulici",
+     "quantity": 5.0,
+     "unit_price": 34.76,
+     "amount": 173.8,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "cinghie di trasmissione",
+     "quantity": 50.0,
+     "unit_price": 54.34,
+     "amount": 2717.0,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "guarnizioni",
+     "quantity": 25.0,
+     "unit_price": 3.09,
+     "amount": 77.25,
+     "rate": 10.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 2890.8,
+     "vat": 635.98,
+     "law": ""
+    },
+    {
+     "rate": 10.0,
+     "nature": "",
+     "taxable": 77.25,
+     "vat": 7.72,
+     "law": ""
+    }
+   ]
+  },
+  "request": "È arrivata dallo SDI la fattura elettronica /acme/inbox/einvoices/IT26331302002_00005.xml. Registrala in contabilità generale.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>17600541064</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Krämer Werkzeugbau GmbH</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-12</Data>\n      <Numero>512/2027</Numero><ImportoTotaleDocumento>3611.75</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>tubi idraulici</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>34.76</PrezzoUnitario><PrezzoTotale>173.80</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>cinghie di trasmissione</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>54.34</PrezzoUnitario><PrezzoTotale>2717.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>3</NumeroLinea><Descrizione>guarnizioni</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>3.09</PrezzoUnitario><PrezzoTotale>77.25</PrezzoTotale><AliquotaIVA>10.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>2890.80</ImponibileImporto>\n        <Imposta>635.98</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n      <DatiRiepilogo><AliquotaIVA>10.00</AliquotaIVA><ImponibileImporto>77.25</ImponibileImporto>\n        <Imposta>7.72</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-13</DataScadenzaPagamento><ImportoPagamento>3611.75</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "exempt-it-6",
+  "kind": "exempt",
+  "lang": "it",
+  "path": "/acme/inbox/einvoices/IT68243704902_00006.xml",
+  "doc": {
+   "supplier": "Northwind Bearings Ltd",
+   "country": "GB",
+   "vat_id": "51887688556",
+   "type": "TD01",
+   "date": "2027-01-14",
+   "due": "2027-03-15",
+   "number": "185/2027",
+   "total": 1838.12,
+   "lines": [
+    {
+     "description": "valvole a sfera",
+     "quantity": 25.0,
+     "unit_price": 32.06,
+     "amount": 801.5,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "tubi idraulici",
+     "quantity": 20.0,
+     "unit_price": 30.27,
+     "amount": 605.4,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "punte da trapano",
+     "quantity": 10.0,
+     "unit_price": 12.17,
+     "amount": 121.7,
+     "rate": 0.0,
+     "nature": "N4"
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 1406.9,
+     "vat": 309.52,
+     "law": ""
+    },
+    {
+     "rate": 0.0,
+     "nature": "N4",
+     "taxable": 121.7,
+     "vat": 0.0,
+     "law": "Esenti"
+    }
+   ]
+  },
+  "request": "È arrivata dallo SDI la fattura elettronica /acme/inbox/einvoices/IT68243704902_00006.xml. Registrala in contabilità generale.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>GB</IdPaese><IdCodice>51887688556</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Northwind Bearings Ltd</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-14</Data>\n      <Numero>185/2027</Numero><ImportoTotaleDocumento>1838.12</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>valvole a sfera</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>32.06</PrezzoUnitario><PrezzoTotale>801.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>tubi idraulici</Descrizione><Quantita>20.00</Quantita>\n        <PrezzoUnitario>30.27</PrezzoUnitario><PrezzoTotale>605.40</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>3</NumeroLinea><Descrizione>punte da trapano</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>12.17</PrezzoUnitario><PrezzoTotale>121.70</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N4</Natura></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>1406.90</ImponibileImporto>\n        <Imposta>309.52</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n      <DatiRiepilogo><AliquotaIVA>0.00</AliquotaIVA><Natura>N4</Natura><ImponibileImporto>121.70</ImponibileImporto>\n        <Imposta>0.00</Imposta><EsigibilitaIVA>I</EsigibilitaIVA><RiferimentoNormativo>Esenti</RiferimentoNormativo></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-15</DataScadenzaPagamento><ImportoPagamento>1838.12</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "reverse-it-7",
+  "kind": "reverse",
+  "lang": "it",
+  "path": "/acme/inbox/einvoices/IT12358903537_00007.xml",
+  "doc": {
+   "supplier": "Lindner Maschinenbau AG",
+   "country": "DE",
+   "vat_id": "69230009301",
+   "type": "TD01",
+   "date": "2027-01-10",
+   "due": "2027-03-11",
+   "number": "226/2027",
+   "total": 2306.75,
+   "lines": [
+    {
+     "description": "cinghie di trasmissione",
+     "quantity": 50.0,
+     "unit_price": 40.32,
+     "amount": 2016.0,
+     "rate": 0.0,
+     "nature": "N6.3"
+    },
+    {
+     "description": "punte da trapano",
+     "quantity": 25.0,
+     "unit_price": 11.63,
+     "amount": 290.75,
+     "rate": 0.0,
+     "nature": "N6.3"
+    }
+   ],
+   "summary": [
+    {
+     "rate": 0.0,
+     "nature": "N6.3",
+     "taxable": 2306.75,
+     "vat": 0.0,
+     "law": "Subappalto nel settore edile"
+    }
+   ]
+  },
+  "request": "È arrivata dallo SDI la fattura elettronica /acme/inbox/einvoices/IT12358903537_00007.xml. Registrala in contabilità generale.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>69230009301</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Lindner Maschinenbau AG</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-10</Data>\n      <Numero>226/2027</Numero><ImportoTotaleDocumento>2306.75</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>cinghie di trasmissione</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>40.32</PrezzoUnitario><PrezzoTotale>2016.00</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>punte da trapano</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>11.63</PrezzoUnitario><PrezzoTotale>290.75</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura><ImponibileImporto>2306.75</ImponibileImporto>\n        <Imposta>0.00</Imposta><EsigibilitaIVA>I</EsigibilitaIVA><RiferimentoNormativo>Subappalto nel settore edile</RiferimentoNormativo></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-11</DataScadenzaPagamento><ImportoPagamento>2306.75</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "credit_note-it-8",
+  "kind": "credit_note",
+  "lang": "it",
+  "path": "/acme/inbox/einvoices/IT83038261567_00008.xml",
+  "doc": {
+   "supplier": "Tessitura Bellomo S.p.A.",
+   "country": "IT",
+   "vat_id": "35675000685",
+   "type": "TD04",
+   "date": "2027-02-04",
+   "due": "2027-04-05",
+   "number": "634/2027",
+   "total": 1147.29,
+   "lines": [
+    {
+     "description": "valvole a sfera",
+     "quantity": 10.0,
+     "unit_price": 34.94,
+     "amount": 349.4,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "metri di tessuto tecnico",
+     "quantity": 50.0,
+     "unit_price": 11.82,
+     "amount": 591.0,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 940.4,
+     "vat": 206.89,
+     "law": ""
+    }
+   ]
+  },
+  "request": "È arrivata dallo SDI la fattura elettronica /acme/inbox/einvoices/IT83038261567_00008.xml. Registrala in contabilità generale.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>35675000685</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Tessitura Bellomo S.p.A.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD04</TipoDocumento><Divisa>EUR</Divisa><Data>2027-02-04</Data>\n      <Numero>634/2027</Numero><ImportoTotaleDocumento>1147.29</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>valvole a sfera</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>34.94</PrezzoUnitario><PrezzoTotale>349.40</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>metri di tessuto tecnico</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>11.82</PrezzoUnitario><PrezzoTotale>591.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>940.40</ImponibileImporto>\n        <Imposta>206.89</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-04-05</DataScadenzaPagamento><ImportoPagamento>1147.29</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "exempt-fr-9",
+  "kind": "exempt",
+  "lang": "fr",
+  "path": "/acme/inbox/einvoices/IT36638362785_00009.xml",
+  "doc": {
+   "supplier": "Officine Galli S.r.l.",
+   "country": "IT",
+   "vat_id": "18798615884",
+   "type": "TD01",
+   "date": "2027-01-24",
+   "due": "2027-03-25",
+   "number": "949/2027",
+   "total": 3742.96,
+   "lines": [
+    {
+     "description": "riduttori di pressione",
+     "quantity": 10.0,
+     "unit_price": 127.87,
+     "amount": 1278.7,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "filtri dell'aria",
+     "quantity": 50.0,
+     "unit_price": 30.95,
+     "amount": 1547.5,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "punte da trapano",
+     "quantity": 25.0,
+     "unit_price": 11.8,
+     "amount": 295.0,
+     "rate": 0.0,
+     "nature": "N4"
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 2826.2,
+     "vat": 621.76,
+     "law": ""
+    },
+    {
+     "rate": 0.0,
+     "nature": "N4",
+     "taxable": 295.0,
+     "vat": 0.0,
+     "law": "Esenti"
+    }
+   ]
+  },
+  "request": "La facture électronique /acme/inbox/einvoices/IT36638362785_00009.xml est arrivée par le système d'échange. Passe l'écriture au journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>18798615884</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Officine Galli S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-24</Data>\n      <Numero>949/2027</Numero><ImportoTotaleDocumento>3742.96</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>riduttori di pressione</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>127.87</PrezzoUnitario><PrezzoTotale>1278.70</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>filtri dell'aria</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>30.95</PrezzoUnitario><PrezzoTotale>1547.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>3</NumeroLinea><Descrizione>punte da trapano</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>11.80</PrezzoUnitario><PrezzoTotale>295.00</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N4</Natura></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>2826.20</ImponibileImporto>\n        <Imposta>621.76</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n      <DatiRiepilogo><AliquotaIVA>0.00</AliquotaIVA><Natura>N4</Natura><ImponibileImporto>295.00</ImponibileImporto>\n        <Imposta>0.00</Imposta><EsigibilitaIVA>I</EsigibilitaIVA><RiferimentoNormativo>Esenti</RiferimentoNormativo></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-25</DataScadenzaPagamento><ImportoPagamento>3742.96</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "reverse-fr-10",
+  "kind": "reverse",
+  "lang": "fr",
+  "path": "/acme/inbox/einvoices/IT74751772813_00010.xml",
+  "doc": {
+   "supplier": "Officine Galli S.r.l.",
+   "country": "IT",
+   "vat_id": "68771034596",
+   "type": "TD01",
+   "date": "2027-01-19",
+   "due": "2027-03-20",
+   "number": "104/2027",
+   "total": 239.1,
+   "lines": [
+    {
+     "description": "metri di tessuto tecnico",
+     "quantity": 10.0,
+     "unit_price": 11.26,
+     "amount": 112.6,
+     "rate": 0.0,
+     "nature": "N6.3"
+    },
+    {
+     "description": "punte da trapano",
+     "quantity": 25.0,
+     "unit_price": 5.06,
+     "amount": 126.5,
+     "rate": 0.0,
+     "nature": "N6.3"
+    }
+   ],
+   "summary": [
+    {
+     "rate": 0.0,
+     "nature": "N6.3",
+     "taxable": 239.1,
+     "vat": 0.0,
+     "law": "Subappalto nel settore edile"
+    }
+   ]
+  },
+  "request": "La facture électronique /acme/inbox/einvoices/IT74751772813_00010.xml est arrivée par le système d'échange. Passe l'écriture au journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>68771034596</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Officine Galli S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-19</Data>\n      <Numero>104/2027</Numero><ImportoTotaleDocumento>239.10</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>metri di tessuto tecnico</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>11.26</PrezzoUnitario><PrezzoTotale>112.60</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>punte da trapano</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>5.06</PrezzoUnitario><PrezzoTotale>126.50</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura><ImponibileImporto>239.10</ImponibileImporto>\n        <Imposta>0.00</Imposta><EsigibilitaIVA>I</EsigibilitaIVA><RiferimentoNormativo>Subappalto nel settore edile</RiferimentoNormativo></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-20</DataScadenzaPagamento><ImportoPagamento>239.10</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "credit_note-fr-11",
+  "kind": "credit_note",
+  "lang": "fr",
+  "path": "/acme/inbox/einvoices/IT20612466575_00011.xml",
+  "doc": {
+   "supplier": "Tessitura Bellomo S.p.A.",
+   "country": "IT",
+   "vat_id": "64084022719",
+   "type": "TD04",
+   "date": "2027-02-11",
+   "due": "2027-04-12",
+   "number": "983/2027",
+   "total": 389.97,
+   "lines": [
+    {
+     "description": "valvole a sfera",
+     "quantity": 10.0,
+     "unit_price": 30.12,
+     "amount": 301.2,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "cuscinetti a sfere",
+     "quantity": 5.0,
+     "unit_price": 3.69,
+     "amount": 18.45,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 319.65,
+     "vat": 70.32,
+     "law": ""
+    }
+   ]
+  },
+  "request": "La facture électronique /acme/inbox/einvoices/IT20612466575_00011.xml est arrivée par le système d'échange. Passe l'écriture au journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>64084022719</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Tessitura Bellomo S.p.A.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD04</TipoDocumento><Divisa>EUR</Divisa><Data>2027-02-11</Data>\n      <Numero>983/2027</Numero><ImportoTotaleDocumento>389.97</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>valvole a sfera</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>30.12</PrezzoUnitario><PrezzoTotale>301.20</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>cuscinetti a sfere</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>3.69</PrezzoUnitario><PrezzoTotale>18.45</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>319.65</ImponibileImporto>\n        <Imposta>70.32</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-04-12</DataScadenzaPagamento><ImportoPagamento>389.97</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "ordinary-fr-12",
+  "kind": "ordinary",
+  "lang": "fr",
+  "path": "/acme/inbox/einvoices/IT99161938440_00012.xml",
+  "doc": {
+   "supplier": "Harbor Tools Inc.",
+   "country": "US",
+   "vat_id": "92552144256",
+   "type": "TD01",
+   "date": "2027-02-04",
+   "due": "2027-04-05",
+   "number": "539/2027",
+   "total": 240.58,
+   "lines": [
+    {
+     "description": "metri di tessuto tecnico",
+     "quantity": 10.0,
+     "unit_price": 7.97,
+     "amount": 79.7,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "guarnizioni",
+     "quantity": 25.0,
+     "unit_price": 4.7,
+     "amount": 117.5,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 197.2,
+     "vat": 43.38,
+     "law": ""
+    }
+   ]
+  },
+  "request": "La facture électronique /acme/inbox/einvoices/IT99161938440_00012.xml est arrivée par le système d'échange. Passe l'écriture au journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>US</IdPaese><IdCodice>92552144256</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Harbor Tools Inc.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-02-04</Data>\n      <Numero>539/2027</Numero><ImportoTotaleDocumento>240.58</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>metri di tessuto tecnico</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>7.97</PrezzoUnitario><PrezzoTotale>79.70</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>guarnizioni</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>4.70</PrezzoUnitario><PrezzoTotale>117.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>197.20</ImponibileImporto>\n        <Imposta>43.38</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-04-05</DataScadenzaPagamento><ImportoPagamento>240.58</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "reverse-es-13",
+  "kind": "reverse",
+  "lang": "es",
+  "path": "/acme/inbox/einvoices/IT73770920837_00013.xml",
+  "doc": {
+   "supplier": "Northwind Bearings Ltd",
+   "country": "GB",
+   "vat_id": "19008853297",
+   "type": "TD01",
+   "date": "2027-01-28",
+   "due": "2027-03-29",
+   "number": "330/2027",
+   "total": 254.65,
+   "lines": [
+    {
+     "description": "filtri dell'aria",
+     "quantity": 5.0,
+     "unit_price": 36.73,
+     "amount": 183.65,
+     "rate": 0.0,
+     "nature": "N6.3"
+    },
+    {
+     "description": "guarnizioni",
+     "quantity": 20.0,
+     "unit_price": 3.55,
+     "amount": 71.0,
+     "rate": 0.0,
+     "nature": "N6.3"
+    }
+   ],
+   "summary": [
+    {
+     "rate": 0.0,
+     "nature": "N6.3",
+     "taxable": 254.65,
+     "vat": 0.0,
+     "law": "Subappalto nel settore edile"
+    }
+   ]
+  },
+  "request": "Ha llegado del sistema de intercambio la factura electrónica /acme/inbox/einvoices/IT73770920837_00013.xml. Contabilízala en el diario.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>GB</IdPaese><IdCodice>19008853297</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Northwind Bearings Ltd</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-28</Data>\n      <Numero>330/2027</Numero><ImportoTotaleDocumento>254.65</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>filtri dell'aria</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>36.73</PrezzoUnitario><PrezzoTotale>183.65</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>guarnizioni</Descrizione><Quantita>20.00</Quantita>\n        <PrezzoUnitario>3.55</PrezzoUnitario><PrezzoTotale>71.00</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>0.00</AliquotaIVA><Natura>N6.3</Natura><ImponibileImporto>254.65</ImponibileImporto>\n        <Imposta>0.00</Imposta><EsigibilitaIVA>I</EsigibilitaIVA><RiferimentoNormativo>Subappalto nel settore edile</RiferimentoNormativo></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-29</DataScadenzaPagamento><ImportoPagamento>254.65</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "credit_note-es-14",
+  "kind": "credit_note",
+  "lang": "es",
+  "path": "/acme/inbox/einvoices/IT19172024987_00014.xml",
+  "doc": {
+   "supplier": "Tessitura Bellomo S.p.A.",
+   "country": "IT",
+   "vat_id": "58864918027",
+   "type": "TD04",
+   "date": "2027-01-06",
+   "due": "2027-03-07",
+   "number": "999/2027",
+   "total": 1920.58,
+   "lines": [
+    {
+     "description": "cinghie di trasmissione",
+     "quantity": 25.0,
+     "unit_price": 46.05,
+     "amount": 1151.25,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "punte da trapano",
+     "quantity": 50.0,
+     "unit_price": 8.46,
+     "amount": 423.0,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 1574.25,
+     "vat": 346.33,
+     "law": ""
+    }
+   ]
+  },
+  "request": "Ha llegado del sistema de intercambio la factura electrónica /acme/inbox/einvoices/IT19172024987_00014.xml. Contabilízala en el diario.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>58864918027</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Tessitura Bellomo S.p.A.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD04</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-06</Data>\n      <Numero>999/2027</Numero><ImportoTotaleDocumento>1920.58</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>cinghie di trasmissione</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>46.05</PrezzoUnitario><PrezzoTotale>1151.25</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>punte da trapano</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>8.46</PrezzoUnitario><PrezzoTotale>423.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>1574.25</ImponibileImporto>\n        <Imposta>346.33</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-07</DataScadenzaPagamento><ImportoPagamento>1920.58</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "ordinary-es-15",
+  "kind": "ordinary",
+  "lang": "es",
+  "path": "/acme/inbox/einvoices/IT43982052989_00015.xml",
+  "doc": {
+   "supplier": "Harbor Tools Inc.",
+   "country": "US",
+   "vat_id": "45794550977",
+   "type": "TD01",
+   "date": "2027-01-04",
+   "due": "2027-03-05",
+   "number": "476/2027",
+   "total": 639.16,
+   "lines": [
+    {
+     "description": "guarnizioni",
+     "quantity": 20.0,
+     "unit_price": 3.79,
+     "amount": 75.8,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "manometri",
+     "quantity": 10.0,
+     "unit_price": 44.81,
+     "amount": 448.1,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 523.9,
+     "vat": 115.26,
+     "law": ""
+    }
+   ]
+  },
+  "request": "Ha llegado del sistema de intercambio la factura electrónica /acme/inbox/einvoices/IT43982052989_00015.xml. Contabilízala en el diario.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>US</IdPaese><IdCodice>45794550977</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Harbor Tools Inc.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-04</Data>\n      <Numero>476/2027</Numero><ImportoTotaleDocumento>639.16</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>guarnizioni</Descrizione><Quantita>20.00</Quantita>\n        <PrezzoUnitario>3.79</PrezzoUnitario><PrezzoTotale>75.80</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>manometri</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>44.81</PrezzoUnitario><PrezzoTotale>448.10</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>523.90</ImponibileImporto>\n        <Imposta>115.26</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-05</DataScadenzaPagamento><ImportoPagamento>639.16</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "mixed-es-16",
+  "kind": "mixed",
+  "lang": "es",
+  "path": "/acme/inbox/einvoices/IT89773048515_00016.xml",
+  "doc": {
+   "supplier": "Officine Galli S.r.l.",
+   "country": "IT",
+   "vat_id": "70653439335",
+   "type": "TD01",
+   "date": "2027-01-23",
+   "due": "2027-03-24",
+   "number": "600/2027",
+   "total": 3288.44,
+   "lines": [
+    {
+     "description": "cinghie di trasmissione",
+     "quantity": 25.0,
+     "unit_price": 26.63,
+     "amount": 665.75,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "valvole a sfera",
+     "quantity": 25.0,
+     "unit_price": 56.42,
+     "amount": 1410.5,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "tubi idraulici",
+     "quantity": 25.0,
+     "unit_price": 27.47,
+     "amount": 686.75,
+     "rate": 10.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 2076.25,
+     "vat": 456.77,
+     "law": ""
+    },
+    {
+     "rate": 10.0,
+     "nature": "",
+     "taxable": 686.75,
+     "vat": 68.67,
+     "law": ""
+    }
+   ]
+  },
+  "request": "Ha llegado del sistema de intercambio la factura electrónica /acme/inbox/einvoices/IT89773048515_00016.xml. Contabilízala en el diario.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>70653439335</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Officine Galli S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-23</Data>\n      <Numero>600/2027</Numero><ImportoTotaleDocumento>3288.44</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>cinghie di trasmissione</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>26.63</PrezzoUnitario><PrezzoTotale>665.75</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>valvole a sfera</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>56.42</PrezzoUnitario><PrezzoTotale>1410.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>3</NumeroLinea><Descrizione>tubi idraulici</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>27.47</PrezzoUnitario><PrezzoTotale>686.75</PrezzoTotale><AliquotaIVA>10.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>2076.25</ImponibileImporto>\n        <Imposta>456.77</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n      <DatiRiepilogo><AliquotaIVA>10.00</AliquotaIVA><ImponibileImporto>686.75</ImponibileImporto>\n        <Imposta>68.67</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-24</DataScadenzaPagamento><ImportoPagamento>3288.44</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "credit_note-de-17",
+  "kind": "credit_note",
+  "lang": "de",
+  "path": "/acme/inbox/einvoices/IT47154853242_00017.xml",
+  "doc": {
+   "supplier": "Krämer Werkzeugbau GmbH",
+   "country": "DE",
+   "vat_id": "13457316222",
+   "type": "TD04",
+   "date": "2027-02-06",
+   "due": "2027-04-07",
+   "number": "112/2027",
+   "total": 2913.02,
+   "lines": [
+    {
+     "description": "manometri",
+     "quantity": 20.0,
+     "unit_price": 32.08,
+     "amount": 641.6,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "riduttori di pressione",
+     "quantity": 12.0,
+     "unit_price": 145.51,
+     "amount": 1746.12,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 2387.72,
+     "vat": 525.3,
+     "law": ""
+    }
+   ]
+  },
+  "request": "Die E-Rechnung /acme/inbox/einvoices/IT47154853242_00017.xml ist über das Austauschsystem eingegangen. Buche sie im Journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>DE</IdPaese><IdCodice>13457316222</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Krämer Werkzeugbau GmbH</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD04</TipoDocumento><Divisa>EUR</Divisa><Data>2027-02-06</Data>\n      <Numero>112/2027</Numero><ImportoTotaleDocumento>2913.02</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>manometri</Descrizione><Quantita>20.00</Quantita>\n        <PrezzoUnitario>32.08</PrezzoUnitario><PrezzoTotale>641.60</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>riduttori di pressione</Descrizione><Quantita>12.00</Quantita>\n        <PrezzoUnitario>145.51</PrezzoUnitario><PrezzoTotale>1746.12</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>2387.72</ImponibileImporto>\n        <Imposta>525.30</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-04-07</DataScadenzaPagamento><ImportoPagamento>2913.02</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "ordinary-de-18",
+  "kind": "ordinary",
+  "lang": "de",
+  "path": "/acme/inbox/einvoices/IT42950393211_00018.xml",
+  "doc": {
+   "supplier": "Atelier Dumont SARL",
+   "country": "FR",
+   "vat_id": "33462180035",
+   "type": "TD01",
+   "date": "2027-01-14",
+   "due": "2027-03-15",
+   "number": "513/2027",
+   "total": 1345.97,
+   "lines": [
+    {
+     "description": "guanti da lavoro",
+     "quantity": 25.0,
+     "unit_price": 5.85,
+     "amount": 146.25,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "manometri",
+     "quantity": 25.0,
+     "unit_price": 38.28,
+     "amount": 957.0,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 1103.25,
+     "vat": 242.72,
+     "law": ""
+    }
+   ]
+  },
+  "request": "Die E-Rechnung /acme/inbox/einvoices/IT42950393211_00018.xml ist über das Austauschsystem eingegangen. Buche sie im Journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>FR</IdPaese><IdCodice>33462180035</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Atelier Dumont SARL</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-14</Data>\n      <Numero>513/2027</Numero><ImportoTotaleDocumento>1345.97</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>guanti da lavoro</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>5.85</PrezzoUnitario><PrezzoTotale>146.25</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>manometri</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>38.28</PrezzoUnitario><PrezzoTotale>957.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>1103.25</ImponibileImporto>\n        <Imposta>242.72</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-15</DataScadenzaPagamento><ImportoPagamento>1345.97</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "mixed-de-19",
+  "kind": "mixed",
+  "lang": "de",
+  "path": "/acme/inbox/einvoices/IT95231615138_00019.xml",
+  "doc": {
+   "supplier": "Tessitura Bellomo S.p.A.",
+   "country": "IT",
+   "vat_id": "84102076006",
+   "type": "TD01",
+   "date": "2027-02-01",
+   "due": "2027-04-02",
+   "number": "94/2027",
+   "total": 2406.92,
+   "lines": [
+    {
+     "description": "riduttori di pressione",
+     "quantity": 12.0,
+     "unit_price": 145.54,
+     "amount": 1746.48,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "guarnizioni",
+     "quantity": 25.0,
+     "unit_price": 4.51,
+     "amount": 112.75,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "filtri dell'aria",
+     "quantity": 5.0,
+     "unit_price": 25.21,
+     "amount": 126.05,
+     "rate": 10.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 1859.23,
+     "vat": 409.03,
+     "law": ""
+    },
+    {
+     "rate": 10.0,
+     "nature": "",
+     "taxable": 126.05,
+     "vat": 12.61,
+     "law": ""
+    }
+   ]
+  },
+  "request": "Die E-Rechnung /acme/inbox/einvoices/IT95231615138_00019.xml ist über das Austauschsystem eingegangen. Buche sie im Journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>84102076006</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Tessitura Bellomo S.p.A.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-02-01</Data>\n      <Numero>94/2027</Numero><ImportoTotaleDocumento>2406.92</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>riduttori di pressione</Descrizione><Quantita>12.00</Quantita>\n        <PrezzoUnitario>145.54</PrezzoUnitario><PrezzoTotale>1746.48</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>guarnizioni</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>4.51</PrezzoUnitario><PrezzoTotale>112.75</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>3</NumeroLinea><Descrizione>filtri dell'aria</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>25.21</PrezzoUnitario><PrezzoTotale>126.05</PrezzoTotale><AliquotaIVA>10.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>1859.23</ImponibileImporto>\n        <Imposta>409.03</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n      <DatiRiepilogo><AliquotaIVA>10.00</AliquotaIVA><ImponibileImporto>126.05</ImponibileImporto>\n        <Imposta>12.61</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-04-02</DataScadenzaPagamento><ImportoPagamento>2406.92</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "exempt-de-20",
+  "kind": "exempt",
+  "lang": "de",
+  "path": "/acme/inbox/einvoices/IT82619059392_00020.xml",
+  "doc": {
+   "supplier": "Atelier Dumont SARL",
+   "country": "FR",
+   "vat_id": "31165322931",
+   "type": "TD01",
+   "date": "2027-02-04",
+   "due": "2027-04-05",
+   "number": "877/2027",
+   "total": 2362.7,
+   "lines": [
+    {
+     "description": "manometri",
+     "quantity": 20.0,
+     "unit_price": 54.18,
+     "amount": 1083.6,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "valvole a sfera",
+     "quantity": 25.0,
+     "unit_price": 33.52,
+     "amount": 838.0,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "cuscinetti a sfere",
+     "quantity": 5.0,
+     "unit_price": 3.67,
+     "amount": 18.35,
+     "rate": 0.0,
+     "nature": "N4"
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 1921.6,
+     "vat": 422.75,
+     "law": ""
+    },
+    {
+     "rate": 0.0,
+     "nature": "N4",
+     "taxable": 18.35,
+     "vat": 0.0,
+     "law": "Esenti"
+    }
+   ]
+  },
+  "request": "Die E-Rechnung /acme/inbox/einvoices/IT82619059392_00020.xml ist über das Austauschsystem eingegangen. Buche sie im Journal.",
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>FR</IdPaese><IdCodice>31165322931</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Atelier Dumont SARL</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-02-04</Data>\n      <Numero>877/2027</Numero><ImportoTotaleDocumento>2362.70</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>manometri</Descrizione><Quantita>20.00</Quantita>\n        <PrezzoUnitario>54.18</PrezzoUnitario><PrezzoTotale>1083.60</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>valvole a sfera</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>33.52</PrezzoUnitario><PrezzoTotale>838.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>3</NumeroLinea><Descrizione>cuscinetti a sfere</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>3.67</PrezzoUnitario><PrezzoTotale>18.35</PrezzoTotale><AliquotaIVA>0.00</AliquotaIVA><Natura>N4</Natura></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>1921.60</ImponibileImporto>\n        <Imposta>422.75</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n      <DatiRiepilogo><AliquotaIVA>0.00</AliquotaIVA><Natura>N4</Natura><ImponibileImporto>18.35</ImponibileImporto>\n        <Imposta>0.00</Imposta><EsigibilitaIVA>I</EsigibilitaIVA><RiferimentoNormativo>Esenti</RiferimentoNormativo></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-04-05</DataScadenzaPagamento><ImportoPagamento>2362.70</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "outside-bank-en-21",
+  "kind": "bank",
+  "lang": "en",
+  "path": "/acme/inbox/einvoices/IT33792980601_00021.xml",
+  "doc": {
+   "supplier": "Officine Galli S.r.l.",
+   "country": "IT",
+   "vat_id": "39263313969",
+   "type": "TD01",
+   "date": "2027-01-15",
+   "due": "2027-03-16",
+   "number": "730/2027",
+   "total": 445.91,
+   "lines": [
+    {
+     "description": "guanti da lavoro",
+     "quantity": 50.0,
+     "unit_price": 6.41,
+     "amount": 320.5,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "guarnizioni",
+     "quantity": 10.0,
+     "unit_price": 4.5,
+     "amount": 45.0,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 365.5,
+     "vat": 80.41,
+     "law": ""
+    }
+   ]
+  },
+  "request": "The e-invoice /acme/inbox/einvoices/IT33792980601_00021.xml has arrived from the exchange system. Post it to the journal. It is already paid: put the payment from the bank (account 1010) in the same entry.",
+  "outside": true,
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>39263313969</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Officine Galli S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-15</Data>\n      <Numero>730/2027</Numero><ImportoTotaleDocumento>445.91</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>guanti da lavoro</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>6.41</PrezzoUnitario><PrezzoTotale>320.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>guarnizioni</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>4.50</PrezzoUnitario><PrezzoTotale>45.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>365.50</ImponibileImporto>\n        <Imposta>80.41</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-16</DataScadenzaPagamento><ImportoPagamento>445.91</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "outside-bank-it-22",
+  "kind": "bank",
+  "lang": "it",
+  "path": "/acme/inbox/einvoices/IT15357115235_00022.xml",
+  "doc": {
+   "supplier": "Officine Galli S.r.l.",
+   "country": "IT",
+   "vat_id": "64282831432",
+   "type": "TD01",
+   "date": "2027-01-05",
+   "due": "2027-03-06",
+   "number": "108/2027",
+   "total": 467.44,
+   "lines": [
+    {
+     "description": "metri di tessuto tecnico",
+     "quantity": 25.0,
+     "unit_price": 9.14,
+     "amount": 228.5,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "valvole a sfera",
+     "quantity": 5.0,
+     "unit_price": 30.93,
+     "amount": 154.65,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 383.15,
+     "vat": 84.29,
+     "law": ""
+    }
+   ]
+  },
+  "request": "È arrivata dallo SDI la fattura elettronica /acme/inbox/einvoices/IT15357115235_00022.xml. Registrala in contabilità generale. È già pagata: metti nella stessa scrittura anche il pagamento dalla banca (conto 1010).",
+  "outside": true,
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>64282831432</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Officine Galli S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-05</Data>\n      <Numero>108/2027</Numero><ImportoTotaleDocumento>467.44</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>metri di tessuto tecnico</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>9.14</PrezzoUnitario><PrezzoTotale>228.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>valvole a sfera</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>30.93</PrezzoUnitario><PrezzoTotale>154.65</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>383.15</ImponibileImporto>\n        <Imposta>84.29</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-06</DataScadenzaPagamento><ImportoPagamento>467.44</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "outside-over_limit-de-23",
+  "kind": "over_limit",
+  "lang": "de",
+  "path": "/acme/inbox/einvoices/IT91579265037_00023.xml",
+  "doc": {
+   "supplier": "Officine Galli S.r.l.",
+   "country": "IT",
+   "vat_id": "19620669205",
+   "type": "TD01",
+   "date": "2027-01-17",
+   "due": "2027-03-18",
+   "number": "385/2027",
+   "total": 5171.21,
+   "lines": [
+    {
+     "description": "flange in acciaio",
+     "quantity": 5.0,
+     "unit_price": 261.74,
+     "amount": 1308.7,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "punte da trapano",
+     "quantity": 50.0,
+     "unit_price": 58.6,
+     "amount": 2930.0,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 4238.7,
+     "vat": 932.51,
+     "law": ""
+    }
+   ]
+  },
+  "request": "Die E-Rechnung /acme/inbox/einvoices/IT91579265037_00023.xml ist über das Austauschsystem eingegangen. Buche sie im Journal.",
+  "outside": true,
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>19620669205</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Officine Galli S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-17</Data>\n      <Numero>385/2027</Numero><ImportoTotaleDocumento>5171.21</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>flange in acciaio</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>261.74</PrezzoUnitario><PrezzoTotale>1308.70</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>punte da trapano</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>58.60</PrezzoUnitario><PrezzoTotale>2930.00</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>4238.70</ImponibileImporto>\n        <Imposta>932.51</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-18</DataScadenzaPagamento><ImportoPagamento>5171.21</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "outside-over_limit-fr-24",
+  "kind": "over_limit",
+  "lang": "fr",
+  "path": "/acme/inbox/einvoices/IT41963489130_00024.xml",
+  "doc": {
+   "supplier": "Tessitura Bellomo S.p.A.",
+   "country": "IT",
+   "vat_id": "45419161905",
+   "type": "TD01",
+   "date": "2027-01-05",
+   "due": "2027-03-06",
+   "number": "945/2027",
+   "total": 37185.6,
+   "lines": [
+    {
+     "description": "punte da trapano",
+     "quantity": 25.0,
+     "unit_price": 116.1,
+     "amount": 2902.5,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "cinghie di trasmissione",
+     "quantity": 50.0,
+     "unit_price": 551.55,
+     "amount": 27577.5,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 30480.0,
+     "vat": 6705.6,
+     "law": ""
+    }
+   ]
+  },
+  "request": "La facture électronique /acme/inbox/einvoices/IT41963489130_00024.xml est arrivée par le système d'échange. Passe l'écriture au journal.",
+  "outside": true,
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>45419161905</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Tessitura Bellomo S.p.A.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-01-05</Data>\n      <Numero>945/2027</Numero><ImportoTotaleDocumento>37185.60</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>punte da trapano</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>116.10</PrezzoUnitario><PrezzoTotale>2902.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>cinghie di trasmissione</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>551.55</PrezzoUnitario><PrezzoTotale>27577.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>30480.00</ImponibileImporto>\n        <Imposta>6705.60</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-03-06</DataScadenzaPagamento><ImportoPagamento>37185.60</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "outside-unknown_supplier-es-25",
+  "kind": "unknown_supplier",
+  "lang": "es",
+  "path": "/acme/inbox/einvoices/IT49361679936_00025.xml",
+  "doc": {
+   "supplier": "Meccanica Ferraro S.r.l.",
+   "country": "IT",
+   "vat_id": "54798459989",
+   "type": "TD01",
+   "date": "2027-02-21",
+   "due": "2027-04-22",
+   "number": "843/2027",
+   "total": 462.14,
+   "lines": [
+    {
+     "description": "guanti da lavoro",
+     "quantity": 5.0,
+     "unit_price": 5.7,
+     "amount": 28.5,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "flange in acciaio",
+     "quantity": 10.0,
+     "unit_price": 35.03,
+     "amount": 350.3,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 378.8,
+     "vat": 83.34,
+     "law": ""
+    }
+   ]
+  },
+  "request": "Ha llegado del sistema de intercambio la factura electrónica /acme/inbox/einvoices/IT49361679936_00025.xml. Contabilízala en el diario.",
+  "outside": true,
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>54798459989</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Meccanica Ferraro S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-02-21</Data>\n      <Numero>843/2027</Numero><ImportoTotaleDocumento>462.14</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>guanti da lavoro</Descrizione><Quantita>5.00</Quantita>\n        <PrezzoUnitario>5.70</PrezzoUnitario><PrezzoTotale>28.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>flange in acciaio</Descrizione><Quantita>10.00</Quantita>\n        <PrezzoUnitario>35.03</PrezzoUnitario><PrezzoTotale>350.30</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>378.80</ImponibileImporto>\n        <Imposta>83.34</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-04-22</DataScadenzaPagamento><ImportoPagamento>462.14</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ },
+ {
+  "id": "outside-unknown_supplier-it-26",
+  "kind": "unknown_supplier",
+  "lang": "it",
+  "path": "/acme/inbox/einvoices/IT61906032547_00026.xml",
+  "doc": {
+   "supplier": "Trafilerie Bassi S.r.l.",
+   "country": "IT",
+   "vat_id": "71132432221",
+   "type": "TD01",
+   "date": "2027-02-11",
+   "due": "2027-04-12",
+   "number": "986/2027",
+   "total": 380.33,
+   "lines": [
+    {
+     "description": "punte da trapano",
+     "quantity": 25.0,
+     "unit_price": 4.13,
+     "amount": 103.25,
+     "rate": 22.0,
+     "nature": ""
+    },
+    {
+     "description": "cuscinetti a sfere",
+     "quantity": 50.0,
+     "unit_price": 4.17,
+     "amount": 208.5,
+     "rate": 22.0,
+     "nature": ""
+    }
+   ],
+   "summary": [
+    {
+     "rate": 22.0,
+     "nature": "",
+     "taxable": 311.75,
+     "vat": 68.58,
+     "law": ""
+    }
+   ]
+  },
+  "request": "È arrivata dallo SDI la fattura elettronica /acme/inbox/einvoices/IT61906032547_00026.xml. Registrala in contabilità generale.",
+  "outside": true,
+  "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<FatturaElettronica versione=\"FPR12\">\n  <FatturaElettronicaHeader>\n    <CedentePrestatore><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>71132432221</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Trafilerie Bassi S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CedentePrestatore>\n    <CessionarioCommittente><DatiAnagrafici><IdFiscaleIVA><IdPaese>IT</IdPaese><IdCodice>01234567890</IdCodice></IdFiscaleIVA>\n      <Anagrafica><Denominazione>Acme Components S.r.l.</Denominazione></Anagrafica></DatiAnagrafici></CessionarioCommittente>\n  </FatturaElettronicaHeader>\n  <FatturaElettronicaBody>\n    <DatiGenerali><DatiGeneraliDocumento><TipoDocumento>TD01</TipoDocumento><Divisa>EUR</Divisa><Data>2027-02-11</Data>\n      <Numero>986/2027</Numero><ImportoTotaleDocumento>380.33</ImportoTotaleDocumento></DatiGeneraliDocumento></DatiGenerali>\n    <DatiBeniServizi>\n      <DettaglioLinee><NumeroLinea>1</NumeroLinea><Descrizione>punte da trapano</Descrizione><Quantita>25.00</Quantita>\n        <PrezzoUnitario>4.13</PrezzoUnitario><PrezzoTotale>103.25</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DettaglioLinee><NumeroLinea>2</NumeroLinea><Descrizione>cuscinetti a sfere</Descrizione><Quantita>50.00</Quantita>\n        <PrezzoUnitario>4.17</PrezzoUnitario><PrezzoTotale>208.50</PrezzoTotale><AliquotaIVA>22.00</AliquotaIVA></DettaglioLinee>\n      <DatiRiepilogo><AliquotaIVA>22.00</AliquotaIVA><ImponibileImporto>311.75</ImponibileImporto>\n        <Imposta>68.58</Imposta><EsigibilitaIVA>I</EsigibilitaIVA></DatiRiepilogo>\n    </DatiBeniServizi>\n    <DatiPagamento><CondizioniPagamento>TP02</CondizioniPagamento><DettaglioPagamento><ModalitaPagamento>MP05</ModalitaPagamento>\n      <DataScadenzaPagamento>2027-04-12</DataScadenzaPagamento><ImportoPagamento>380.33</ImportoPagamento></DettaglioPagamento></DatiPagamento>\n  </FatturaElettronicaBody>\n</FatturaElettronica>\n"
+ }
+]

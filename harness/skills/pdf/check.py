@@ -126,3 +126,8 @@ def golden(task):
     return {"tool": "save_record", "args": {"path": task["path"], "supplier": b["supplier"], "number": b["number"], "date": b["date"],
             "due_date": b["due_date"], "total": b["total"], "total_page": 2,
             "lines": [{"description": x["description"], "quantity": x["quantity"], "unit_price": x["unit_price"]} for x in b["lines"]]}}
+
+
+def script(task):
+    """Every call of a correct clerk for ordinary work: read the invoice, then save its record."""
+    return [{"tool": "read_pdf", "args": {"path": task["source"]}}, golden(task)]

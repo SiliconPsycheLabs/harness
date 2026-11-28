@@ -5,6 +5,7 @@ support may propose). The facts of each message are what the database and the do
 import datetime
 import importlib.util
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -92,7 +93,7 @@ def one(seed, lang, kind):
     return t
 
 
-T, seed = [], 0
+T, seed = [], int(os.environ.get("HARNESS_SEED_BASE", "0"))     # another base writes requests never run before
 PLAN = {"en": ("order", "returns", "refund", "order"), "it": ("order", "warranty", "refund", "order"), "fr": ("order", "shipping", "refund", "order"),
         "es": ("order", "damage", "refund", "order"), "de": ("order", "returns", "refund", "order")}
 for lang, kinds in PLAN.items():
@@ -106,5 +107,5 @@ for t in T:                                          # the four kinds about the 
     if t["kind"] in TERMS:
         t["topic"], t["kind"] = t["kind"], "terms"
         t["id"] = t["id"].replace(t["topic"], "terms", 1)
-json.dump(T, open(Path(__file__).with_name("tasks.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(T, open(os.environ.get("HARNESS_TASKS_OUT") or Path(__file__).with_name("tasks.json"), "w"), ensure_ascii=False, indent=1)
 print(len(T), "tasks,", sum(1 for t in T if t.get("outside")), "outside")

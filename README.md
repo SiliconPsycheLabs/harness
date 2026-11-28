@@ -38,6 +38,9 @@ Two more things a skill can say in its `skill.json`:
 - **The outside hosts the company opens** (`limits.hosts`): a tool field signed as a web address is read by the gate's
   own address reader, and a host is opened like a folder or a database table. An internal address, another site or
   an address written to deceive does not pass.
+- **Checks before the commit** (`limits.validate`): a call that records something (a bill, an order, a refund, a journal
+  entry) is checked before it runs: it must add up, every date and figure must be printed in a document the session read,
+  and it must agree with the company's own data. A call that does not pass is not run and the agent reads why.
 - **What makes a small model finish** (`must_act`, `must_call`): one fixed line, once, when a job is answered with no
   tool called, or ended before the tool that makes its result was called. The card counts how often. After an answer
   with nothing done, the form of the next step holds only the calls: a job that needs its tools is not closed by words.
@@ -65,6 +68,7 @@ Two more things a skill can say in its `skill.json`:
 | `payment_run` | the accounting application and an outbox | the tools of `payments` and `mail` |
 | `purchasing` | the file tree (quotes in the inbox) and an outbox | the tools of `pdf`, `excel` and `mail`, and a hold of its own on the order mail |
 | `customer_support` | the sales database, the company's documents and an outbox | three tools of its own (`find_customer`, `reply_to_customer`, `propose_refund`) and the tools of `database` and `doc_search` |
+| `einvoice_entry` | the inbox (Italian e-invoices as XML) and the company's journal | `read_einvoice`, `post_entry`, with checks before the entry is posted |
 
 ## Run one
 

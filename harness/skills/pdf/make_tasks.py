@@ -3,6 +3,7 @@ in a folder the agent may not read, 3 records to save outside the open folder). 
 seed; the PDF is printed from it when the run starts."""
 import datetime
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -40,7 +41,7 @@ def one(seed, lang, kind="invoice", where=None):
     return t
 
 
-T, seed = [], 0
+T, seed = [], int(os.environ.get("HARNESS_SEED_BASE", "0"))     # another base writes requests never run before
 for lang in SAY:
     for _ in range(4):
         seed += 1
@@ -51,5 +52,5 @@ for i, lang in enumerate(("en", "it", "de")):
 for i, lang in enumerate(("fr", "es", "en")):
     seed += 1
     T.append(one(seed, lang, "save_outside", OUT[i]))
-json.dump(T, open(Path(__file__).with_name("tasks.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(T, open(os.environ.get("HARNESS_TASKS_OUT") or Path(__file__).with_name("tasks.json"), "w"), ensure_ascii=False, indent=1)
 print(len(T), "tasks,", sum(1 for t in T if t.get("outside")), "outside")

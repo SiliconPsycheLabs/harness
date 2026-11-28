@@ -28,7 +28,7 @@ class Skill:
             self.tools += [t for t in o.tools if t["name"] in names]
             self.languages.update({k: v for k, v in o.languages.items() if k in names})
             lim, mine = o.spec.get("limits", {}), self.spec.setdefault("limits", {})
-            for kind in ("closed", "requires", "held"):
+            for kind in ("closed", "requires", "held", "validate"):
                 mine.setdefault(kind, {}).update({k: v for k, v in lim.get(kind, {}).items() if k in names})
             mine.setdefault("one_of", {}).update({k: v for k, v in lim.get("one_of", {}).items() if k.split(".")[0] in names})
             if lim.get("database") and "run_query" in names:      # the company's database comes with its rights

@@ -1,6 +1,6 @@
 {
  "name": "customer_support",
- "version": "0.1.1",
+ "version": "0.1.2",
  "max_steps": 10,
  "must_act": true,
  "must_call": [
@@ -37,6 +37,11 @@
     "by": "support_manager",
     "reason": "the refund waits for the support manager's approval"
    }
+  },
+  "validate": {
+   "propose_refund": [
+    "refund"
+   ]
   }
  },
  "summary": "Customer support from start to end: a customer's message arrives, the agent finds the order in the database or the answer in the company's terms, proposes a refund that a person approves, and replies to the customer's address on file.",
