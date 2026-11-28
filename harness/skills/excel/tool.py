@@ -49,6 +49,8 @@ def write_xlsx(root, path, sheet, columns, rows, total_columns=None):
         out = []
         for c, v in zip(columns, row):
             if c["type"] == "number":
+                if str(v).strip() == "":
+                    raise ValueError(f"row {i}, column {c['name']!r} is empty: give only the rows of data, one per line, with no total row; the tool writes the total under the columns in total_columns")
                 try:
                     out.append(number(v))
                 except ValueError:
