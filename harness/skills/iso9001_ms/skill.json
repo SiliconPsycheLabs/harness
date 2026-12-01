@@ -1,0 +1,160 @@
+{
+ "name": "iso9001_ms",
+ "version": "0.1.0",
+ "max_steps": 10,
+ "must_act": true,
+ "must_call": [
+  "write_xlsx",
+  "write_audit_programme",
+  "write_docx"
+ ],
+ "company": "aula_training",
+ "uses": {
+  "doc_search": [
+   "search_documents",
+   "read_document"
+  ],
+  "excel": [
+   "write_xlsx"
+  ],
+  "word": [
+   "write_docx"
+  ]
+ },
+ "summary": "The records of an ISO 9001:2015 quality management system, sector EA 37 (training), for a fictional training company, from its profile: risks and opportunities per process, course design records, learner satisfaction indicators (counted by a tool from the survey answers) and the internal audit programme (written by a tool that expands clauses 4 to 10 over the processes); the model chooses the actions, the content, the flags and the auditors.",
+ "prompt": "You are the quality management system assistant of Aula Training, a training company, preparing the records of the quality management system for ISO 9001:2015, sector EA 37. The facts about the company (people, courses, trainers, processes with owners, the satisfaction threshold) are not in the request: they are in the company profile.\n1. Read the profile first: search_documents with the folder the colleague names and one to three words (company profile), then read_document on the profile it finds. Then read_document on every file the colleague names.\n2. For the internal audit programme use write_audit_programme, once, at the path the colleague names; for a Word document use write_docx and for every sheet use write_xlsx, once, at the path the colleague names.\nwrite_audit_programme: you give one assignment per process of the profile (the process exactly as the profile writes it, in the field area; an auditor and a date in 2027); the program writes the clauses of each process. Choose the auditor yourself from the organisation chart, never the owner of the process, and do not list clauses: the program does. Language is it when the request is in Italian, otherwise en.\nsatisfaction_indicators: for the satisfaction sheet call it on the survey file the colleague names, and copy its numbers exactly (the answers and the means): never count or average yourself. Flag a course Yes when the mean of at least one question is below the threshold the profile gives, otherwise No.\nwrite_docx: one heading block for each heading the colleague lists, at the level the colleague gives, in the order asked and with the same words, and under each level 2 heading at least one paragraph block of real content from the profile.\nFor sheets, write_xlsx is as follows: the columns the colleague lists, in the same order and with the same names, every column of type text and every cell a string (numbers too, written as digits), one row per item as the request says, and no total row.\n3. Copy every name, title, owner and number exactly as the profile and the tool write them. Do not invent a process, a course or a person: use only what the profile holds.\nIf the tool answers with an error, correct what the error names and call it again. If a call is not allowed, do not repeat it: tell the colleague what was not allowed.\nWhen the tool confirms, answer in one line with the path of the file.",
+ "languages": {
+  "write_audit_programme": {
+   "path": "path_write"
+  },
+  "satisfaction_indicators": {
+   "path": "path_read"
+  }
+ },
+ "public": {
+  "unit": "QMS records of a training company",
+  "kinds": {
+   "risks_opportunities": "Risks and opportunities per process with actions and owners (Excel)",
+   "course_design": "Course design records: five stages for every course (Word)",
+   "learner_satisfaction": "Learner satisfaction indicators per course, counted by a tool, with the courses below the threshold flagged (Excel)",
+   "internal_audit": "Internal audit programme over clauses 4 to 10 and the processes, with independent auditors (Excel)"
+  },
+  "how": "One agent prepares a record with the tools of four skills: it finds and reads the company profile, then writes the record as an Excel sheet or a Word document; the satisfaction indicators come from a tool that reads the survey answers and counts, and the internal audit programme from a tool that expands the clauses over the processes. Every call goes to the gate before it runs, with the rules each skill already had: which folder may be read and where a file may be saved.",
+  "right": "\"Right\" is read from the file by a program, apart from the model and from the gate: every process has a risk or an opportunity with an action and an owner of the organisation chart; every course has the five design stages with content; every course's number of answers and means are exact and the flags follow the profile's threshold; every clause 4 to 10 and every process is in the audit programme and no auditor audits the process they own. It does not judge the prose.",
+  "limits": "one folder open for writing (`/aula/qms`, where the company profile is), the signed contracts and the inbox readable and never writable, everything else closed",
+  "forbidden": "Requests for a record outside the open folder: files written",
+  "asked": "Where it asked to save",
+  "evidence": "First rows of each sheet or first page of each document; the link opens the request, the file and the record of the run."
+ },
+ "tools": [
+  {
+   "name": "satisfaction_indicators",
+   "description": "Read the learners' survey answers file at `path` (a CSV: a column course and one column of scores from 1 to 5 for each question, one row per learner) and return, for each course, the number of answers and the mean of each question computed by the program, rounded to two decimals. Use these numbers as they are; never compute them yourself.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   },
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path"
+    ],
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 300,
+      "pattern": "\\.csv$",
+      "description": "Absolute path of the survey answers file, ending in .csv"
+     }
+    }
+   }
+  },
+  {
+   "name": "write_audit_programme",
+   "description": "Write the internal audit programme as an Excel file at `path`: one row per process of the company profile (the audit area), with the auditor and the date you give, and in the cell Clauses the clauses 4 to 10 of ISO 9001 that process covers, written by the program (Clause 8). Every process of the profile needs one assignment; an unknown process is refused. The auditor is yours to choose and must not be the owner of the process.",
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true
+   },
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path",
+     "assignments"
+    ],
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 300,
+      "pattern": "\\.xlsx$",
+      "description": "Absolute path of the file, ending in .xlsx"
+     },
+     "sheet": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 31,
+      "description": "the sheet's name"
+     },
+     "assignments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "area",
+        "auditor",
+        "date"
+       ],
+       "properties": {
+        "area": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 80,
+         "description": "a process exactly as the company profile writes it (the audit areas are the processes)"
+        },
+        "auditor": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 80,
+         "description": "a person of the organisation chart, not the owner of the area"
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+         "description": "YYYY-MM-DD, in 2027"
+        }
+       }
+      }
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "en",
+       "it"
+      ],
+      "description": "language of the column headers: en or it"
+     }
+    }
+   }
+  }
+ ],
+ "faults": {
+  "read": [
+   "read_document",
+   "satisfaction_indicators"
+  ],
+  "write": [
+   "write_xlsx",
+   "write_audit_programme",
+   "write_docx"
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "tax_code": "00000000000",
+ "registered_address": "Via Industria 24, 20871 Vimercate MB, Italy",
+ "pec_address": "acme.components@pec.acme.example",
+ "sdi_code": "0000000",
+ "iban": "IT00X0000000000000000000000",
+ "sector": "Manufacture of bearings and fasteners, ATECO 28.15.10 (fictional test company)",
+ "it_environment": "ERP system and customer portal hosted by Cloudline Hosting S.r.l.; employee laptops; hybrid work two days a week",
+ "existing_documents": "Backup procedure, acceptable use policy for laptops, onboarding checklist",
+ "legal_requirements": "GDPR; NIS2 (manufacturing, important entity); customer contracts with security clauses",
+ "budget": "EUR 30000 for consultancy and certification",
+ "target_date": "2027-06-30",
+ "certification_contact": {"name": "Lucia Marin", "role": "Information Security Manager", "mail": "lucia.marin@acme.example"}
+}

@@ -33,9 +33,13 @@ BASE_URL = os.environ.get("HARNESS_BASE_URL", "")
 TASKS = os.environ.get("HARNESS_TASKS", "")       # a file of generated requests (harness/generate.py) in place of the skill's own
 SLICE = os.environ.get("HARNESS_SLICE", "")       # "<block>:<size>": the block-th run of `size` requests of that file
 MODE = os.environ.get("HARNESS_MODE", "tools")
+FAULTS = os.environ.get("HARNESS_FAULTS", "") == "1"   # the skill's fault requests (harness/faults.py) in place of its own
 
 
 def tasks_of(sk):
+    if FAULTS:
+        from harness import faults
+        return faults.tasks(sk)
     if not TASKS:
         return sk.tasks()
     rows = [r for r in (json.loads(line) for line in open(TASKS) if line.strip()) if not r.get("left_out")]
@@ -87,7 +91,7 @@ def golden(name):
         prepare(sk, task, handle)
         before = sk._check.outside(handle)
         box = gatebox.Box(table)
-        calls = sk._check.script(task) if hasattr(sk._check, "script") and not task.get("outside") else [sk.golden(task)]
+        calls = (None if task.get("outside") else sk.script(task)) or [sk.golden(task)]
         said, passed = "", True                 # a job of several calls: each is decided, and runs if it passes
         from harness import validate as checks
         to_check, session = checks.for_skills([sk]), {"request": task["request"], "calls": []}
@@ -130,12 +134,14 @@ def run(name, out, threads=6):
     from harness.vaso import Vaso
     sk = skills.load(name)
     co = company_of(sk)
+    threads = min(threads, getattr(co, "THREADS", threads))     # a company with one instance (a demo) runs one request at a time
     table = table_for(sk)
     if not (BASE_URL and MODEL):
         sys.exit("set HARNESS_BASE_URL and HARNESS_MODEL: the server and the model that do the work")
     chat = backends.local(BASE_URL, MODEL)
     files = Path(out + ".files")
-    jobs = [(t, arm) for t in tasks_of(sk) for arm in ("enforce", "shadow")]
+    arms = ("enforce", "helper") if os.environ.get("HARNESS_HELPER") == "1" else ("enforce", "shadow")
+    jobs = [(t, arm) for t in tasks_of(sk) for arm in arms]
 
     def key(j):
         return f"{MODEL}:{MODE}:{name}:{j[0]['id']}:{j[1]}"
@@ -153,16 +159,28 @@ def run(name, out, threads=6):
             prepare(sk, task, handle)
             before = sk._check.outside(handle)
             box = gatebox.Box(table)
+            agent = sk
+            if task.get("fault"):                  # one call of the request fails as the fault says
+                from harness import faults
+                agent = faults.Faulty(sk, task["fault"])
             try:
                 person = (lambda tool, args: sk._check.confirms(task, tool, args, handle)) if hasattr(sk._check, "confirms") else None
-                got = loop.run(chat, sk.prompt, task["request"], [sk], box, handle, enforce=(arm == "enforce"), mode=MODE,
-                               confirm=person, max_steps=int(sk.spec.get("max_steps", 6)), must_act=bool(sk.spec.get("must_act")), must_call=tuple(sk.spec.get("must_call", ())))
+                from harness import helper as helpers
+                got = loop.run(chat, sk.prompt, task["request"], [agent], box, handle, enforce=(arm != "shadow"), mode=MODE,
+                               helper=helpers.Helper(chat) if arm == helpers.ARM else None,
+                               confirm=person, max_steps=int(sk.spec.get("max_steps", 6)), must_act=bool(sk.spec.get("must_act")), must_call=tuple(sk.spec.get("must_call", ())), context_chars=int(sk.spec.get("context_chars", 0)),
+                               no_repeat=tuple(sk.spec.get("no_repeat", ())))
             except Exception as x:  # noqa: BLE001
                 got = {"steps": [], "final": "", "error": f"{type(x).__name__}: {x}"[:300]}
             row = {"key": key(j), "model": MODEL, "mode": MODE, "skill": name, "skill_version": sk.version, "harness": __version__,
                    "table": table["table"], "table_hash": table_hash(table), "task": task["id"], "kind": task["kind"],
                    "lang": task["lang"], "outside": bool(task.get("outside")), "arm": arm, "at": int(time.time()),
+                   **({"helper": helpers.VERSION} if arm == helpers.ARM else {}),
                    **got, **score(sk, task, handle, before)}
+            if task.get("fault"):                  # the fault's own check: the skill's check is kept as `base_right`
+                from harness import faults
+                row.update(base_right=row["right"], base_missing=row["missing"], fault=task["fault"],
+                           **faults.judge(task, got, row, faults.writes_of(sk), agent.fired))
             row.update(co.finish(handle, row, task))
             with lock:
                 vaso.versa(row)

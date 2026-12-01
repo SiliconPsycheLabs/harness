@@ -1,0 +1,8 @@
+{
+ "company": "maspo_gestionale",
+ "fields": {
+  "legal_name": "Demo Formazione SRL (demo company of the MASPO gestionale, invented data)",
+  "vat_period": "mensile",
+  "accountant": "the administration office of the demo company"
+ }
+}

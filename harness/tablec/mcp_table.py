@@ -19,10 +19,22 @@ whose name says it carries a command, a statement or an address (`command`, `sql
 closes its tool, naming the field: the compiler never guesses a language, and never lets such a field pass unread.
 A path field (`path`, `source`) is read against the table's folders when its row says `path_read` or `path_write`.
 """
+import hashlib
 import json
 import sys
 
 from harness.tablec.openapi_table import Compiler
+
+# What a tool's definition is made of, for its digest (gate 2.9.0). The same function is in the SDK
+# (psa_sdk/splabs_gate/mcp_proxy.py, `definition_digest`), which sends the digest of the definition the agent sees with
+# each call; a test keeps the two equal.
+DEFINITION_KEYS = ("name", "title", "description", "inputSchema", "outputSchema", "annotations")
+
+
+def definition_digest(tool):
+    """The digest of one tool as a server declares it in `tools/list`: 32 hex characters."""
+    canon = {k: tool[k] for k in DEFINITION_KEYS if k in tool}
+    return hashlib.sha256(json.dumps(canon, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()[:32]
 
 LANGUAGES = {"shell", "sql", "url", "path_read", "path_write", "text", "target", "target_url", "nmap_options", "nmap_scripts",
              "masscan_target", "masscan_options", "sqlmap_options", "ffuf_options", "gobuster_options", "ferox_options", "dirsearch_options", "hydra_options", "nikto_options", "nuclei_options", "katana_options", "subfinder_options", "hakrawler_options", "arjun_options", "fierce_options", "wafw00f_options", "smbmap_options", "gau_options", "dalfox_options", "rustscan_options", "enum4linux_ng_options", "dirb_options", "nbtscan_options", "dnsenum_options", "enum4linux_options", "dotdotpwn_options", "xsser_options", "responder_options", "x8_options", "arp_scan_options", "amass_options", "wpscan_options", "rpcclient_options", "rpcclient_commands_text", "strings_options", "objdump_options", "xxd_options", "exiftool_options", "exiftool_flag", "foremost_options", "trivy_options", "checkov_options", "ropgadget_options", "ropper_options", "one_gadget_options", "anew_options", "qsreplace_options", "binwalk_options", "hashpump_options", "john_options", "gdb_options", "radare2_files", "uro_options", "kube_hunter_options"}
@@ -32,8 +44,12 @@ NEEDS_A_ROW = {"command", "cmd", "commands", "shell", "script", "code", "exec", 
                "url", "uri", "href", "link", "endpoint", "webhook", "webhook_url", "target_url", "callback_url"}
 
 
-def table(listing, name="mcp", languages=None, schema_only=False, needs_a_row=()):
-    """`schema_only`: the doors check the input schemas and nothing else.
+def table(listing, name="mcp", languages=None, schema_only=False, needs_a_row=(), pin=False, server=None):
+    """`pin`: each door keeps the digest of its tool's definition, and a call passes only with the same digest (the
+    caller's side sends it in the reserved field `_definition`): a tool changed after the table was signed is stopped
+    until a person signs a new table. `server`: doors are named `<server>/<tool>`, so two servers in one table cannot
+    share a name.
+    `schema_only`: the doors check the input schemas and nothing else.
     `needs_a_row`: more field names that close their tool until a signed row names their language (the pentest tables
     add the target fields: `target`, `host`, `domain` ...)."""
     languages = languages or {}
@@ -43,7 +59,9 @@ def table(listing, name="mcp", languages=None, schema_only=False, needs_a_row=()
         expr = c.schema(t["inputSchema"], "args.arguments")
         door = {"form": {"arguments": "object"}, "hints": t.get("annotations", {}),
                 "requires": [{"if": "expr", "expr": expr, "else": "the arguments do not follow the tool's input schema"}]}
-        doors[t["name"]] = door
+        if pin:
+            door["pin"] = definition_digest(t)
+        doors[f"{server}/{t['name']}" if server else t["name"]] = door
         if schema_only:
             continue
         signed = languages.get(t["name"], {})

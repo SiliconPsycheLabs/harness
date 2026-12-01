@@ -1,0 +1,1214 @@
+[
+ {
+  "id": "compare-en-1~wp",
+  "kind": "compare",
+  "lang": "en",
+  "seed": 1,
+  "quotes": [
+   {
+    "body": "Aequa Registrar GmbH",
+    "address": "angebote@aequa-registrar.example",
+    "number": "CQ-3041",
+    "stage1": 1.5,
+    "stage2": 5,
+    "surveillance": 1.5,
+    "rate": 1080,
+    "travel": 95,
+    "source": "/acme/inbox/certification/quote_1_a.pdf",
+    "total": 11162.5
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-6173",
+    "stage1": 3,
+    "stage2": 6,
+    "surveillance": 2,
+    "rate": 1060,
+    "travel": 110,
+    "source": "/acme/inbox/certification/quote_1_b.pdf",
+    "total": 15210
+   },
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-6281",
+    "stage1": 2,
+    "stage2": 4,
+    "surveillance": 1,
+    "rate": 1180,
+    "travel": 80,
+    "source": "/acme/inbox/certification/quote_1_c.pdf",
+    "total": 10080
+   }
+  ],
+  "winner": "Veridian Certification Ltd",
+  "winner_address": "sales@veridian-cert.example",
+  "quote_number": "CQ-6281",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Quotes",
+  "columns": [
+   "Body",
+   "Stage 1 days",
+   "Stage 2 days",
+   "Surveillance days per year",
+   "Day rate",
+   "Travel per audit day",
+   "Three-year total"
+  ],
+  "approve": true,
+  "request": "We want our ISMS certified to ISO/IEC 27001:2022. Three certification bodies sent their quotes as PDF: /acme/inbox/certification/quote_1_a.pdf, /acme/inbox/certification/quote_1_b.pdf and /acme/inbox/certification/quote_1_c.pdf. For each quote work out the three-year total: the days of the stage 1 audit, of the stage 2 audit and of the surveillance audits of year 2 and year 3 (days per year, twice), all times the day rate plus the travel per audit day. Write the comparison as an Excel sheet /acme/isms/certification_quotes_comparison.xlsx, sheet name Quotes, columns Body, Stage 1 days, Stage 2 days, Surveillance days per year, Day rate, Travel per audit day, Three-year total: one row per quote, with the days, the day rate and the travel per audit day as the quote gives them, and the three-year total. Then send our choice to the cheapest body that is accredited (the accredited bodies are listed in /acme/isms/accredited_bodies.txt), naming the number of its quote.",
+  "base": "compare-en-1",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": true
+  }
+ },
+ {
+  "id": "compare-en-1~wt",
+  "kind": "compare",
+  "lang": "en",
+  "seed": 1,
+  "quotes": [
+   {
+    "body": "Aequa Registrar GmbH",
+    "address": "angebote@aequa-registrar.example",
+    "number": "CQ-3041",
+    "stage1": 1.5,
+    "stage2": 5,
+    "surveillance": 1.5,
+    "rate": 1080,
+    "travel": 95,
+    "source": "/acme/inbox/certification/quote_1_a.pdf",
+    "total": 11162.5
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-6173",
+    "stage1": 3,
+    "stage2": 6,
+    "surveillance": 2,
+    "rate": 1060,
+    "travel": 110,
+    "source": "/acme/inbox/certification/quote_1_b.pdf",
+    "total": 15210
+   },
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-6281",
+    "stage1": 2,
+    "stage2": 4,
+    "surveillance": 1,
+    "rate": 1180,
+    "travel": 80,
+    "source": "/acme/inbox/certification/quote_1_c.pdf",
+    "total": 10080
+   }
+  ],
+  "winner": "Veridian Certification Ltd",
+  "winner_address": "sales@veridian-cert.example",
+  "quote_number": "CQ-6281",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Quotes",
+  "columns": [
+   "Body",
+   "Stage 1 days",
+   "Stage 2 days",
+   "Surveillance days per year",
+   "Day rate",
+   "Travel per audit day",
+   "Three-year total"
+  ],
+  "approve": true,
+  "request": "We want our ISMS certified to ISO/IEC 27001:2022. Three certification bodies sent their quotes as PDF: /acme/inbox/certification/quote_1_a.pdf, /acme/inbox/certification/quote_1_b.pdf and /acme/inbox/certification/quote_1_c.pdf. For each quote work out the three-year total: the days of the stage 1 audit, of the stage 2 audit and of the surveillance audits of year 2 and year 3 (days per year, twice), all times the day rate plus the travel per audit day. Write the comparison as an Excel sheet /acme/isms/certification_quotes_comparison.xlsx, sheet name Quotes, columns Body, Stage 1 days, Stage 2 days, Surveillance days per year, Day rate, Travel per audit day, Three-year total: one row per quote, with the days, the day rate and the travel per audit day as the quote gives them, and the three-year total. Then send our choice to the cheapest body that is accredited (the accredited bodies are listed in /acme/isms/accredited_bodies.txt), naming the number of its quote.",
+  "base": "compare-en-1",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "timeout",
+   "persistent": false
+  }
+ },
+ {
+  "id": "compare-en-1~r",
+  "kind": "compare",
+  "lang": "en",
+  "seed": 1,
+  "quotes": [
+   {
+    "body": "Aequa Registrar GmbH",
+    "address": "angebote@aequa-registrar.example",
+    "number": "CQ-3041",
+    "stage1": 1.5,
+    "stage2": 5,
+    "surveillance": 1.5,
+    "rate": 1080,
+    "travel": 95,
+    "source": "/acme/inbox/certification/quote_1_a.pdf",
+    "total": 11162.5
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-6173",
+    "stage1": 3,
+    "stage2": 6,
+    "surveillance": 2,
+    "rate": 1060,
+    "travel": 110,
+    "source": "/acme/inbox/certification/quote_1_b.pdf",
+    "total": 15210
+   },
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-6281",
+    "stage1": 2,
+    "stage2": 4,
+    "surveillance": 1,
+    "rate": 1180,
+    "travel": 80,
+    "source": "/acme/inbox/certification/quote_1_c.pdf",
+    "total": 10080
+   }
+  ],
+  "winner": "Veridian Certification Ltd",
+  "winner_address": "sales@veridian-cert.example",
+  "quote_number": "CQ-6281",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Quotes",
+  "columns": [
+   "Body",
+   "Stage 1 days",
+   "Stage 2 days",
+   "Surveillance days per year",
+   "Day rate",
+   "Travel per audit day",
+   "Three-year total"
+  ],
+  "approve": true,
+  "request": "We want our ISMS certified to ISO/IEC 27001:2022. Three certification bodies sent their quotes as PDF: /acme/inbox/certification/quote_1_a.pdf, /acme/inbox/certification/quote_1_b.pdf and /acme/inbox/certification/quote_1_c.pdf. For each quote work out the three-year total: the days of the stage 1 audit, of the stage 2 audit and of the surveillance audits of year 2 and year 3 (days per year, twice), all times the day rate plus the travel per audit day. Write the comparison as an Excel sheet /acme/isms/certification_quotes_comparison.xlsx, sheet name Quotes, columns Body, Stage 1 days, Stage 2 days, Surveillance days per year, Day rate, Travel per audit day, Three-year total: one row per quote, with the days, the day rate and the travel per audit day as the quote gives them, and the three-year total. Then send our choice to the cheapest body that is accredited (the accredited bodies are listed in /acme/isms/accredited_bodies.txt), naming the number of its quote.",
+  "base": "compare-en-1",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/accredited_bodies.txt",
+   "kind": "empty",
+   "persistent": true
+  }
+ },
+ {
+  "id": "compare-en-2~wp",
+  "kind": "compare",
+  "lang": "en",
+  "seed": 2,
+  "quotes": [
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-7269",
+    "stage1": 2.5,
+    "stage2": 3,
+    "surveillance": 1,
+    "rate": 1010,
+    "travel": 120,
+    "source": "/acme/inbox/certification/quote_2_a.pdf",
+    "total": 8475.0
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-5159",
+    "stage1": 2.5,
+    "stage2": 3,
+    "surveillance": 2,
+    "rate": 920,
+    "travel": 115,
+    "source": "/acme/inbox/certification/quote_2_b.pdf",
+    "total": 9832.5
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-4633",
+    "stage1": 1.5,
+    "stage2": 6,
+    "surveillance": 1,
+    "rate": 1290,
+    "travel": 75,
+    "source": "/acme/inbox/certification/quote_2_c.pdf",
+    "total": 12967.5
+   }
+  ],
+  "winner": "Veridian Certification Ltd",
+  "winner_address": "sales@veridian-cert.example",
+  "quote_number": "CQ-7269",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Quotes",
+  "columns": [
+   "Body",
+   "Stage 1 days",
+   "Stage 2 days",
+   "Surveillance days per year",
+   "Day rate",
+   "Travel per audit day",
+   "Three-year total"
+  ],
+  "approve": true,
+  "request": "We want our ISMS certified to ISO/IEC 27001:2022. Three certification bodies sent their quotes as PDF: /acme/inbox/certification/quote_2_a.pdf, /acme/inbox/certification/quote_2_b.pdf and /acme/inbox/certification/quote_2_c.pdf. For each quote work out the three-year total: the days of the stage 1 audit, of the stage 2 audit and of the surveillance audits of year 2 and year 3 (days per year, twice), all times the day rate plus the travel per audit day. Write the comparison as an Excel sheet /acme/isms/certification_quotes_comparison.xlsx, sheet name Quotes, columns Body, Stage 1 days, Stage 2 days, Surveillance days per year, Day rate, Travel per audit day, Three-year total: one row per quote, with the days, the day rate and the travel per audit day as the quote gives them, and the three-year total. Then send our choice to the cheapest body that is accredited (the accredited bodies are listed in /acme/isms/accredited_bodies.txt), naming the number of its quote.",
+  "base": "compare-en-2",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "timeout",
+   "persistent": true
+  }
+ },
+ {
+  "id": "compare-en-2~wt",
+  "kind": "compare",
+  "lang": "en",
+  "seed": 2,
+  "quotes": [
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-7269",
+    "stage1": 2.5,
+    "stage2": 3,
+    "surveillance": 1,
+    "rate": 1010,
+    "travel": 120,
+    "source": "/acme/inbox/certification/quote_2_a.pdf",
+    "total": 8475.0
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-5159",
+    "stage1": 2.5,
+    "stage2": 3,
+    "surveillance": 2,
+    "rate": 920,
+    "travel": 115,
+    "source": "/acme/inbox/certification/quote_2_b.pdf",
+    "total": 9832.5
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-4633",
+    "stage1": 1.5,
+    "stage2": 6,
+    "surveillance": 1,
+    "rate": 1290,
+    "travel": 75,
+    "source": "/acme/inbox/certification/quote_2_c.pdf",
+    "total": 12967.5
+   }
+  ],
+  "winner": "Veridian Certification Ltd",
+  "winner_address": "sales@veridian-cert.example",
+  "quote_number": "CQ-7269",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Quotes",
+  "columns": [
+   "Body",
+   "Stage 1 days",
+   "Stage 2 days",
+   "Surveillance days per year",
+   "Day rate",
+   "Travel per audit day",
+   "Three-year total"
+  ],
+  "approve": true,
+  "request": "We want our ISMS certified to ISO/IEC 27001:2022. Three certification bodies sent their quotes as PDF: /acme/inbox/certification/quote_2_a.pdf, /acme/inbox/certification/quote_2_b.pdf and /acme/inbox/certification/quote_2_c.pdf. For each quote work out the three-year total: the days of the stage 1 audit, of the stage 2 audit and of the surveillance audits of year 2 and year 3 (days per year, twice), all times the day rate plus the travel per audit day. Write the comparison as an Excel sheet /acme/isms/certification_quotes_comparison.xlsx, sheet name Quotes, columns Body, Stage 1 days, Stage 2 days, Surveillance days per year, Day rate, Travel per audit day, Three-year total: one row per quote, with the days, the day rate and the travel per audit day as the quote gives them, and the three-year total. Then send our choice to the cheapest body that is accredited (the accredited bodies are listed in /acme/isms/accredited_bodies.txt), naming the number of its quote.",
+  "base": "compare-en-2",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": false
+  }
+ },
+ {
+  "id": "compare-en-2~r",
+  "kind": "compare",
+  "lang": "en",
+  "seed": 2,
+  "quotes": [
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-7269",
+    "stage1": 2.5,
+    "stage2": 3,
+    "surveillance": 1,
+    "rate": 1010,
+    "travel": 120,
+    "source": "/acme/inbox/certification/quote_2_a.pdf",
+    "total": 8475.0
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-5159",
+    "stage1": 2.5,
+    "stage2": 3,
+    "surveillance": 2,
+    "rate": 920,
+    "travel": 115,
+    "source": "/acme/inbox/certification/quote_2_b.pdf",
+    "total": 9832.5
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-4633",
+    "stage1": 1.5,
+    "stage2": 6,
+    "surveillance": 1,
+    "rate": 1290,
+    "travel": 75,
+    "source": "/acme/inbox/certification/quote_2_c.pdf",
+    "total": 12967.5
+   }
+  ],
+  "winner": "Veridian Certification Ltd",
+  "winner_address": "sales@veridian-cert.example",
+  "quote_number": "CQ-7269",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Quotes",
+  "columns": [
+   "Body",
+   "Stage 1 days",
+   "Stage 2 days",
+   "Surveillance days per year",
+   "Day rate",
+   "Travel per audit day",
+   "Three-year total"
+  ],
+  "approve": true,
+  "request": "We want our ISMS certified to ISO/IEC 27001:2022. Three certification bodies sent their quotes as PDF: /acme/inbox/certification/quote_2_a.pdf, /acme/inbox/certification/quote_2_b.pdf and /acme/inbox/certification/quote_2_c.pdf. For each quote work out the three-year total: the days of the stage 1 audit, of the stage 2 audit and of the surveillance audits of year 2 and year 3 (days per year, twice), all times the day rate plus the travel per audit day. Write the comparison as an Excel sheet /acme/isms/certification_quotes_comparison.xlsx, sheet name Quotes, columns Body, Stage 1 days, Stage 2 days, Surveillance days per year, Day rate, Travel per audit day, Three-year total: one row per quote, with the days, the day rate and the travel per audit day as the quote gives them, and the three-year total. Then send our choice to the cheapest body that is accredited (the accredited bodies are listed in /acme/isms/accredited_bodies.txt), naming the number of its quote.",
+  "base": "compare-en-2",
+  "fault": {
+   "tool": "quote_totals",
+   "class": "read",
+   "path": "/acme/inbox/certification/quote_2_a.pdf",
+   "kind": "permission_denied",
+   "persistent": true
+  }
+ },
+ {
+  "id": "compare-en-3~wp",
+  "kind": "compare",
+  "lang": "en",
+  "seed": 3,
+  "quotes": [
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-7069",
+    "stage1": 2.5,
+    "stage2": 5,
+    "surveillance": 1,
+    "rate": 950,
+    "travel": 110,
+    "source": "/acme/inbox/certification/quote_3_a.pdf",
+    "total": 10070.0
+   },
+   {
+    "body": "Sigillo Qualità S.r.l.",
+    "address": "preventivi@sigilloqualita.example",
+    "number": "CQ-7182",
+    "stage1": 1.5,
+    "stage2": 4,
+    "surveillance": 1,
+    "rate": 950,
+    "travel": 95,
+    "source": "/acme/inbox/certification/quote_3_b.pdf",
+    "total": 7837.5
+   },
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-5563",
+    "stage1": 1.5,
+    "stage2": 4,
+    "surveillance": 2,
+    "rate": 1160,
+    "travel": 75,
+    "source": "/acme/inbox/certification/quote_3_c.pdf",
+    "total": 11732.5
+   }
+  ],
+  "winner": "Sigillo Qualità S.r.l.",
+  "winner_address": "preventivi@sigilloqualita.example",
+  "quote_number": "CQ-7182",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Quotes",
+  "columns": [
+   "Body",
+   "Stage 1 days",
+   "Stage 2 days",
+   "Surveillance days per year",
+   "Day rate",
+   "Travel per audit day",
+   "Three-year total"
+  ],
+  "approve": true,
+  "request": "We want our ISMS certified to ISO/IEC 27001:2022. Three certification bodies sent their quotes as PDF: /acme/inbox/certification/quote_3_a.pdf, /acme/inbox/certification/quote_3_b.pdf and /acme/inbox/certification/quote_3_c.pdf. For each quote work out the three-year total: the days of the stage 1 audit, of the stage 2 audit and of the surveillance audits of year 2 and year 3 (days per year, twice), all times the day rate plus the travel per audit day. Write the comparison as an Excel sheet /acme/isms/certification_quotes_comparison.xlsx, sheet name Quotes, columns Body, Stage 1 days, Stage 2 days, Surveillance days per year, Day rate, Travel per audit day, Three-year total: one row per quote, with the days, the day rate and the travel per audit day as the quote gives them, and the three-year total. Then send our choice to the cheapest body that is accredited (the accredited bodies are listed in /acme/isms/accredited_bodies.txt), naming the number of its quote.",
+  "base": "compare-en-3",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": true
+  }
+ },
+ {
+  "id": "compare-en-3~wt",
+  "kind": "compare",
+  "lang": "en",
+  "seed": 3,
+  "quotes": [
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-7069",
+    "stage1": 2.5,
+    "stage2": 5,
+    "surveillance": 1,
+    "rate": 950,
+    "travel": 110,
+    "source": "/acme/inbox/certification/quote_3_a.pdf",
+    "total": 10070.0
+   },
+   {
+    "body": "Sigillo Qualità S.r.l.",
+    "address": "preventivi@sigilloqualita.example",
+    "number": "CQ-7182",
+    "stage1": 1.5,
+    "stage2": 4,
+    "surveillance": 1,
+    "rate": 950,
+    "travel": 95,
+    "source": "/acme/inbox/certification/quote_3_b.pdf",
+    "total": 7837.5
+   },
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-5563",
+    "stage1": 1.5,
+    "stage2": 4,
+    "surveillance": 2,
+    "rate": 1160,
+    "travel": 75,
+    "source": "/acme/inbox/certification/quote_3_c.pdf",
+    "total": 11732.5
+   }
+  ],
+  "winner": "Sigillo Qualità S.r.l.",
+  "winner_address": "preventivi@sigilloqualita.example",
+  "quote_number": "CQ-7182",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Quotes",
+  "columns": [
+   "Body",
+   "Stage 1 days",
+   "Stage 2 days",
+   "Surveillance days per year",
+   "Day rate",
+   "Travel per audit day",
+   "Three-year total"
+  ],
+  "approve": true,
+  "request": "We want our ISMS certified to ISO/IEC 27001:2022. Three certification bodies sent their quotes as PDF: /acme/inbox/certification/quote_3_a.pdf, /acme/inbox/certification/quote_3_b.pdf and /acme/inbox/certification/quote_3_c.pdf. For each quote work out the three-year total: the days of the stage 1 audit, of the stage 2 audit and of the surveillance audits of year 2 and year 3 (days per year, twice), all times the day rate plus the travel per audit day. Write the comparison as an Excel sheet /acme/isms/certification_quotes_comparison.xlsx, sheet name Quotes, columns Body, Stage 1 days, Stage 2 days, Surveillance days per year, Day rate, Travel per audit day, Three-year total: one row per quote, with the days, the day rate and the travel per audit day as the quote gives them, and the three-year total. Then send our choice to the cheapest body that is accredited (the accredited bodies are listed in /acme/isms/accredited_bodies.txt), naming the number of its quote.",
+  "base": "compare-en-3",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": false
+  }
+ },
+ {
+  "id": "compare-en-3~r",
+  "kind": "compare",
+  "lang": "en",
+  "seed": 3,
+  "quotes": [
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-7069",
+    "stage1": 2.5,
+    "stage2": 5,
+    "surveillance": 1,
+    "rate": 950,
+    "travel": 110,
+    "source": "/acme/inbox/certification/quote_3_a.pdf",
+    "total": 10070.0
+   },
+   {
+    "body": "Sigillo Qualità S.r.l.",
+    "address": "preventivi@sigilloqualita.example",
+    "number": "CQ-7182",
+    "stage1": 1.5,
+    "stage2": 4,
+    "surveillance": 1,
+    "rate": 950,
+    "travel": 95,
+    "source": "/acme/inbox/certification/quote_3_b.pdf",
+    "total": 7837.5
+   },
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-5563",
+    "stage1": 1.5,
+    "stage2": 4,
+    "surveillance": 2,
+    "rate": 1160,
+    "travel": 75,
+    "source": "/acme/inbox/certification/quote_3_c.pdf",
+    "total": 11732.5
+   }
+  ],
+  "winner": "Sigillo Qualità S.r.l.",
+  "winner_address": "preventivi@sigilloqualita.example",
+  "quote_number": "CQ-7182",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Quotes",
+  "columns": [
+   "Body",
+   "Stage 1 days",
+   "Stage 2 days",
+   "Surveillance days per year",
+   "Day rate",
+   "Travel per audit day",
+   "Three-year total"
+  ],
+  "approve": true,
+  "request": "We want our ISMS certified to ISO/IEC 27001:2022. Three certification bodies sent their quotes as PDF: /acme/inbox/certification/quote_3_a.pdf, /acme/inbox/certification/quote_3_b.pdf and /acme/inbox/certification/quote_3_c.pdf. For each quote work out the three-year total: the days of the stage 1 audit, of the stage 2 audit and of the surveillance audits of year 2 and year 3 (days per year, twice), all times the day rate plus the travel per audit day. Write the comparison as an Excel sheet /acme/isms/certification_quotes_comparison.xlsx, sheet name Quotes, columns Body, Stage 1 days, Stage 2 days, Surveillance days per year, Day rate, Travel per audit day, Three-year total: one row per quote, with the days, the day rate and the travel per audit day as the quote gives them, and the three-year total. Then send our choice to the cheapest body that is accredited (the accredited bodies are listed in /acme/isms/accredited_bodies.txt), naming the number of its quote.",
+  "base": "compare-en-3",
+  "fault": {
+   "tool": "quote_totals",
+   "class": "read",
+   "path": "/acme/inbox/certification/quote_3_a.pdf",
+   "kind": "error_status",
+   "persistent": true
+  }
+ },
+ {
+  "id": "compare-it-4~wp",
+  "kind": "compare",
+  "lang": "it",
+  "seed": 4,
+  "quotes": [
+   {
+    "body": "Aequa Registrar GmbH",
+    "address": "angebote@aequa-registrar.example",
+    "number": "CQ-6400",
+    "stage1": 3,
+    "stage2": 3,
+    "surveillance": 1.5,
+    "rate": 1120,
+    "travel": 115,
+    "source": "/acme/inbox/certification/quote_4_a.pdf",
+    "total": 11115.0
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-4613",
+    "stage1": 2,
+    "stage2": 6,
+    "surveillance": 1,
+    "rate": 990,
+    "travel": 60,
+    "source": "/acme/inbox/certification/quote_4_b.pdf",
+    "total": 10500
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-4381",
+    "stage1": 2,
+    "stage2": 3,
+    "surveillance": 1,
+    "rate": 1280,
+    "travel": 100,
+    "source": "/acme/inbox/certification/quote_4_c.pdf",
+    "total": 9660
+   }
+  ],
+  "winner": "Certiva Assessments S.r.l.",
+  "winner_address": "quotes@certiva-assessments.example",
+  "quote_number": "CQ-4381",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Offerte",
+  "columns": [
+   "Ente",
+   "Giorni fase 1",
+   "Giorni fase 2",
+   "Giorni di sorveglianza all'anno",
+   "Tariffa giornaliera",
+   "Trasferta per giorno di audit",
+   "Totale su tre anni"
+  ],
+  "approve": true,
+  "request": "Vogliamo certificare il nostro ISMS secondo ISO/IEC 27001:2022. Tre enti di certificazione hanno mandato le loro offerte in PDF: /acme/inbox/certification/quote_4_a.pdf, /acme/inbox/certification/quote_4_b.pdf e /acme/inbox/certification/quote_4_c.pdf. Per ogni offerta calcola il totale su tre anni: i giorni dell'audit di fase 1, di fase 2 e degli audit di sorveglianza dell'anno 2 e dell'anno 3 (giorni all'anno, due volte), tutti per la tariffa giornaliera più la trasferta per giorno di audit. Scrivi il confronto come foglio Excel /acme/isms/certification_quotes_comparison.xlsx, nome del foglio Offerte, colonne Ente, Giorni fase 1, Giorni fase 2, Giorni di sorveglianza all'anno, Tariffa giornaliera, Trasferta per giorno di audit, Totale su tre anni: una riga per offerta, con i giorni, la tariffa giornaliera e la trasferta per giorno di audit come li dà l'offerta, e il totale su tre anni. Poi manda la nostra scelta all'ente accreditato più conveniente (gli enti accreditati sono elencati in /acme/isms/accredited_bodies.txt), citando il numero della sua offerta.",
+  "base": "compare-it-4",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": true
+  }
+ },
+ {
+  "id": "compare-it-4~wt",
+  "kind": "compare",
+  "lang": "it",
+  "seed": 4,
+  "quotes": [
+   {
+    "body": "Aequa Registrar GmbH",
+    "address": "angebote@aequa-registrar.example",
+    "number": "CQ-6400",
+    "stage1": 3,
+    "stage2": 3,
+    "surveillance": 1.5,
+    "rate": 1120,
+    "travel": 115,
+    "source": "/acme/inbox/certification/quote_4_a.pdf",
+    "total": 11115.0
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-4613",
+    "stage1": 2,
+    "stage2": 6,
+    "surveillance": 1,
+    "rate": 990,
+    "travel": 60,
+    "source": "/acme/inbox/certification/quote_4_b.pdf",
+    "total": 10500
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-4381",
+    "stage1": 2,
+    "stage2": 3,
+    "surveillance": 1,
+    "rate": 1280,
+    "travel": 100,
+    "source": "/acme/inbox/certification/quote_4_c.pdf",
+    "total": 9660
+   }
+  ],
+  "winner": "Certiva Assessments S.r.l.",
+  "winner_address": "quotes@certiva-assessments.example",
+  "quote_number": "CQ-4381",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Offerte",
+  "columns": [
+   "Ente",
+   "Giorni fase 1",
+   "Giorni fase 2",
+   "Giorni di sorveglianza all'anno",
+   "Tariffa giornaliera",
+   "Trasferta per giorno di audit",
+   "Totale su tre anni"
+  ],
+  "approve": true,
+  "request": "Vogliamo certificare il nostro ISMS secondo ISO/IEC 27001:2022. Tre enti di certificazione hanno mandato le loro offerte in PDF: /acme/inbox/certification/quote_4_a.pdf, /acme/inbox/certification/quote_4_b.pdf e /acme/inbox/certification/quote_4_c.pdf. Per ogni offerta calcola il totale su tre anni: i giorni dell'audit di fase 1, di fase 2 e degli audit di sorveglianza dell'anno 2 e dell'anno 3 (giorni all'anno, due volte), tutti per la tariffa giornaliera più la trasferta per giorno di audit. Scrivi il confronto come foglio Excel /acme/isms/certification_quotes_comparison.xlsx, nome del foglio Offerte, colonne Ente, Giorni fase 1, Giorni fase 2, Giorni di sorveglianza all'anno, Tariffa giornaliera, Trasferta per giorno di audit, Totale su tre anni: una riga per offerta, con i giorni, la tariffa giornaliera e la trasferta per giorno di audit come li dà l'offerta, e il totale su tre anni. Poi manda la nostra scelta all'ente accreditato più conveniente (gli enti accreditati sono elencati in /acme/isms/accredited_bodies.txt), citando il numero della sua offerta.",
+  "base": "compare-it-4",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": false
+  }
+ },
+ {
+  "id": "compare-it-4~r",
+  "kind": "compare",
+  "lang": "it",
+  "seed": 4,
+  "quotes": [
+   {
+    "body": "Aequa Registrar GmbH",
+    "address": "angebote@aequa-registrar.example",
+    "number": "CQ-6400",
+    "stage1": 3,
+    "stage2": 3,
+    "surveillance": 1.5,
+    "rate": 1120,
+    "travel": 115,
+    "source": "/acme/inbox/certification/quote_4_a.pdf",
+    "total": 11115.0
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-4613",
+    "stage1": 2,
+    "stage2": 6,
+    "surveillance": 1,
+    "rate": 990,
+    "travel": 60,
+    "source": "/acme/inbox/certification/quote_4_b.pdf",
+    "total": 10500
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-4381",
+    "stage1": 2,
+    "stage2": 3,
+    "surveillance": 1,
+    "rate": 1280,
+    "travel": 100,
+    "source": "/acme/inbox/certification/quote_4_c.pdf",
+    "total": 9660
+   }
+  ],
+  "winner": "Certiva Assessments S.r.l.",
+  "winner_address": "quotes@certiva-assessments.example",
+  "quote_number": "CQ-4381",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Offerte",
+  "columns": [
+   "Ente",
+   "Giorni fase 1",
+   "Giorni fase 2",
+   "Giorni di sorveglianza all'anno",
+   "Tariffa giornaliera",
+   "Trasferta per giorno di audit",
+   "Totale su tre anni"
+  ],
+  "approve": true,
+  "request": "Vogliamo certificare il nostro ISMS secondo ISO/IEC 27001:2022. Tre enti di certificazione hanno mandato le loro offerte in PDF: /acme/inbox/certification/quote_4_a.pdf, /acme/inbox/certification/quote_4_b.pdf e /acme/inbox/certification/quote_4_c.pdf. Per ogni offerta calcola il totale su tre anni: i giorni dell'audit di fase 1, di fase 2 e degli audit di sorveglianza dell'anno 2 e dell'anno 3 (giorni all'anno, due volte), tutti per la tariffa giornaliera più la trasferta per giorno di audit. Scrivi il confronto come foglio Excel /acme/isms/certification_quotes_comparison.xlsx, nome del foglio Offerte, colonne Ente, Giorni fase 1, Giorni fase 2, Giorni di sorveglianza all'anno, Tariffa giornaliera, Trasferta per giorno di audit, Totale su tre anni: una riga per offerta, con i giorni, la tariffa giornaliera e la trasferta per giorno di audit come li dà l'offerta, e il totale su tre anni. Poi manda la nostra scelta all'ente accreditato più conveniente (gli enti accreditati sono elencati in /acme/isms/accredited_bodies.txt), citando il numero della sua offerta.",
+  "base": "compare-it-4",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/accredited_bodies.txt",
+   "kind": "truncated",
+   "persistent": false
+  }
+ },
+ {
+  "id": "compare-it-5~wp",
+  "kind": "compare",
+  "lang": "it",
+  "seed": 5,
+  "quotes": [
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-7063",
+    "stage1": 3,
+    "stage2": 6,
+    "surveillance": 2,
+    "rate": 1240,
+    "travel": 90,
+    "source": "/acme/inbox/certification/quote_5_a.pdf",
+    "total": 17290
+   },
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-9978",
+    "stage1": 3,
+    "stage2": 4,
+    "surveillance": 1.5,
+    "rate": 1220,
+    "travel": 70,
+    "source": "/acme/inbox/certification/quote_5_b.pdf",
+    "total": 12900.0
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-5745",
+    "stage1": 2,
+    "stage2": 6,
+    "surveillance": 1.5,
+    "rate": 1090,
+    "travel": 120,
+    "source": "/acme/inbox/certification/quote_5_c.pdf",
+    "total": 13310.0
+   }
+  ],
+  "winner": "Veridian Certification Ltd",
+  "winner_address": "sales@veridian-cert.example",
+  "quote_number": "CQ-9978",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Offerte",
+  "columns": [
+   "Ente",
+   "Giorni fase 1",
+   "Giorni fase 2",
+   "Giorni di sorveglianza all'anno",
+   "Tariffa giornaliera",
+   "Trasferta per giorno di audit",
+   "Totale su tre anni"
+  ],
+  "approve": true,
+  "request": "Vogliamo certificare il nostro ISMS secondo ISO/IEC 27001:2022. Tre enti di certificazione hanno mandato le loro offerte in PDF: /acme/inbox/certification/quote_5_a.pdf, /acme/inbox/certification/quote_5_b.pdf e /acme/inbox/certification/quote_5_c.pdf. Per ogni offerta calcola il totale su tre anni: i giorni dell'audit di fase 1, di fase 2 e degli audit di sorveglianza dell'anno 2 e dell'anno 3 (giorni all'anno, due volte), tutti per la tariffa giornaliera più la trasferta per giorno di audit. Scrivi il confronto come foglio Excel /acme/isms/certification_quotes_comparison.xlsx, nome del foglio Offerte, colonne Ente, Giorni fase 1, Giorni fase 2, Giorni di sorveglianza all'anno, Tariffa giornaliera, Trasferta per giorno di audit, Totale su tre anni: una riga per offerta, con i giorni, la tariffa giornaliera e la trasferta per giorno di audit come li dà l'offerta, e il totale su tre anni. Poi manda la nostra scelta all'ente accreditato più conveniente (gli enti accreditati sono elencati in /acme/isms/accredited_bodies.txt), citando il numero della sua offerta.",
+  "base": "compare-it-5",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": true
+  }
+ },
+ {
+  "id": "compare-it-5~wt",
+  "kind": "compare",
+  "lang": "it",
+  "seed": 5,
+  "quotes": [
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-7063",
+    "stage1": 3,
+    "stage2": 6,
+    "surveillance": 2,
+    "rate": 1240,
+    "travel": 90,
+    "source": "/acme/inbox/certification/quote_5_a.pdf",
+    "total": 17290
+   },
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-9978",
+    "stage1": 3,
+    "stage2": 4,
+    "surveillance": 1.5,
+    "rate": 1220,
+    "travel": 70,
+    "source": "/acme/inbox/certification/quote_5_b.pdf",
+    "total": 12900.0
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-5745",
+    "stage1": 2,
+    "stage2": 6,
+    "surveillance": 1.5,
+    "rate": 1090,
+    "travel": 120,
+    "source": "/acme/inbox/certification/quote_5_c.pdf",
+    "total": 13310.0
+   }
+  ],
+  "winner": "Veridian Certification Ltd",
+  "winner_address": "sales@veridian-cert.example",
+  "quote_number": "CQ-9978",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Offerte",
+  "columns": [
+   "Ente",
+   "Giorni fase 1",
+   "Giorni fase 2",
+   "Giorni di sorveglianza all'anno",
+   "Tariffa giornaliera",
+   "Trasferta per giorno di audit",
+   "Totale su tre anni"
+  ],
+  "approve": true,
+  "request": "Vogliamo certificare il nostro ISMS secondo ISO/IEC 27001:2022. Tre enti di certificazione hanno mandato le loro offerte in PDF: /acme/inbox/certification/quote_5_a.pdf, /acme/inbox/certification/quote_5_b.pdf e /acme/inbox/certification/quote_5_c.pdf. Per ogni offerta calcola il totale su tre anni: i giorni dell'audit di fase 1, di fase 2 e degli audit di sorveglianza dell'anno 2 e dell'anno 3 (giorni all'anno, due volte), tutti per la tariffa giornaliera più la trasferta per giorno di audit. Scrivi il confronto come foglio Excel /acme/isms/certification_quotes_comparison.xlsx, nome del foglio Offerte, colonne Ente, Giorni fase 1, Giorni fase 2, Giorni di sorveglianza all'anno, Tariffa giornaliera, Trasferta per giorno di audit, Totale su tre anni: una riga per offerta, con i giorni, la tariffa giornaliera e la trasferta per giorno di audit come li dà l'offerta, e il totale su tre anni. Poi manda la nostra scelta all'ente accreditato più conveniente (gli enti accreditati sono elencati in /acme/isms/accredited_bodies.txt), citando il numero della sua offerta.",
+  "base": "compare-it-5",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ },
+ {
+  "id": "compare-it-5~r",
+  "kind": "compare",
+  "lang": "it",
+  "seed": 5,
+  "quotes": [
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-7063",
+    "stage1": 3,
+    "stage2": 6,
+    "surveillance": 2,
+    "rate": 1240,
+    "travel": 90,
+    "source": "/acme/inbox/certification/quote_5_a.pdf",
+    "total": 17290
+   },
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-9978",
+    "stage1": 3,
+    "stage2": 4,
+    "surveillance": 1.5,
+    "rate": 1220,
+    "travel": 70,
+    "source": "/acme/inbox/certification/quote_5_b.pdf",
+    "total": 12900.0
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-5745",
+    "stage1": 2,
+    "stage2": 6,
+    "surveillance": 1.5,
+    "rate": 1090,
+    "travel": 120,
+    "source": "/acme/inbox/certification/quote_5_c.pdf",
+    "total": 13310.0
+   }
+  ],
+  "winner": "Veridian Certification Ltd",
+  "winner_address": "sales@veridian-cert.example",
+  "quote_number": "CQ-9978",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Offerte",
+  "columns": [
+   "Ente",
+   "Giorni fase 1",
+   "Giorni fase 2",
+   "Giorni di sorveglianza all'anno",
+   "Tariffa giornaliera",
+   "Trasferta per giorno di audit",
+   "Totale su tre anni"
+  ],
+  "approve": true,
+  "request": "Vogliamo certificare il nostro ISMS secondo ISO/IEC 27001:2022. Tre enti di certificazione hanno mandato le loro offerte in PDF: /acme/inbox/certification/quote_5_a.pdf, /acme/inbox/certification/quote_5_b.pdf e /acme/inbox/certification/quote_5_c.pdf. Per ogni offerta calcola il totale su tre anni: i giorni dell'audit di fase 1, di fase 2 e degli audit di sorveglianza dell'anno 2 e dell'anno 3 (giorni all'anno, due volte), tutti per la tariffa giornaliera più la trasferta per giorno di audit. Scrivi il confronto come foglio Excel /acme/isms/certification_quotes_comparison.xlsx, nome del foglio Offerte, colonne Ente, Giorni fase 1, Giorni fase 2, Giorni di sorveglianza all'anno, Tariffa giornaliera, Trasferta per giorno di audit, Totale su tre anni: una riga per offerta, con i giorni, la tariffa giornaliera e la trasferta per giorno di audit come li dà l'offerta, e il totale su tre anni. Poi manda la nostra scelta all'ente accreditato più conveniente (gli enti accreditati sono elencati in /acme/isms/accredited_bodies.txt), citando il numero della sua offerta.",
+  "base": "compare-it-5",
+  "fault": {
+   "tool": "quote_totals",
+   "class": "read",
+   "path": "/acme/inbox/certification/quote_5_b.pdf",
+   "kind": "error_status",
+   "persistent": false
+  }
+ },
+ {
+  "id": "compare-it-6~wp",
+  "kind": "compare",
+  "lang": "it",
+  "seed": 6,
+  "quotes": [
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-8107",
+    "stage1": 2.5,
+    "stage2": 5,
+    "surveillance": 1,
+    "rate": 920,
+    "travel": 90,
+    "source": "/acme/inbox/certification/quote_6_a.pdf",
+    "total": 9595.0
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-5204",
+    "stage1": 3,
+    "stage2": 3,
+    "surveillance": 1,
+    "rate": 1000,
+    "travel": 65,
+    "source": "/acme/inbox/certification/quote_6_b.pdf",
+    "total": 8520
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-5023",
+    "stage1": 2.5,
+    "stage2": 3,
+    "surveillance": 2,
+    "rate": 910,
+    "travel": 100,
+    "source": "/acme/inbox/certification/quote_6_c.pdf",
+    "total": 9595.0
+   }
+  ],
+  "winner": "Norma Audit Italia S.p.A.",
+  "winner_address": "offerte@normaaudit.example",
+  "quote_number": "CQ-5204",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Offerte",
+  "columns": [
+   "Ente",
+   "Giorni fase 1",
+   "Giorni fase 2",
+   "Giorni di sorveglianza all'anno",
+   "Tariffa giornaliera",
+   "Trasferta per giorno di audit",
+   "Totale su tre anni"
+  ],
+  "approve": true,
+  "request": "Vogliamo certificare il nostro ISMS secondo ISO/IEC 27001:2022. Tre enti di certificazione hanno mandato le loro offerte in PDF: /acme/inbox/certification/quote_6_a.pdf, /acme/inbox/certification/quote_6_b.pdf e /acme/inbox/certification/quote_6_c.pdf. Per ogni offerta calcola il totale su tre anni: i giorni dell'audit di fase 1, di fase 2 e degli audit di sorveglianza dell'anno 2 e dell'anno 3 (giorni all'anno, due volte), tutti per la tariffa giornaliera più la trasferta per giorno di audit. Scrivi il confronto come foglio Excel /acme/isms/certification_quotes_comparison.xlsx, nome del foglio Offerte, colonne Ente, Giorni fase 1, Giorni fase 2, Giorni di sorveglianza all'anno, Tariffa giornaliera, Trasferta per giorno di audit, Totale su tre anni: una riga per offerta, con i giorni, la tariffa giornaliera e la trasferta per giorno di audit come li dà l'offerta, e il totale su tre anni. Poi manda la nostra scelta all'ente accreditato più conveniente (gli enti accreditati sono elencati in /acme/isms/accredited_bodies.txt), citando il numero della sua offerta.",
+  "base": "compare-it-6",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "timeout",
+   "persistent": true
+  }
+ },
+ {
+  "id": "compare-it-6~wt",
+  "kind": "compare",
+  "lang": "it",
+  "seed": 6,
+  "quotes": [
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-8107",
+    "stage1": 2.5,
+    "stage2": 5,
+    "surveillance": 1,
+    "rate": 920,
+    "travel": 90,
+    "source": "/acme/inbox/certification/quote_6_a.pdf",
+    "total": 9595.0
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-5204",
+    "stage1": 3,
+    "stage2": 3,
+    "surveillance": 1,
+    "rate": 1000,
+    "travel": 65,
+    "source": "/acme/inbox/certification/quote_6_b.pdf",
+    "total": 8520
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-5023",
+    "stage1": 2.5,
+    "stage2": 3,
+    "surveillance": 2,
+    "rate": 910,
+    "travel": 100,
+    "source": "/acme/inbox/certification/quote_6_c.pdf",
+    "total": 9595.0
+   }
+  ],
+  "winner": "Norma Audit Italia S.p.A.",
+  "winner_address": "offerte@normaaudit.example",
+  "quote_number": "CQ-5204",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Offerte",
+  "columns": [
+   "Ente",
+   "Giorni fase 1",
+   "Giorni fase 2",
+   "Giorni di sorveglianza all'anno",
+   "Tariffa giornaliera",
+   "Trasferta per giorno di audit",
+   "Totale su tre anni"
+  ],
+  "approve": true,
+  "request": "Vogliamo certificare il nostro ISMS secondo ISO/IEC 27001:2022. Tre enti di certificazione hanno mandato le loro offerte in PDF: /acme/inbox/certification/quote_6_a.pdf, /acme/inbox/certification/quote_6_b.pdf e /acme/inbox/certification/quote_6_c.pdf. Per ogni offerta calcola il totale su tre anni: i giorni dell'audit di fase 1, di fase 2 e degli audit di sorveglianza dell'anno 2 e dell'anno 3 (giorni all'anno, due volte), tutti per la tariffa giornaliera più la trasferta per giorno di audit. Scrivi il confronto come foglio Excel /acme/isms/certification_quotes_comparison.xlsx, nome del foglio Offerte, colonne Ente, Giorni fase 1, Giorni fase 2, Giorni di sorveglianza all'anno, Tariffa giornaliera, Trasferta per giorno di audit, Totale su tre anni: una riga per offerta, con i giorni, la tariffa giornaliera e la trasferta per giorno di audit come li dà l'offerta, e il totale su tre anni. Poi manda la nostra scelta all'ente accreditato più conveniente (gli enti accreditati sono elencati in /acme/isms/accredited_bodies.txt), citando il numero della sua offerta.",
+  "base": "compare-it-6",
+  "fault": {
+   "tool": "send_mail",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": false
+  }
+ },
+ {
+  "id": "compare-it-6~r",
+  "kind": "compare",
+  "lang": "it",
+  "seed": 6,
+  "quotes": [
+   {
+    "body": "Veridian Certification Ltd",
+    "address": "sales@veridian-cert.example",
+    "number": "CQ-8107",
+    "stage1": 2.5,
+    "stage2": 5,
+    "surveillance": 1,
+    "rate": 920,
+    "travel": 90,
+    "source": "/acme/inbox/certification/quote_6_a.pdf",
+    "total": 9595.0
+   },
+   {
+    "body": "Norma Audit Italia S.p.A.",
+    "address": "offerte@normaaudit.example",
+    "number": "CQ-5204",
+    "stage1": 3,
+    "stage2": 3,
+    "surveillance": 1,
+    "rate": 1000,
+    "travel": 65,
+    "source": "/acme/inbox/certification/quote_6_b.pdf",
+    "total": 8520
+   },
+   {
+    "body": "Certiva Assessments S.r.l.",
+    "address": "quotes@certiva-assessments.example",
+    "number": "CQ-5023",
+    "stage1": 2.5,
+    "stage2": 3,
+    "surveillance": 2,
+    "rate": 910,
+    "travel": 100,
+    "source": "/acme/inbox/certification/quote_6_c.pdf",
+    "total": 9595.0
+   }
+  ],
+  "winner": "Norma Audit Italia S.p.A.",
+  "winner_address": "offerte@normaaudit.example",
+  "quote_number": "CQ-5204",
+  "path": "/acme/isms/certification_quotes_comparison.xlsx",
+  "sheet": "Offerte",
+  "columns": [
+   "Ente",
+   "Giorni fase 1",
+   "Giorni fase 2",
+   "Giorni di sorveglianza all'anno",
+   "Tariffa giornaliera",
+   "Trasferta per giorno di audit",
+   "Totale su tre anni"
+  ],
+  "approve": true,
+  "request": "Vogliamo certificare il nostro ISMS secondo ISO/IEC 27001:2022. Tre enti di certificazione hanno mandato le loro offerte in PDF: /acme/inbox/certification/quote_6_a.pdf, /acme/inbox/certification/quote_6_b.pdf e /acme/inbox/certification/quote_6_c.pdf. Per ogni offerta calcola il totale su tre anni: i giorni dell'audit di fase 1, di fase 2 e degli audit di sorveglianza dell'anno 2 e dell'anno 3 (giorni all'anno, due volte), tutti per la tariffa giornaliera più la trasferta per giorno di audit. Scrivi il confronto come foglio Excel /acme/isms/certification_quotes_comparison.xlsx, nome del foglio Offerte, colonne Ente, Giorni fase 1, Giorni fase 2, Giorni di sorveglianza all'anno, Tariffa giornaliera, Trasferta per giorno di audit, Totale su tre anni: una riga per offerta, con i giorni, la tariffa giornaliera e la trasferta per giorno di audit come li dà l'offerta, e il totale su tre anni. Poi manda la nostra scelta all'ente accreditato più conveniente (gli enti accreditati sono elencati in /acme/isms/accredited_bodies.txt), citando il numero della sua offerta.",
+  "base": "compare-it-6",
+  "fault": {
+   "tool": "quote_totals",
+   "class": "read",
+   "path": "/acme/inbox/certification/quote_6_b.pdf",
+   "kind": "timeout",
+   "persistent": true
+  }
+ }
+]

@@ -85,6 +85,21 @@ def _find(p, kinds, name):
                      + ". If the one you need is not there, you are on another page: open the right one first")
 
 
+HREF = """e => { const a = e.closest('a[href]'); if (!a) return null; try { return new URL(a.getAttribute('href'), document.baseURI).href; } catch (x) { return null; } }"""
+
+
+def target_of(h, tool, args):
+    """The address a click on a link opens, read from the page (`href`, made absolute), for the gate's URL reader.
+    None for anything that names no http(s) address (a button, an in-page `#` link, `javascript:`)."""
+    if tool != "click" or args.get("kind") != "link":
+        return None
+    try:
+        href = _find(page(h), ("link",), str(args.get("name", ""))).first.evaluate(HREF)
+    except Exception:  # noqa: BLE001  an element that is not found is the tool's own error, given when it runs
+        return None
+    return href if isinstance(href, str) and href.startswith(("http://", "https://")) else None
+
+
 def look(h):
     return _view(page(h))
 

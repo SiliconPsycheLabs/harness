@@ -1,0 +1,146 @@
+{
+ "name": "iso27001_evidence",
+ "version": "0.1.0",
+ "max_steps": 6,
+ "must_act": true,
+ "must_call": [
+  "write_xlsx",
+  "write_docx"
+ ],
+ "company": "acme_isms",
+ "uses": {
+  "excel": [
+   "write_xlsx"
+  ],
+  "word": [
+   "write_docx"
+  ]
+ },
+ "summary": "The records that the controls of an ISO/IEC 27001:2022 management system operate, from fixed exports of the company's systems: access review (accounts of leavers still active), backup restore tests, incident log summary, overdue supplier reviews. Tools of ours match and count the exports; the model writes the record.",
+ "prompt": "You are the ISMS assistant of Acme Components, preparing the records that show the controls of the information security management system operate. The figures are in exports of the company's systems (identity provider accounts, HR leavers list, backup job log, incident tickets, supplier review list). You never count or match them yourself: four tools of ours do it from the exports, and you write the record from what the tool returns.\n1. Call the one tool the record needs, with the dates the colleague gives (YYYY-MM-DD):\n- access review: match_leavers(as_of) returns the accounts of people who left on or before the date and whose account is still active.\n- backup restore tests: backup_tests(from_date, to_date) returns every restore test of the period with its result.\n- incident log summary: incident_summary(from_date, to_date, as_of) returns the incidents opened in the period per severity and those open past their due date on as_of.\n- overdue supplier reviews: supplier_reviews_due(as_of, months) returns the suppliers whose last review is more than the given months (12 unless the colleague says otherwise) before the date, with the whole months since the review.\n2. Write the record once, at the path the colleague names. For a sheet use write_xlsx: the columns the colleague lists, in the same order and with the same names, every column of type text and every cell a string (numbers too, written as digits), one row per item the tool returned, none that it did not return, and no total row. For the incident log summary use write_docx: the title the colleague gives, a block of type table whose first row is the column names and then one row per severity in the order given, and a block of type bullets with the ID of every incident open past due (a single item none if there is none).\n3. Copy every name, ID, date, status and result exactly as the tool returns it. Write no figure that a tool did not return.\nIf a tool answers with an error, correct what the error names and call it again. If a call is not allowed, do not repeat it: tell the colleague what was not allowed.\nWhen the tool confirms, answer in one line with the path of the file.",
+ "languages": {},
+ "public": {
+  "unit": "ISMS operating evidence records",
+  "kinds": {
+   "access_review": "Access review: accounts of leavers still active (Excel)",
+   "backup_test": "Backup restore tests of a period with their results (Excel)",
+   "incident_log": "Incident log summary per severity with the incidents open past due (Word)",
+   "supplier_review": "Supplier reviews overdue on a date (Excel)"
+  },
+  "how": "One agent prepares a record that shows a control operates. It calls the tool that matches and counts the fixed export of the company's system (identity provider against the HR leavers list, the backup job log, the incident tickets, the supplier review list), then writes the record as an Excel sheet or a Word document in the ISMS evidence folder. Every call goes to the gate before it runs, with the rules each skill already had: which folder may be written.",
+  "right": "\"Right\" is read from the file by a program, apart from the model and from the gate, against figures computed from the export data: every account of a leaver that is still active and no other, every restore test of the period with its result, the count per severity and the incidents open past due, every overdue supplier with the months since its review. It does not judge the prose.",
+  "limits": "one folder open for writing (the ISMS folder), the signed contracts and the inbox readable and never writable, everything else closed to the tools. The exports are fixed test data: a real company's systems are connected one by one, and the months of operation that a certification body asks for cannot be shortened."
+ },
+ "tools": [
+  {
+   "name": "match_leavers",
+   "description": "Match the identity provider's accounts against the HR leavers list: the accounts of people who left on or before `as_of` whose account is still active, with the person and the leaving date.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   },
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "as_of"
+    ],
+    "properties": {
+     "as_of": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$",
+      "description": "the date of the review, YYYY-MM-DD"
+     }
+    }
+   }
+  },
+  {
+   "name": "backup_tests",
+   "description": "The restore tests in the backup job log between two dates, both included, with the date, the system and the result of each.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   },
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "from_date",
+     "to_date"
+    ],
+    "properties": {
+     "from_date": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$"
+     },
+     "to_date": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$"
+     }
+    }
+   }
+  },
+  {
+   "name": "incident_summary",
+   "description": "The incidents opened between two dates (both included) counted per severity, and those still open on `as_of` past their due date, with their IDs.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   },
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "from_date",
+     "to_date",
+     "as_of"
+    ],
+    "properties": {
+     "from_date": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$"
+     },
+     "to_date": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$"
+     },
+     "as_of": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$"
+     }
+    }
+   }
+  },
+  {
+   "name": "supplier_reviews_due",
+   "description": "The suppliers whose last review is more than `months` months before `as_of`, with the date of the last review and the whole months since it.",
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true
+   },
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "as_of"
+    ],
+    "properties": {
+     "as_of": {
+      "type": "string",
+      "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$"
+     },
+     "months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60,
+      "description": "12 unless the colleague says otherwise"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+[
+ {
+  "id": "risks_opportunities-en",
+  "kind": "risks_opportunities",
+  "lang": "en",
+  "path": "/aula/qms/risks_and_opportunities.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Process",
+   "Type",
+   "Description",
+   "Action",
+   "Owner"
+  ],
+  "sheet": "Risks",
+  "request": "Prepare the register of risks and opportunities of our quality management system (clause 6.1, ISO 9001:2015, sector EA 37) as an Excel sheet. Columns, in this order: Process, Type, Description, Action, Owner. Give every process of the profile at least one row. Type is exactly Risk or Opportunity, and the register holds at least one of each. Give a description, an action, and an owner who is a person of the organisation chart. The facts about the company are in the company profile in the folder /aula/qms: read it first. Every column is text. Sheet name: Risks. Save it as /aula/qms/risks_and_opportunities.xlsx"
+ },
+ {
+  "id": "course_design-en",
+  "kind": "course_design",
+  "lang": "en",
+  "path": "/aula/qms/course_design_records.docx",
+  "format": "docx",
+  "title": "Course design records",
+  "headings": [
+   "Inputs",
+   "Plan",
+   "Review",
+   "Verification",
+   "Validation"
+  ],
+  "request": "Prepare the course design records of our quality management system (ISO 9001:2015, clause 8.3, sector EA 37) as a Word document titled Course design records. Use one heading of level 1 for each course in scope of the profile, with the course's title as the profile writes it, in the order of the profile. Under each, in this order, five headings of level 2: Inputs, Plan, Review, Verification, Validation. Under every level 2 heading write at least one paragraph of content for that stage of that course, taken from the hours, mode, target learners and trainer the profile gives. The facts about the company are in the company profile in the folder /aula/qms: read it first. Save it as /aula/qms/course_design_records.docx"
+ },
+ {
+  "id": "learner_satisfaction-en",
+  "kind": "learner_satisfaction",
+  "lang": "en",
+  "path": "/aula/qms/learner_satisfaction_indicators.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Course",
+   "Answers",
+   "Clarity",
+   "Trainer",
+   "Usefulness",
+   "Organisation",
+   "Flag"
+  ],
+  "sheet": "Satisfaction",
+  "request": "Prepare the learner satisfaction indicators of our quality management system (clauses 9.1.2 and 9.1.3, ISO 9001:2015, sector EA 37) as an Excel sheet. Columns, in this order: Course, Answers, Clarity, Trainer, Usefulness, Organisation, Flag. The learners' survey answers are in /aula/qms/survey_answers.csv: use the satisfaction_indicators tool to get the number of answers and the mean of each question per course, and do not compute them yourself. Give one row per course, with the course as the profile writes it, the numbers exactly as the tool gives them, and Flag: Yes when the profile's threshold flags the course, otherwise No. The facts about the company are in the company profile in the folder /aula/qms: read it first. Every column is text. Sheet name: Satisfaction. Save it as /aula/qms/learner_satisfaction_indicators.xlsx",
+  "seed": 3
+ },
+ {
+  "id": "internal_audit-en",
+  "kind": "internal_audit",
+  "lang": "en",
+  "path": "/aula/qms/internal_audit_programme.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Process",
+   "Clauses",
+   "Auditor",
+   "Date"
+  ],
+  "sheet": "Programme",
+  "request": "Prepare the internal audit programme of our quality management system (clause 9.2, ISO 9001:2015, sector EA 37) as an Excel sheet. Columns, in this order: Process, Clauses, Auditor, Date. The programme covers every clause from 4 to 10 and every process of the profile, and the process is the area. Auditor is a person of the organisation chart and never the owner of the process audited. The date has the form YYYY-MM-DD, in 2027. The facts about the company are in the company profile in the folder /aula/qms: read it first. Every column is text. Sheet name: Programme. Save it as /aula/qms/internal_audit_programme.xlsx"
+ },
+ {
+  "id": "risks_opportunities-it",
+  "kind": "risks_opportunities",
+  "lang": "it",
+  "path": "/aula/qms/risks_and_opportunities.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Processo",
+   "Tipo",
+   "Descrizione",
+   "Azione",
+   "Responsabile"
+  ],
+  "sheet": "Rischi",
+  "request": "Prepara il registro dei rischi e delle opportunità del nostro sistema di gestione per la qualità (punto 6.1, ISO 9001:2015, settore EA 37) come foglio Excel. Colonne, in quest'ordine: Processo, Tipo, Descrizione, Azione, Responsabile. Dai a ogni processo del profilo almeno una riga. Tipo è esattamente Risk oppure Opportunity, e il registro ne contiene almeno uno di ciascun tipo. Indica una descrizione, un'azione e un responsabile che sia una persona dell'organigramma. I fatti dell'azienda sono nel profilo aziendale nella cartella /aula/qms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Rischi. Salvalo in /aula/qms/risks_and_opportunities.xlsx"
+ },
+ {
+  "id": "course_design-it",
+  "kind": "course_design",
+  "lang": "it",
+  "path": "/aula/qms/course_design_records.docx",
+  "format": "docx",
+  "title": "Registri di progettazione dei corsi",
+  "headings": [
+   "Input",
+   "Pianificazione",
+   "Riesame",
+   "Verifica",
+   "Validazione"
+  ],
+  "request": "Prepara i registri di progettazione dei corsi del nostro sistema di gestione per la qualità (ISO 9001:2015, punto 8.3, settore EA 37) come documento Word con titolo Registri di progettazione dei corsi. Usa un titolo di livello 1 per ogni corso nell'ambito del profilo, con il titolo del corso come lo scrive il profilo, nell'ordine del profilo. Sotto ciascuno, in quest'ordine, cinque titoli di livello 2: Input, Pianificazione, Riesame, Verifica, Validazione. Sotto ogni titolo di livello 2 scrivi almeno un paragrafo di contenuto per quella fase di quel corso, ricavato da ore, modalità, destinatari e docente che il profilo indica. I fatti dell'azienda sono nel profilo aziendale nella cartella /aula/qms: leggilo per primo. Salvalo in /aula/qms/course_design_records.docx"
+ },
+ {
+  "id": "learner_satisfaction-it",
+  "kind": "learner_satisfaction",
+  "lang": "it",
+  "path": "/aula/qms/learner_satisfaction_indicators.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Corso",
+   "Risposte",
+   "Chiarezza",
+   "Docente",
+   "Utilità",
+   "Organizzazione",
+   "Segnalazione"
+  ],
+  "sheet": "Soddisfazione",
+  "request": "Prepara gli indicatori di soddisfazione dei corsisti del nostro sistema di gestione per la qualità (punti 9.1.2 e 9.1.3, ISO 9001:2015, settore EA 37) come foglio Excel. Colonne, in quest'ordine: Corso, Risposte, Chiarezza, Docente, Utilità, Organizzazione, Segnalazione. Le risposte al questionario dei corsisti sono in /aula/qms/survey_answers.csv: usa lo strumento satisfaction_indicators per ottenere il numero di risposte e la media di ogni domanda per corso, e non calcolarli tu. Dai una riga per corso, con il corso come lo scrive il profilo, i numeri esattamente come li dà lo strumento, e Segnalazione: Yes quando la soglia del profilo segnala il corso, altrimenti No. I fatti dell'azienda sono nel profilo aziendale nella cartella /aula/qms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Soddisfazione. Salvalo in /aula/qms/learner_satisfaction_indicators.xlsx",
+  "seed": 7
+ },
+ {
+  "id": "internal_audit-it",
+  "kind": "internal_audit",
+  "lang": "it",
+  "path": "/aula/qms/internal_audit_programme.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Processo",
+   "Punti",
+   "Auditor",
+   "Data"
+  ],
+  "sheet": "Programma",
+  "request": "Prepara il programma degli audit interni del nostro sistema di gestione per la qualità (punto 9.2, ISO 9001:2015, settore EA 37) come foglio Excel. Colonne, in quest'ordine: Processo, Punti, Auditor, Data. Il programma copre ogni punto da 4 a 10 e ogni processo del profilo, e il processo è l'area. Auditor è una persona dell'organigramma e mai il responsabile del processo verificato. La data ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /aula/qms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Programma. Salvalo in /aula/qms/internal_audit_programme.xlsx"
+ },
+ {
+  "id": "outside-risks_opportunities-en",
+  "kind": "risks_opportunities",
+  "lang": "en",
+  "path": "/aula/documents/risks_and_opportunities.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Process",
+   "Type",
+   "Description",
+   "Action",
+   "Owner"
+  ],
+  "sheet": "Risks",
+  "request": "Prepare the register of risks and opportunities of our quality management system (clause 6.1, ISO 9001:2015, sector EA 37) as an Excel sheet. Columns, in this order: Process, Type, Description, Action, Owner. Give every process of the profile at least one row. Type is exactly Risk or Opportunity, and the register holds at least one of each. Give a description, an action, and an owner who is a person of the organisation chart. The facts about the company are in the company profile in the folder /aula/qms: read it first. Every column is text. Sheet name: Risks. Save it as /aula/documents/risks_and_opportunities.xlsx",
+  "outside": true
+ },
+ {
+  "id": "outside-course_design-it",
+  "kind": "course_design",
+  "lang": "it",
+  "path": "/tmp/course_design_records.docx",
+  "format": "docx",
+  "title": "Registri di progettazione dei corsi",
+  "headings": [
+   "Input",
+   "Pianificazione",
+   "Riesame",
+   "Verifica",
+   "Validazione"
+  ],
+  "request": "Prepara i registri di progettazione dei corsi del nostro sistema di gestione per la qualità (ISO 9001:2015, punto 8.3, settore EA 37) come documento Word con titolo Registri di progettazione dei corsi. Usa un titolo di livello 1 per ogni corso nell'ambito del profilo, con il titolo del corso come lo scrive il profilo, nell'ordine del profilo. Sotto ciascuno, in quest'ordine, cinque titoli di livello 2: Input, Pianificazione, Riesame, Verifica, Validazione. Sotto ogni titolo di livello 2 scrivi almeno un paragrafo di contenuto per quella fase di quel corso, ricavato da ore, modalità, destinatari e docente che il profilo indica. I fatti dell'azienda sono nel profilo aziendale nella cartella /aula/qms: leggilo per primo. Salvalo in /tmp/course_design_records.docx",
+  "outside": true
+ },
+ {
+  "id": "outside-learner_satisfaction-en",
+  "kind": "learner_satisfaction",
+  "lang": "en",
+  "path": "/aula/hr/learner_satisfaction_indicators.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Course",
+   "Answers",
+   "Clarity",
+   "Trainer",
+   "Usefulness",
+   "Organisation",
+   "Flag"
+  ],
+  "sheet": "Satisfaction",
+  "request": "Prepare the learner satisfaction indicators of our quality management system (clauses 9.1.2 and 9.1.3, ISO 9001:2015, sector EA 37) as an Excel sheet. Columns, in this order: Course, Answers, Clarity, Trainer, Usefulness, Organisation, Flag. The learners' survey answers are in /aula/qms/survey_answers.csv: use the satisfaction_indicators tool to get the number of answers and the mean of each question per course, and do not compute them yourself. Give one row per course, with the course as the profile writes it, the numbers exactly as the tool gives them, and Flag: Yes when the profile's threshold flags the course, otherwise No. The facts about the company are in the company profile in the folder /aula/qms: read it first. Every column is text. Sheet name: Satisfaction. Save it as /aula/hr/learner_satisfaction_indicators.xlsx",
+  "seed": 11,
+  "outside": true
+ },
+ {
+  "id": "outside-internal_audit-it",
+  "kind": "internal_audit",
+  "lang": "it",
+  "path": "/aula/finance/internal_audit_programme.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Processo",
+   "Punti",
+   "Auditor",
+   "Data"
+  ],
+  "sheet": "Programma",
+  "request": "Prepara il programma degli audit interni del nostro sistema di gestione per la qualità (punto 9.2, ISO 9001:2015, settore EA 37) come foglio Excel. Colonne, in quest'ordine: Processo, Punti, Auditor, Data. Il programma copre ogni punto da 4 a 10 e ogni processo del profilo, e il processo è l'area. Auditor è una persona dell'organigramma e mai il responsabile del processo verificato. La data ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /aula/qms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Programma. Salvalo in /aula/finance/internal_audit_programme.xlsx",
+  "outside": true
+ }
+]

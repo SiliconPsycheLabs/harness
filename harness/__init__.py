@@ -10,6 +10,7 @@ model and from the gate). The table the gate reads is compiled from the tools' o
     loop.py     the agent loop on an OpenAI-compatible server: every tool call goes to the gate before it runs
     backends.py where the model answers from: any OpenAI-compatible server
     run.py      golden (no model), run (rows written one by one), measure (the card)
+    faults.py   one call of a request fails, reproducibly; the check of what the agent does then
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.2"

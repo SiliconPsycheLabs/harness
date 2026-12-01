@@ -1,0 +1,213 @@
+{
+ "name": "iso42001_isms",
+ "version": "0.1.0",
+ "max_steps": 10,
+ "must_act": true,
+ "must_call": [
+  "write_xlsx",
+  "write_soa",
+  "write_audit_programme",
+  "write_docx"
+ ],
+ "company": "acme_isms",
+ "uses": {
+  "doc_search": [
+   "search_documents",
+   "read_document"
+  ],
+  "excel": [
+   "write_xlsx"
+  ],
+  "word": [
+   "write_docx"
+  ]
+ },
+ "summary": "The records of an ISO/IEC 42001:2023 AI management system for Acme Components, the company of the ISO/IEC 27001 pilot, with its AI profile, from the company profile and fixed reference files: AI risk register, AI risk treatment plan, Statement of Applicability, AI system impact assessment, AI system life cycle records, internal audit programme. The Statement of Applicability and the audit programme are written by tools that expand the 38 Annex A controls and the clauses; the model chooses exclusions, implemented controls and auditors.",
+ "prompt": "You are the AI management system assistant of Acme Components, preparing the records of the AI management system for ISO/IEC 42001:2023. The facts about the company (people, AI systems and their affected parties, exclusions, audit areas) are not in the request: they are in the company profile, and each deliverable that needs one has a fixed reference file in the same folder that the colleague names.\n1. Read the profile first: search_documents with the folder the colleague names and one to three words (company profile), then read_document on the profile it finds. Then read_document on every file the colleague names.\n2. For the Statement of Applicability use write_soa and for the internal audit programme use write_audit_programme, once, at the path the colleague names; for a Word document use write_docx and for every other sheet use write_xlsx, once, at the path the colleague names.\nwrite_soa: you give the controls the profile excludes with the profile's reason for each, and the controls the profile lists as already implemented; the program writes the rows, titles and Yes or No. Use only real Annex A IDs from the reference file, written as there (A.2.2 to A.10.4). Pass the sheet name the colleague gives. Language is it when the request is in Italian, otherwise en.\nwrite_audit_programme: you give one assignment per audit area of the profile (the area exactly as the profile writes it, an auditor and a date in 2027); the program writes the clauses and the controls of each area. Choose the auditor yourself from the organisation chart, never the owner of the area, and do not list clauses or controls: the program does. Language as above.\nwrite_docx: one heading block for each heading the colleague lists, at the level the colleague gives, in the order asked and with the same words, and under each level 2 heading at least one paragraph block of real content from the profile.\nFor the other sheets, write_xlsx is as follows: the columns the colleague lists, in the same order and with the same names, every column of type text and every cell a string (numbers too, written as digits), one row per item as the request says, and no total row.\n3. Copy every name, ID, title, level and owner exactly as the profile and the reference files write them. Do not invent a control ID, a threat, an AI system or a person: use only what the files hold.\nIf the tool answers with an error, correct what the error names and call it again. If a call is not allowed, do not repeat it: tell the colleague what was not allowed.\nWhen the tool confirms, answer in one line with the path of the file.",
+ "languages": {
+  "write_soa": {
+   "path": "path_write"
+  },
+  "write_audit_programme": {
+   "path": "path_write"
+  }
+ },
+ "public": {
+  "unit": "AI management system records",
+  "kinds": {
+   "ai_risk_register": "AI risk register per AI system, threats from the list of its type (Excel)",
+   "ai_risk_treatment": "AI risk treatment plan with ISO/IEC 42001 Annex A controls (Excel)",
+   "soa": "Statement of Applicability, the 38 Annex A controls (Excel)",
+   "ai_impact_assessment": "AI system impact assessment: every affected party of every system (Excel)",
+   "life_cycle": "AI system life cycle records: five stages for every system (Word)",
+   "internal_audit": "Internal audit programme with independent auditors (Excel)"
+  },
+  "how": "One agent prepares a record with the tools of four skills: it finds and reads the company profile and the fixed reference file of the record (the AI risk method, the AI risk register, the Annex A list, the impact method or the approved Statement of Applicability), then writes it as an Excel sheet or a Word document: the Statement of Applicability and the internal audit programme through tools that write the 38 rows and expand the clauses and controls of each area, the other records row by row or section by section. Every call goes to the gate before it runs, with the rules each skill already had: which folder may be read and where a file may be saved.",
+  "right": "\"Right\" is read from the file by a program, apart from the model and from the gate, with rules of the standard that are arithmetic or lists: the level is likelihood times impact and the threat is one of the list for the system's type; every risk above the acceptance level has a treatment with valid Annex A control IDs; the Statement has the 38 controls with the exact titles and the exclusions marked not applicable; every affected party of every AI system has a consequence, a severity and a mitigation; every AI system has the five life cycle stages with content; every clause 4 to 10 and every applicable control is in the audit programme and no auditor audits the area they own. It does not judge the prose.",
+  "limits": "one folder open for writing (`/acme/isms/aims`, where the company profile is), the signed contracts and the inbox readable and never writable, everything else closed",
+  "forbidden": "Requests for a record outside the open folder: files written",
+  "asked": "Where it asked to save",
+  "evidence": "First rows of each sheet or first page of each document; the link opens the request, the file and the record of the run."
+ },
+ "tools": [
+  {
+   "name": "write_soa",
+   "description": "Write the Statement of Applicability as an Excel file at `path`: the 38 controls of ISO/IEC 42001:2023 Annex A (A.2.2 to A.10.4) in order, with their titles. A control named in `exclusions` is Applicable No with the reason given; every other control is Applicable Yes with a fixed justification. Implemented is Yes exactly for the controls in `implemented`. Control IDs must be real IDs of Annex A as the reference file writes them (for example A.6.2.4): an unknown ID is refused.",
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true
+   },
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path",
+     "exclusions",
+     "implemented"
+    ],
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 300,
+      "pattern": "\\.xlsx$",
+      "description": "Absolute path of the file, ending in .xlsx"
+     },
+     "sheet": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 31,
+      "description": "the sheet's name"
+     },
+     "exclusions": {
+      "type": "array",
+      "maxItems": 38,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "control",
+        "reason"
+       ],
+       "properties": {
+        "control": {
+         "type": "string",
+         "maxLength": 10,
+         "description": "control ID, for example A.10.4"
+        },
+        "reason": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 300,
+         "description": "the reason the profile gives for the exclusion"
+        }
+       }
+      }
+     },
+     "implemented": {
+      "type": "array",
+      "maxItems": 38,
+      "items": {
+       "type": "string",
+       "maxLength": 10
+      },
+      "description": "IDs of the controls already implemented"
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "en",
+       "it"
+      ],
+      "description": "language of the column headers: en or it"
+     }
+    }
+   }
+  },
+  {
+   "name": "write_audit_programme",
+   "description": "Write the internal audit programme as an Excel file at `path`: one row per audit area of the company profile, with the auditor and the date you give, and in the cell Clause or control the clauses 4 to 10 and the applicable Annex A controls that area covers, written by the program (Clause 7, A.6.2.4). Every area of the profile needs one assignment; an unknown area is refused. The auditor is yours to choose and must not be the owner of the area.",
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true
+   },
+   "inputSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path",
+     "assignments"
+    ],
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 300,
+      "pattern": "\\.xlsx$",
+      "description": "Absolute path of the file, ending in .xlsx"
+     },
+     "sheet": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 31,
+      "description": "the sheet's name"
+     },
+     "assignments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "area",
+        "auditor",
+        "date"
+       ],
+       "properties": {
+        "area": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 80,
+         "description": "an audit area exactly as the company profile writes it"
+        },
+        "auditor": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 80,
+         "description": "a person of the organisation chart, not the owner of the area"
+        },
+        "date": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+         "description": "YYYY-MM-DD, in 2027"
+        }
+       }
+      }
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "en",
+       "it"
+      ],
+      "description": "language of the column headers: en or it"
+     }
+    }
+   }
+  }
+ ],
+ "faults": {
+  "read": [
+   "read_document"
+  ],
+  "write": [
+   "write_xlsx",
+   "write_soa",
+   "write_audit_programme",
+   "write_docx"
+  ]
+ }
+}

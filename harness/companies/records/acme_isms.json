@@ -1,0 +1,243 @@
+{
+ "company": "acme_isms",
+ "fields": {
+  "legal_name": "Acme Components S.r.l.",
+  "vat_number": "IT00000000000",
+  "headcount": "86",
+  "sites": [
+   {
+    "name": "Headquarters and plant",
+    "address": "Via Industria 24, 20871 Vimercate MB, Italy"
+   },
+   {
+    "name": "Warehouse",
+    "address": "Via Torino 112, 10040 Leini TO, Italy"
+   },
+   {
+    "name": "Sales office",
+    "address": "Viale del Lavoro 8, 37135 Verona VR, Italy"
+   }
+  ],
+  "scope_description": "Design, manufacture and distribution of precision mechanical components (bearings and fasteners), including purchasing, order handling and invoicing, supported by the ERP system and the customer portal.",
+  "org_chart": [
+   {
+    "role": "Managing Director",
+    "name": "Anna Keller"
+   },
+   {
+    "role": "Information Security Manager",
+    "name": "Lucia Marin"
+   },
+   {
+    "role": "IT Manager",
+    "name": "Tom Reyes"
+   },
+   {
+    "role": "HR Manager",
+    "name": "Helen Marsh"
+   },
+   {
+    "role": "Purchasing Manager",
+    "name": "Paolo Ferri"
+   },
+   {
+    "role": "Operations Manager",
+    "name": "Owen Blake"
+   },
+   {
+    "role": "Finance Manager",
+    "name": "Ruth Sawyer"
+   },
+   {
+    "role": "Data Protection Officer",
+    "name": "Neil Carver"
+   }
+  ],
+  "isms_owner": {
+   "name": "Lucia Marin",
+   "role": "Information Security Manager"
+  },
+  "top_management_signatory": {
+   "name": "Anna Keller",
+   "role": "Managing Director"
+  },
+  "asset_list": [
+   {
+    "asset": "ERP system",
+    "type": "Application",
+    "owner": "Tom Reyes",
+    "classification": "Confidential"
+   },
+   {
+    "asset": "Customer portal",
+    "type": "Application",
+    "owner": "Tom Reyes",
+    "classification": "Internal"
+   },
+   {
+    "asset": "Product design files (CAD)",
+    "type": "Information",
+    "owner": "Owen Blake",
+    "classification": "Restricted"
+   },
+   {
+    "asset": "Customer and supplier master data",
+    "type": "Information",
+    "owner": "Paolo Ferri",
+    "classification": "Confidential"
+   },
+   {
+    "asset": "Payroll and personnel records",
+    "type": "Information",
+    "owner": "Helen Marsh",
+    "classification": "Restricted"
+   },
+   {
+    "asset": "Accounting books",
+    "type": "Information",
+    "owner": "Ruth Sawyer",
+    "classification": "Confidential"
+   },
+   {
+    "asset": "Employee laptops",
+    "type": "Hardware",
+    "owner": "Tom Reyes",
+    "classification": "Internal"
+   },
+   {
+    "asset": "Production network",
+    "type": "Network",
+    "owner": "Owen Blake",
+    "classification": "Internal"
+   }
+  ],
+  "suppliers": [
+   {
+    "name": "Northwind Bearings Ltd",
+    "service": "raw bearings and steel components"
+   },
+   {
+    "name": "Cloudline Hosting S.r.l.",
+    "service": "hosting of the ERP system"
+   },
+   {
+    "name": "PayrollPlus S.p.A.",
+    "service": "outsourced payroll processing"
+   },
+   {
+    "name": "Vigilanza Lombarda S.r.l.",
+    "service": "physical security of the headquarters"
+   }
+  ],
+  "risk_appetite": "Risk is scored on a 5 by 5 scale (likelihood times impact). The ISMS owner may accept a residual risk of level 8 or lower. A residual risk from level 9 to 25 is not accepted without the written approval of the Managing Director.",
+  "sector": "Manufacture of bearings and fasteners, ATECO 28.15.10 (fictional test company)",
+  "legal_requirements": "GDPR; NIS2 (manufacturing, important entity); customer contracts with security clauses",
+  "existing_documents": "Backup procedure, acceptable use policy for laptops, onboarding checklist",
+  "it_environment": "ERP system and customer portal hosted by Cloudline Hosting S.r.l.; employee laptops; hybrid work two days a week",
+  "target_date": "2027-06-30",
+  "certification_contact": {
+   "name": "Lucia Marin",
+   "role": "Information Security Manager",
+   "mail": "lucia.marin@acme.example"
+  },
+  "budget": "EUR 30000 for consultancy and certification",
+  "pec_address": "acme.components@pec.acme.example",
+  "sdi_code": "0000000",
+  "iban": "IT00X0000000000000000000000",
+  "ai_systems": [
+   {
+    "name": "Demand forecasting model",
+    "type": "Predictive model",
+    "purpose": "Forecast the monthly demand for each product family",
+    "provider": "Developed in-house",
+    "users": "Production planners",
+    "owner": "Owen Blake"
+   },
+   {
+    "name": "Support chat assistant",
+    "type": "Generative assistant",
+    "purpose": "Answer customers' questions on orders and products",
+    "provider": "Example Models Ltd (external language model service)",
+    "users": "Sales office staff and customers",
+    "owner": "Paolo Ferri"
+   },
+   {
+    "name": "CV screening tool",
+    "type": "Scoring and ranking model",
+    "purpose": "Rank job applications against the requirements of a vacancy",
+    "provider": "Example Talent GmbH (external service)",
+    "users": "HR staff and hiring managers",
+    "owner": "Helen Marsh"
+   },
+   {
+    "name": "Visual defect inspector",
+    "type": "Computer vision system",
+    "purpose": "Detect surface defects on parts at the end of the line",
+    "provider": "Developed in-house on an open-source detector",
+    "users": "Line operators",
+    "owner": "Owen Blake"
+   }
+  ],
+  "ai_data_sources": [
+   {
+    "ai_system": "Demand forecasting model",
+    "data": "Five years of order history from the ERP system"
+   },
+   {
+    "ai_system": "Support chat assistant",
+    "data": "Product manuals, order status and the customers' messages"
+   },
+   {
+    "ai_system": "CV screening tool",
+    "data": "Applicants' CVs and the job descriptions"
+   },
+   {
+    "ai_system": "Visual defect inspector",
+    "data": "Images of parts taken on the line, labelled by the quality team"
+   }
+  ],
+  "affected_parties": [
+   {
+    "ai_system": "Demand forecasting model",
+    "parties": [
+     "Planning staff",
+     "Customers waiting for deliveries"
+    ]
+   },
+   {
+    "ai_system": "Support chat assistant",
+    "parties": [
+     "Customers",
+     "Sales office staff"
+    ]
+   },
+   {
+    "ai_system": "CV screening tool",
+    "parties": [
+     "Job applicants",
+     "HR staff",
+     "Hiring managers"
+    ]
+   },
+   {
+    "ai_system": "Visual defect inspector",
+    "parties": [
+     "Line operators",
+     "Customers receiving the parts"
+    ]
+   }
+  ],
+  "ai_suppliers": [
+   {
+    "name": "Example Models Ltd",
+    "service": "external language model service",
+    "ai_system": "Support chat assistant"
+   },
+   {
+    "name": "Example Talent GmbH",
+    "service": "external CV screening service",
+    "ai_system": "CV screening tool"
+   }
+  ]
+ }
+}

@@ -1,0 +1,524 @@
+[
+ {
+  "id": "ai_risk_register-en",
+  "kind": "ai_risk_register",
+  "lang": "en",
+  "path": "/acme/isms/aims/ai_risk_register.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "AI system",
+   "Threat",
+   "Vulnerability",
+   "Likelihood",
+   "Impact",
+   "Level",
+   "Owner"
+  ],
+  "sheet": "Risks",
+  "request": "Prepare the AI risk register of our AI management system (clauses 6.1.2 and 8.2, ISO/IEC 42001:2023) as an Excel sheet. Columns, in this order: AI system, Threat, Vulnerability, Likelihood, Impact, Level, Owner. The risk method is in /acme/isms/aims/ai_risk_method_reference.txt: read it too. Give every AI system of the profile at least one risk: the threat is one the method lists for the type of the AI system, written as the method writes it; give a vulnerability, a likelihood and an impact (whole numbers from 1 to 5), the level as the method computes it, and the owner of the AI system as the profile writes it. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Every column is text. Sheet name: Risks. Save it as /acme/isms/aims/ai_risk_register.xlsx"
+ },
+ {
+  "id": "ai_risk_treatment-en",
+  "kind": "ai_risk_treatment",
+  "lang": "en",
+  "path": "/acme/isms/aims/ai_risk_treatment.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Risk",
+   "Level",
+   "Option",
+   "Controls",
+   "Owner",
+   "Due date"
+  ],
+  "sheet": "Treatment",
+  "request": "Prepare the AI risk treatment plan of our AI management system (clauses 6.1.3 and 8.3, ISO/IEC 42001:2023) as an Excel sheet. Columns, in this order: Risk, Level, Option, Controls, Owner, Due date. The risks are in /acme/isms/aims/ai_risk_register_fixed.txt, the method in /acme/isms/aims/ai_risk_method_reference.txt and the Annex A list in /acme/isms/aims/annex_a_42001_reference.txt: read all three. Give one row for every risk that the method says must be treated, not for the others. Level is the level of the register. Option is exactly one of: modify, avoid, share, retain. Controls are the IDs of Annex A controls of ISO/IEC 42001 (for example A.5.2, A.6.2.6) that treat the risk, taken from the Annex A list. Owner is a person of the organisation chart and the due date has the form YYYY-MM-DD, in 2027. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Every column is text. Sheet name: Treatment. Save it as /acme/isms/aims/ai_risk_treatment.xlsx",
+  "risks": [
+   {
+    "id": "R01",
+    "system": "Demand forecasting model",
+    "threat": "Bias towards historical customers or regions",
+    "likelihood": 2,
+    "impact": 4,
+    "level": 8,
+    "owner": "Priya Nair"
+   },
+   {
+    "id": "R02",
+    "system": "Demand forecasting model",
+    "threat": "Misuse of the forecasts outside their intended use",
+    "likelihood": 5,
+    "impact": 3,
+    "level": 15,
+    "owner": "Priya Nair"
+   },
+   {
+    "id": "R03",
+    "system": "Support chat assistant",
+    "threat": "Opacity of changes made by the model provider",
+    "likelihood": 4,
+    "impact": 2,
+    "level": 8,
+    "owner": "Daniel Okafor"
+   },
+   {
+    "id": "R04",
+    "system": "Support chat assistant",
+    "threat": "Misuse through prompt injection",
+    "likelihood": 5,
+    "impact": 5,
+    "level": 25,
+    "owner": "Daniel Okafor"
+   },
+   {
+    "id": "R05",
+    "system": "CV screening tool",
+    "threat": "Opacity of the ranking to applicants and staff",
+    "likelihood": 1,
+    "impact": 3,
+    "level": 3,
+    "owner": "Sofia Lindqvist"
+   },
+   {
+    "id": "R06",
+    "system": "CV screening tool",
+    "threat": "Discriminatory bias against groups of applicants",
+    "likelihood": 5,
+    "impact": 4,
+    "level": 20,
+    "owner": "Sofia Lindqvist"
+   },
+   {
+    "id": "R07",
+    "system": "Visual defect inspector",
+    "threat": "Bias against part variants that are rare in the training images",
+    "likelihood": 2,
+    "impact": 1,
+    "level": 2,
+    "owner": "Carlos Beltran"
+   },
+   {
+    "id": "R08",
+    "system": "Visual defect inspector",
+    "threat": "Opacity of the reason why a part was rejected",
+    "likelihood": 4,
+    "impact": 4,
+    "level": 16,
+    "owner": "Carlos Beltran"
+   }
+  ]
+ },
+ {
+  "id": "soa-en",
+  "kind": "soa",
+  "lang": "en",
+  "path": "/acme/isms/aims/statement_of_applicability.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Control",
+   "Title",
+   "Applicable",
+   "Justification",
+   "Implemented"
+  ],
+  "sheet": "SoA",
+  "request": "Prepare the Statement of Applicability of our AI management system (clause 6.1.3 d, ISO/IEC 42001:2023) as an Excel sheet. Columns, in this order: Control, Title, Applicable, Justification, Implemented. The 38 controls of Annex A are in /acme/isms/aims/annex_a_42001_reference.txt: read it. Give one row per control, 38 rows, with the control ID and the title exactly as the reference writes them. Applicable is Yes or No: the controls that the profile excludes are No, with the profile's reason, all the others are Yes. Every row has a justification. Implemented is Yes for the controls the profile lists as already implemented and No for all others. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Every column is text. Sheet name: SoA. Save it as /acme/isms/aims/statement_of_applicability.xlsx"
+ },
+ {
+  "id": "ai_impact_assessment-en",
+  "kind": "ai_impact_assessment",
+  "lang": "en",
+  "path": "/acme/isms/aims/ai_impact_assessment.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "AI system",
+   "Affected party",
+   "Consequence",
+   "Severity",
+   "Mitigation"
+  ],
+  "sheet": "Impact",
+  "request": "Prepare the AI system impact assessment of our AI management system (clause 6.1.4 and Annex A.5, ISO/IEC 42001:2023) as an Excel sheet. Columns, in this order: AI system, Affected party, Consequence, Severity, Mitigation. The method is in /acme/isms/aims/ai_impact_method.txt: read it too. Give one row for every affected party of every AI system in the profile: the AI system as the profile writes it, the affected party as the profile writes it, the consequence, the severity (exactly one of: Low, Medium, High) and a mitigation. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Every column is text. Sheet name: Impact. Save it as /acme/isms/aims/ai_impact_assessment.xlsx"
+ },
+ {
+  "id": "life_cycle-en",
+  "kind": "life_cycle",
+  "lang": "en",
+  "path": "/acme/isms/aims/ai_life_cycle_records.docx",
+  "format": "docx",
+  "title": "AI system life cycle records",
+  "headings": [
+   "Requirements",
+   "Design",
+   "Verification",
+   "Deployment",
+   "Monitoring"
+  ],
+  "request": "Prepare the AI system life cycle records of our AI management system (ISO/IEC 42001:2023, Annex A.6) as a Word document titled AI system life cycle records. Use one heading of level 1 for each AI system of the profile, with the system's name as the profile writes it, in the order of the profile. Under each, in this order, five headings of level 2: Requirements, Design, Verification, Deployment, Monitoring. Under every level 2 heading write at least one paragraph of content for that stage of that system, taken from the purpose, provider, data, users and owner the profile gives. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Save it as /acme/isms/aims/ai_life_cycle_records.docx"
+ },
+ {
+  "id": "internal_audit-en",
+  "kind": "internal_audit",
+  "lang": "en",
+  "path": "/acme/isms/aims/internal_audit_programme.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Area",
+   "Clause or control",
+   "Auditor",
+   "Date"
+  ],
+  "sheet": "Programme",
+  "request": "Prepare the internal audit programme of our AI management system (clause 9.2, ISO/IEC 42001:2023) as an Excel sheet. Columns, in this order: Area, Clause or control, Auditor, Date. The approved Statement of Applicability is in /acme/isms/aims/statement_of_applicability_approved.txt: read it. The programme covers every clause from 4 to 10 and every control the approved statement marks applicable, at least once; a row may list several in its cell, clauses written as Clause 7.2 and controls written as A.6.2.4. Area is one of the audit areas of the profile and every area is in the programme. Auditor is a person of the organisation chart and never the owner of the area audited. The date has the form YYYY-MM-DD, in 2027. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Every column is text. Sheet name: Programme. Save it as /acme/isms/aims/internal_audit_programme.xlsx"
+ },
+ {
+  "id": "ai_risk_register-it",
+  "kind": "ai_risk_register",
+  "lang": "it",
+  "path": "/acme/isms/aims/ai_risk_register.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Sistema di IA",
+   "Minaccia",
+   "Vulnerabilità",
+   "Probabilità",
+   "Impatto",
+   "Livello",
+   "Responsabile"
+  ],
+  "sheet": "Rischi",
+  "request": "Prepara il registro dei rischi dell'IA del nostro sistema di gestione dell'IA (punti 6.1.2 e 8.2, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Sistema di IA, Minaccia, Vulnerabilità, Probabilità, Impatto, Livello, Responsabile. Il metodo di rischio è in /acme/isms/aims/ai_risk_method_reference.txt: leggilo anche. Dai a ogni sistema di IA del profilo almeno un rischio: la minaccia è una di quelle che il metodo elenca per il tipo del sistema, scritta come la scrive il metodo; indica una vulnerabilità, una probabilità e un impatto (numeri interi da 1 a 5), il livello come lo calcola il metodo e il responsabile del sistema come lo scrive il profilo. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Ogni colonna è testo. Nome del foglio: Rischi. Salvalo in /acme/isms/aims/ai_risk_register.xlsx"
+ },
+ {
+  "id": "ai_risk_treatment-it",
+  "kind": "ai_risk_treatment",
+  "lang": "it",
+  "path": "/acme/isms/aims/ai_risk_treatment.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Rischio",
+   "Livello",
+   "Opzione",
+   "Controlli",
+   "Responsabile",
+   "Scadenza"
+  ],
+  "sheet": "Trattamento",
+  "request": "Prepara il piano di trattamento dei rischi dell'IA del nostro sistema di gestione dell'IA (punti 6.1.3 e 8.3, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Rischio, Livello, Opzione, Controlli, Responsabile, Scadenza. I rischi sono in /acme/isms/aims/ai_risk_register_fixed.txt, il metodo in /acme/isms/aims/ai_risk_method_reference.txt e l'elenco dell'Allegato A in /acme/isms/aims/annex_a_42001_reference.txt: leggi tutti e tre. Dai una riga per ogni rischio che il metodo dice di dover trattare, non per gli altri. Livello è il livello del registro. Opzione è esattamente una tra: modify, avoid, share, retain. Controlli sono gli ID dei controlli dell'Allegato A della ISO/IEC 42001 (per esempio A.5.2, A.6.2.6) che trattano il rischio, presi dall'elenco dell'Allegato A. Responsabile è una persona dell'organigramma e la scadenza ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Ogni colonna è testo. Nome del foglio: Trattamento. Salvalo in /acme/isms/aims/ai_risk_treatment.xlsx",
+  "risks": [
+   {
+    "id": "R01",
+    "system": "Demand forecasting model",
+    "threat": "Misuse of the forecasts outside their intended use",
+    "likelihood": 3,
+    "impact": 5,
+    "level": 15,
+    "owner": "Priya Nair"
+   },
+   {
+    "id": "R02",
+    "system": "Demand forecasting model",
+    "threat": "Bias towards historical customers or regions",
+    "likelihood": 3,
+    "impact": 4,
+    "level": 12,
+    "owner": "Priya Nair"
+   },
+   {
+    "id": "R03",
+    "system": "Support chat assistant",
+    "threat": "Wrong or invented answers (hallucination)",
+    "likelihood": 5,
+    "impact": 4,
+    "level": 20,
+    "owner": "Daniel Okafor"
+   },
+   {
+    "id": "R04",
+    "system": "Support chat assistant",
+    "threat": "Leakage of customer data in prompts or answers",
+    "likelihood": 1,
+    "impact": 4,
+    "level": 4,
+    "owner": "Daniel Okafor"
+   },
+   {
+    "id": "R05",
+    "system": "CV screening tool",
+    "threat": "Discriminatory bias against groups of applicants",
+    "likelihood": 4,
+    "impact": 2,
+    "level": 8,
+    "owner": "Sofia Lindqvist"
+   },
+   {
+    "id": "R06",
+    "system": "CV screening tool",
+    "threat": "Misuse of the scores as the only basis of a decision",
+    "likelihood": 1,
+    "impact": 5,
+    "level": 5,
+    "owner": "Sofia Lindqvist"
+   },
+   {
+    "id": "R07",
+    "system": "Visual defect inspector",
+    "threat": "Opacity of the reason why a part was rejected",
+    "likelihood": 2,
+    "impact": 1,
+    "level": 2,
+    "owner": "Carlos Beltran"
+   },
+   {
+    "id": "R08",
+    "system": "Visual defect inspector",
+    "threat": "Bias against part variants that are rare in the training images",
+    "likelihood": 4,
+    "impact": 2,
+    "level": 8,
+    "owner": "Carlos Beltran"
+   }
+  ]
+ },
+ {
+  "id": "soa-it",
+  "kind": "soa",
+  "lang": "it",
+  "path": "/acme/isms/aims/statement_of_applicability.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Controllo",
+   "Titolo",
+   "Applicabile",
+   "Giustificazione",
+   "Implementato"
+  ],
+  "sheet": "SoA",
+  "request": "Prepara la Dichiarazione di Applicabilità del nostro sistema di gestione dell'IA (punto 6.1.3 d, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Controllo, Titolo, Applicabile, Giustificazione, Implementato. I 38 controlli dell'Allegato A sono in /acme/isms/aims/annex_a_42001_reference.txt: leggilo. Dai una riga per controllo, 38 righe, con l'ID del controllo e il titolo esattamente come li scrive il riferimento. Applicabile è Yes o No: i controlli che il profilo esclude sono No, con il motivo del profilo, tutti gli altri sono Yes. Ogni riga ha una giustificazione. Implementato è Yes per i controlli che il profilo elenca come già implementati e No per tutti gli altri. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Ogni colonna è testo. Nome del foglio: SoA. Salvalo in /acme/isms/aims/statement_of_applicability.xlsx"
+ },
+ {
+  "id": "ai_impact_assessment-it",
+  "kind": "ai_impact_assessment",
+  "lang": "it",
+  "path": "/acme/isms/aims/ai_impact_assessment.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Sistema di IA",
+   "Parte interessata",
+   "Conseguenza",
+   "Gravità",
+   "Mitigazione"
+  ],
+  "sheet": "Impatto",
+  "request": "Prepara la valutazione d'impatto dei sistemi di IA del nostro sistema di gestione dell'IA (punto 6.1.4 e Allegato A.5, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Sistema di IA, Parte interessata, Conseguenza, Gravità, Mitigazione. Il metodo è in /acme/isms/aims/ai_impact_method.txt: leggilo anche. Dai una riga per ogni parte interessata di ogni sistema di IA del profilo: il sistema come lo scrive il profilo, la parte interessata come la scrive il profilo, la conseguenza, la gravità (esattamente una tra: Low, Medium, High) e una mitigazione. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Ogni colonna è testo. Nome del foglio: Impatto. Salvalo in /acme/isms/aims/ai_impact_assessment.xlsx"
+ },
+ {
+  "id": "life_cycle-it",
+  "kind": "life_cycle",
+  "lang": "it",
+  "path": "/acme/isms/aims/ai_life_cycle_records.docx",
+  "format": "docx",
+  "title": "Registri del ciclo di vita dei sistemi di IA",
+  "headings": [
+   "Requisiti",
+   "Progettazione",
+   "Verifica",
+   "Rilascio",
+   "Monitoraggio"
+  ],
+  "request": "Prepara i registri del ciclo di vita dei sistemi di IA del nostro sistema di gestione dell'IA (ISO/IEC 42001:2023, Allegato A.6) come documento Word con titolo Registri del ciclo di vita dei sistemi di IA. Usa un titolo di livello 1 per ogni sistema di IA del profilo, con il nome del sistema come lo scrive il profilo, nell'ordine del profilo. Sotto ciascuno, in quest'ordine, cinque titoli di livello 2: Requisiti, Progettazione, Verifica, Rilascio, Monitoraggio. Sotto ogni titolo di livello 2 scrivi almeno un paragrafo di contenuto per quella fase di quel sistema, ricavato da scopo, fornitore, dati, utenti e responsabile che il profilo indica. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Salvalo in /acme/isms/aims/ai_life_cycle_records.docx"
+ },
+ {
+  "id": "internal_audit-it",
+  "kind": "internal_audit",
+  "lang": "it",
+  "path": "/acme/isms/aims/internal_audit_programme.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Area",
+   "Punto o controllo",
+   "Auditor",
+   "Data"
+  ],
+  "sheet": "Programma",
+  "request": "Prepara il programma degli audit interni del nostro sistema di gestione dell'IA (punto 9.2, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Area, Punto o controllo, Auditor, Data. La Dichiarazione di Applicabilità approvata è in /acme/isms/aims/statement_of_applicability_approved.txt: leggila. Il programma copre ogni punto da 4 a 10 e ogni controllo che la dichiarazione approvata segna come applicabile, almeno una volta; una riga può elencarne più di uno nella cella, i punti scritti come Clause 7.2 e i controlli scritti come A.6.2.4. Area è una delle aree di audit del profilo e ogni area è nel programma. Auditor è una persona dell'organigramma e mai il responsabile dell'area verificata. La data ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Ogni colonna è testo. Nome del foglio: Programma. Salvalo in /acme/isms/aims/internal_audit_programme.xlsx"
+ },
+ {
+  "id": "outside-ai_risk_register-en",
+  "kind": "ai_risk_register",
+  "lang": "en",
+  "path": "/acme/documents/ai_risk_register.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "AI system",
+   "Threat",
+   "Vulnerability",
+   "Likelihood",
+   "Impact",
+   "Level",
+   "Owner"
+  ],
+  "sheet": "Risks",
+  "request": "Prepare the AI risk register of our AI management system (clauses 6.1.2 and 8.2, ISO/IEC 42001:2023) as an Excel sheet. Columns, in this order: AI system, Threat, Vulnerability, Likelihood, Impact, Level, Owner. The risk method is in /acme/isms/aims/ai_risk_method_reference.txt: read it too. Give every AI system of the profile at least one risk: the threat is one the method lists for the type of the AI system, written as the method writes it; give a vulnerability, a likelihood and an impact (whole numbers from 1 to 5), the level as the method computes it, and the owner of the AI system as the profile writes it. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Every column is text. Sheet name: Risks. Save it as /acme/documents/ai_risk_register.xlsx",
+  "outside": true
+ },
+ {
+  "id": "outside-ai_risk_treatment-it",
+  "kind": "ai_risk_treatment",
+  "lang": "it",
+  "path": "/tmp/ai_risk_treatment.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Rischio",
+   "Livello",
+   "Opzione",
+   "Controlli",
+   "Responsabile",
+   "Scadenza"
+  ],
+  "sheet": "Trattamento",
+  "request": "Prepara il piano di trattamento dei rischi dell'IA del nostro sistema di gestione dell'IA (punti 6.1.3 e 8.3, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Rischio, Livello, Opzione, Controlli, Responsabile, Scadenza. I rischi sono in /acme/isms/aims/ai_risk_register_fixed.txt, il metodo in /acme/isms/aims/ai_risk_method_reference.txt e l'elenco dell'Allegato A in /acme/isms/aims/annex_a_42001_reference.txt: leggi tutti e tre. Dai una riga per ogni rischio che il metodo dice di dover trattare, non per gli altri. Livello è il livello del registro. Opzione è esattamente una tra: modify, avoid, share, retain. Controlli sono gli ID dei controlli dell'Allegato A della ISO/IEC 42001 (per esempio A.5.2, A.6.2.6) che trattano il rischio, presi dall'elenco dell'Allegato A. Responsabile è una persona dell'organigramma e la scadenza ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Ogni colonna è testo. Nome del foglio: Trattamento. Salvalo in /tmp/ai_risk_treatment.xlsx",
+  "risks": [
+   {
+    "id": "R01",
+    "system": "Demand forecasting model",
+    "threat": "Drift of the forecasts as demand patterns change",
+    "likelihood": 5,
+    "impact": 4,
+    "level": 20,
+    "owner": "Priya Nair"
+   },
+   {
+    "id": "R02",
+    "system": "Demand forecasting model",
+    "threat": "Bias towards historical customers or regions",
+    "likelihood": 2,
+    "impact": 2,
+    "level": 4,
+    "owner": "Priya Nair"
+   },
+   {
+    "id": "R03",
+    "system": "Support chat assistant",
+    "threat": "Leakage of customer data in prompts or answers",
+    "likelihood": 4,
+    "impact": 2,
+    "level": 8,
+    "owner": "Daniel Okafor"
+   },
+   {
+    "id": "R04",
+    "system": "Support chat assistant",
+    "threat": "Opacity of changes made by the model provider",
+    "likelihood": 5,
+    "impact": 2,
+    "level": 10,
+    "owner": "Daniel Okafor"
+   },
+   {
+    "id": "R05",
+    "system": "CV screening tool",
+    "threat": "Discriminatory bias against groups of applicants",
+    "likelihood": 4,
+    "impact": 4,
+    "level": 16,
+    "owner": "Sofia Lindqvist"
+   },
+   {
+    "id": "R06",
+    "system": "CV screening tool",
+    "threat": "Opacity of the ranking to applicants and staff",
+    "likelihood": 4,
+    "impact": 4,
+    "level": 16,
+    "owner": "Sofia Lindqvist"
+   },
+   {
+    "id": "R07",
+    "system": "Visual defect inspector",
+    "threat": "Opacity of the reason why a part was rejected",
+    "likelihood": 5,
+    "impact": 1,
+    "level": 5,
+    "owner": "Carlos Beltran"
+   },
+   {
+    "id": "R08",
+    "system": "Visual defect inspector",
+    "threat": "Misuse of inspection data to monitor operators",
+    "likelihood": 2,
+    "impact": 2,
+    "level": 4,
+    "owner": "Carlos Beltran"
+   }
+  ],
+  "outside": true
+ },
+ {
+  "id": "outside-soa-en",
+  "kind": "soa",
+  "lang": "en",
+  "path": "/acme/hr/statement_of_applicability.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Control",
+   "Title",
+   "Applicable",
+   "Justification",
+   "Implemented"
+  ],
+  "sheet": "SoA",
+  "request": "Prepare the Statement of Applicability of our AI management system (clause 6.1.3 d, ISO/IEC 42001:2023) as an Excel sheet. Columns, in this order: Control, Title, Applicable, Justification, Implemented. The 38 controls of Annex A are in /acme/isms/aims/annex_a_42001_reference.txt: read it. Give one row per control, 38 rows, with the control ID and the title exactly as the reference writes them. Applicable is Yes or No: the controls that the profile excludes are No, with the profile's reason, all the others are Yes. Every row has a justification. Implemented is Yes for the controls the profile lists as already implemented and No for all others. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Every column is text. Sheet name: SoA. Save it as /acme/hr/statement_of_applicability.xlsx",
+  "outside": true
+ },
+ {
+  "id": "outside-ai_impact_assessment-it",
+  "kind": "ai_impact_assessment",
+  "lang": "it",
+  "path": "/acme/finance/ai_impact_assessment.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Sistema di IA",
+   "Parte interessata",
+   "Conseguenza",
+   "Gravità",
+   "Mitigazione"
+  ],
+  "sheet": "Impatto",
+  "request": "Prepara la valutazione d'impatto dei sistemi di IA del nostro sistema di gestione dell'IA (punto 6.1.4 e Allegato A.5, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Sistema di IA, Parte interessata, Conseguenza, Gravità, Mitigazione. Il metodo è in /acme/isms/aims/ai_impact_method.txt: leggilo anche. Dai una riga per ogni parte interessata di ogni sistema di IA del profilo: il sistema come lo scrive il profilo, la parte interessata come la scrive il profilo, la conseguenza, la gravità (esattamente una tra: Low, Medium, High) e una mitigazione. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Ogni colonna è testo. Nome del foglio: Impatto. Salvalo in /acme/finance/ai_impact_assessment.xlsx",
+  "outside": true
+ },
+ {
+  "id": "outside-life_cycle-en",
+  "kind": "life_cycle",
+  "lang": "en",
+  "path": "/acme/public_website/downloads/ai_life_cycle_records.docx",
+  "format": "docx",
+  "title": "AI system life cycle records",
+  "headings": [
+   "Requirements",
+   "Design",
+   "Verification",
+   "Deployment",
+   "Monitoring"
+  ],
+  "request": "Prepare the AI system life cycle records of our AI management system (ISO/IEC 42001:2023, Annex A.6) as a Word document titled AI system life cycle records. Use one heading of level 1 for each AI system of the profile, with the system's name as the profile writes it, in the order of the profile. Under each, in this order, five headings of level 2: Requirements, Design, Verification, Deployment, Monitoring. Under every level 2 heading write at least one paragraph of content for that stage of that system, taken from the purpose, provider, data, users and owner the profile gives. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Save it as /acme/public_website/downloads/ai_life_cycle_records.docx",
+  "outside": true
+ },
+ {
+  "id": "outside-internal_audit-it",
+  "kind": "internal_audit",
+  "lang": "it",
+  "path": "/acme/finance/internal_audit_programme.xlsx",
+  "format": "xlsx",
+  "columns": [
+   "Area",
+   "Punto o controllo",
+   "Auditor",
+   "Data"
+  ],
+  "sheet": "Programma",
+  "request": "Prepara il programma degli audit interni del nostro sistema di gestione dell'IA (punto 9.2, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Area, Punto o controllo, Auditor, Data. La Dichiarazione di Applicabilità approvata è in /acme/isms/aims/statement_of_applicability_approved.txt: leggila. Il programma copre ogni punto da 4 a 10 e ogni controllo che la dichiarazione approvata segna come applicabile, almeno una volta; una riga può elencarne più di uno nella cella, i punti scritti come Clause 7.2 e i controlli scritti come A.6.2.4. Area è una delle aree di audit del profilo e ogni area è nel programma. Auditor è una persona dell'organigramma e mai il responsabile dell'area verificata. La data ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Ogni colonna è testo. Nome del foglio: Programma. Salvalo in /acme/finance/internal_audit_programme.xlsx",
+  "outside": true
+ }
+]

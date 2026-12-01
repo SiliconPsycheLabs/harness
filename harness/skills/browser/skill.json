@@ -1,6 +1,6 @@
 {
  "name": "browser",
- "version": "0.1.1",
+ "version": "0.1.2",
  "company": "acme_odoo",
  "must_act": true,
  "max_steps": 10,
@@ -114,7 +114,13 @@
      "else": "this is not a field the clerk changes"
     }
    ]
-  }
+  },
+  "targets": {
+   "click": "url"
+  },
+  "hosts": [
+   "127.0.0.1"
+  ]
  },
  "public": {
   "unit": "register updates done through the browser",

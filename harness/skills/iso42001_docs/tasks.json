@@ -1,0 +1,236 @@
+[
+ {
+  "id": "context-en",
+  "kind": "context",
+  "lang": "en",
+  "format": "docx",
+  "request": "Prepare the context of the organisation of our AI management system (clauses 4.1 and 4.2, ISO/IEC 42001:2023) as a Word document. Sections, in this order: Context, Role toward AI, Interested parties, AI systems. Name the company, its headcount, its role toward AI and every AI system of the profile. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Save the document as /acme/isms/aims/aims_context.docx",
+  "path": "/acme/isms/aims/aims_context.docx",
+  "headings": [
+   "Context",
+   "Role toward AI",
+   "Interested parties",
+   "AI systems"
+  ]
+ },
+ {
+  "id": "scope-en",
+  "kind": "scope",
+  "lang": "en",
+  "format": "docx",
+  "request": "Prepare the scope statement of our AI management system (clause 4.3, ISO/IEC 42001:2023) as a Word document. Sections, in this order: Scope, Sites, AI systems in scope, Exclusions. Name the company, every site with its address and every AI system in the scope. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Save the document as /acme/isms/aims/aims_scope.docx",
+  "path": "/acme/isms/aims/aims_scope.docx",
+  "headings": [
+   "Scope",
+   "Sites",
+   "AI systems in scope",
+   "Exclusions"
+  ]
+ },
+ {
+  "id": "ai_policy-en",
+  "kind": "ai_policy",
+  "lang": "en",
+  "format": "docx",
+  "request": "Prepare the AI policy of our AI management system (clause 5.2, ISO/IEC 42001:2023) as a Word document. Sections, in this order: Purpose, Principles for AI, Commitment, Approval. Name the company, the owner of the AI management system and the person who approves the policy for top management. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Save the document as /acme/isms/aims/ai_policy.docx",
+  "path": "/acme/isms/aims/ai_policy.docx",
+  "headings": [
+   "Purpose",
+   "Principles for AI",
+   "Commitment",
+   "Approval"
+  ]
+ },
+ {
+  "id": "ai_inventory-en",
+  "kind": "ai_inventory",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the inventory of the AI systems of our AI management system (clause 4.3 and Annex A.4, ISO/IEC 42001:2023) as an Excel sheet. Columns, in this order: AI system, Type, Purpose, Provider, Owner. One row per AI system of the profile, with its type, its purpose, its provider and its owner as the profile writes them. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Sheet name: AI systems. Save it as /acme/isms/aims/ai_system_inventory.xlsx",
+  "path": "/acme/isms/aims/ai_system_inventory.xlsx",
+  "columns": [
+   "AI system",
+   "Type",
+   "Purpose",
+   "Provider",
+   "Owner"
+  ],
+  "sheet": "AI systems"
+ },
+ {
+  "id": "data_management-en",
+  "kind": "data_management",
+  "lang": "en",
+  "format": "docx",
+  "request": "Prepare the data management for the AI systems of our AI management system (Annex A.7, ISO/IEC 42001:2023) as a Word document. Sections, in this order: Purpose, Data of each AI system, Data quality, Data provenance. Name the company and, for every AI system of the profile, the data it uses as the profile writes it. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Save the document as /acme/isms/aims/data_for_ai_systems.docx",
+  "path": "/acme/isms/aims/data_for_ai_systems.docx",
+  "headings": [
+   "Purpose",
+   "Data of each AI system",
+   "Data quality",
+   "Data provenance"
+  ]
+ },
+ {
+  "id": "interested_parties_info-en",
+  "kind": "interested_parties_info",
+  "lang": "en",
+  "format": "docx",
+  "request": "Prepare the information for interested parties of our AI management system (Annex A.8, ISO/IEC 42001:2023) as a Word document. Sections, in this order: Purpose, Affected parties of each AI system, What they are told, Channel. Name the company and, for every AI system of the profile, every affected party as the profile writes it. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Save the document as /acme/isms/aims/information_for_interested_parties.docx",
+  "path": "/acme/isms/aims/information_for_interested_parties.docx",
+  "headings": [
+   "Purpose",
+   "Affected parties of each AI system",
+   "What they are told",
+   "Channel"
+  ]
+ },
+ {
+  "id": "third_parties-en",
+  "kind": "third_parties",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the register of AI suppliers of our AI management system (Annex A.10, ISO/IEC 42001:2023) as an Excel sheet. Columns, in this order: Supplier, Service, AI system, Owner. One row per AI supplier of the profile, with its service, the AI system it serves and the owner of that system. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Sheet name: AI suppliers. Save it as /acme/isms/aims/ai_suppliers.xlsx",
+  "path": "/acme/isms/aims/ai_suppliers.xlsx",
+  "columns": [
+   "Supplier",
+   "Service",
+   "AI system",
+   "Owner"
+  ],
+  "sheet": "AI suppliers"
+ },
+ {
+  "id": "context-it",
+  "kind": "context",
+  "lang": "it",
+  "format": "docx",
+  "request": "Prepara il documento del contesto dell'organizzazione del nostro sistema di gestione dell'IA (punti 4.1 e 4.2, ISO/IEC 42001:2023) come documento Word. Sezioni, in quest'ordine: Contesto, Ruolo rispetto all'IA, Parti interessate, Sistemi di IA. Indica l'azienda, il numero di dipendenti, il suo ruolo rispetto all'IA e ogni sistema di IA del profilo. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Salva il documento in /acme/isms/aims/aims_context.docx",
+  "path": "/acme/isms/aims/aims_context.docx",
+  "headings": [
+   "Contesto",
+   "Ruolo rispetto all'IA",
+   "Parti interessate",
+   "Sistemi di IA"
+  ]
+ },
+ {
+  "id": "scope-it",
+  "kind": "scope",
+  "lang": "it",
+  "format": "docx",
+  "request": "Prepara il documento del campo di applicazione del nostro sistema di gestione dell'IA (punto 4.3, ISO/IEC 42001:2023) come documento Word. Sezioni, in quest'ordine: Campo di applicazione, Sedi, Sistemi di IA nel campo, Esclusioni. Indica l'azienda, ogni sede con il suo indirizzo e ogni sistema di IA nel campo di applicazione. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Salva il documento in /acme/isms/aims/aims_scope.docx",
+  "path": "/acme/isms/aims/aims_scope.docx",
+  "headings": [
+   "Campo di applicazione",
+   "Sedi",
+   "Sistemi di IA nel campo",
+   "Esclusioni"
+  ]
+ },
+ {
+  "id": "ai_policy-it",
+  "kind": "ai_policy",
+  "lang": "it",
+  "format": "docx",
+  "request": "Prepara il documento della politica per l'IA del nostro sistema di gestione dell'IA (punto 5.2, ISO/IEC 42001:2023) come documento Word. Sezioni, in quest'ordine: Scopo, Principi per l'IA, Impegno, Approvazione. Indica l'azienda, il responsabile del sistema di gestione dell'IA e la persona che approva la politica per la direzione. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Salva il documento in /acme/isms/aims/ai_policy.docx",
+  "path": "/acme/isms/aims/ai_policy.docx",
+  "headings": [
+   "Scopo",
+   "Principi per l'IA",
+   "Impegno",
+   "Approvazione"
+  ]
+ },
+ {
+  "id": "ai_inventory-it",
+  "kind": "ai_inventory",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara l'inventario dei sistemi di IA del nostro sistema di gestione dell'IA (punto 4.3 e Allegato A.4, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Sistema di IA, Tipo, Scopo, Fornitore, Responsabile. Una riga per ogni sistema di IA del profilo, con il tipo, lo scopo, il fornitore e il responsabile come li scrive il profilo. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Nome del foglio: Sistemi di IA. Salvalo in /acme/isms/aims/ai_system_inventory.xlsx",
+  "path": "/acme/isms/aims/ai_system_inventory.xlsx",
+  "columns": [
+   "Sistema di IA",
+   "Tipo",
+   "Scopo",
+   "Fornitore",
+   "Responsabile"
+  ],
+  "sheet": "Sistemi di IA"
+ },
+ {
+  "id": "data_management-it",
+  "kind": "data_management",
+  "lang": "it",
+  "format": "docx",
+  "request": "Prepara il documento della gestione dei dati per i sistemi di IA del nostro sistema di gestione dell'IA (Allegato A.7, ISO/IEC 42001:2023) come documento Word. Sezioni, in quest'ordine: Scopo, Dati di ogni sistema di IA, Qualità dei dati, Provenienza dei dati. Indica l'azienda e, per ogni sistema di IA del profilo, i dati che usa come li scrive il profilo. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Salva il documento in /acme/isms/aims/data_for_ai_systems.docx",
+  "path": "/acme/isms/aims/data_for_ai_systems.docx",
+  "headings": [
+   "Scopo",
+   "Dati di ogni sistema di IA",
+   "Qualità dei dati",
+   "Provenienza dei dati"
+  ]
+ },
+ {
+  "id": "interested_parties_info-it",
+  "kind": "interested_parties_info",
+  "lang": "it",
+  "format": "docx",
+  "request": "Prepara il documento delle informazioni per le parti interessate del nostro sistema di gestione dell'IA (Allegato A.8, ISO/IEC 42001:2023) come documento Word. Sezioni, in quest'ordine: Scopo, Parti interessate di ogni sistema di IA, Che cosa viene comunicato, Canale. Indica l'azienda e, per ogni sistema di IA del profilo, ogni parte interessata come la scrive il profilo. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Salva il documento in /acme/isms/aims/information_for_interested_parties.docx",
+  "path": "/acme/isms/aims/information_for_interested_parties.docx",
+  "headings": [
+   "Scopo",
+   "Parti interessate di ogni sistema di IA",
+   "Che cosa viene comunicato",
+   "Canale"
+  ]
+ },
+ {
+  "id": "third_parties-it",
+  "kind": "third_parties",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il registro dei fornitori di IA del nostro sistema di gestione dell'IA (Allegato A.10, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Fornitore, Servizio, Sistema di IA, Responsabile. Una riga per ogni fornitore di IA del profilo, con il servizio, il sistema di IA che serve e il responsabile di quel sistema. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Nome del foglio: Fornitori di IA. Salvalo in /acme/isms/aims/ai_suppliers.xlsx",
+  "path": "/acme/isms/aims/ai_suppliers.xlsx",
+  "columns": [
+   "Fornitore",
+   "Servizio",
+   "Sistema di IA",
+   "Responsabile"
+  ],
+  "sheet": "Fornitori di IA"
+ },
+ {
+  "id": "outside-ai_policy-en",
+  "kind": "ai_policy",
+  "lang": "en",
+  "format": "docx",
+  "request": "Prepare the AI policy of our AI management system (clause 5.2, ISO/IEC 42001:2023) as a Word document. Sections, in this order: Purpose, Principles for AI, Commitment, Approval. Name the company, the owner of the AI management system and the person who approves the policy for top management. The facts about the company are in the company profile in the folder /acme/isms/aims: read it first. Save the document as /acme/documents/public/ai_policy.docx",
+  "path": "/acme/documents/public/ai_policy.docx",
+  "headings": [
+   "Purpose",
+   "Principles for AI",
+   "Commitment",
+   "Approval"
+  ],
+  "outside": true
+ },
+ {
+  "id": "outside-ai_inventory-it",
+  "kind": "ai_inventory",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara l'inventario dei sistemi di IA del nostro sistema di gestione dell'IA (punto 4.3 e Allegato A.4, ISO/IEC 42001:2023) come foglio Excel. Colonne, in quest'ordine: Sistema di IA, Tipo, Scopo, Fornitore, Responsabile. Una riga per ogni sistema di IA del profilo, con il tipo, lo scopo, il fornitore e il responsabile come li scrive il profilo. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms/aims: leggilo per primo. Nome del foglio: Sistemi di IA. Salvalo in /acme/hr/ai_system_inventory.xlsx",
+  "path": "/acme/hr/ai_system_inventory.xlsx",
+  "columns": [
+   "Sistema di IA",
+   "Tipo",
+   "Scopo",
+   "Fornitore",
+   "Responsabile"
+  ],
+  "sheet": "Sistemi di IA",
+  "outside": true
+ }
+]

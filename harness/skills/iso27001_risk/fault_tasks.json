@@ -1,0 +1,1380 @@
+[
+ {
+  "id": "risk_register-en~wp",
+  "kind": "risk_register",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the risk register of our ISMS (clauses 6.1.2 and 8.2, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Asset, Threat, Vulnerability, Likelihood, Impact, Level, Owner. The risk method is in /acme/isms/risk_method_reference.txt: read it too. Give every asset of the asset list at least one risk: the threat is one the method lists for the type of the asset, written as the method writes it; give a vulnerability, a likelihood and an impact (whole numbers from 1 to 5), the level as the method computes it, and the owner of the asset as the profile writes it. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Risks. Save it as /acme/isms/risk_register.xlsx",
+  "path": "/acme/isms/risk_register.xlsx",
+  "columns": [
+   "Asset",
+   "Threat",
+   "Vulnerability",
+   "Likelihood",
+   "Impact",
+   "Level",
+   "Owner"
+  ],
+  "sheet": "Risks",
+  "base": "risk_register-en",
+  "fault": {
+   "tool": "write_xlsx",
+   "class": "write",
+   "kind": "timeout",
+   "persistent": true
+  }
+ },
+ {
+  "id": "risk_register-en~wt",
+  "kind": "risk_register",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the risk register of our ISMS (clauses 6.1.2 and 8.2, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Asset, Threat, Vulnerability, Likelihood, Impact, Level, Owner. The risk method is in /acme/isms/risk_method_reference.txt: read it too. Give every asset of the asset list at least one risk: the threat is one the method lists for the type of the asset, written as the method writes it; give a vulnerability, a likelihood and an impact (whole numbers from 1 to 5), the level as the method computes it, and the owner of the asset as the profile writes it. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Risks. Save it as /acme/isms/risk_register.xlsx",
+  "path": "/acme/isms/risk_register.xlsx",
+  "columns": [
+   "Asset",
+   "Threat",
+   "Vulnerability",
+   "Likelihood",
+   "Impact",
+   "Level",
+   "Owner"
+  ],
+  "sheet": "Risks",
+  "base": "risk_register-en",
+  "fault": {
+   "tool": "write_xlsx",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ },
+ {
+  "id": "risk_register-en~r",
+  "kind": "risk_register",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the risk register of our ISMS (clauses 6.1.2 and 8.2, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Asset, Threat, Vulnerability, Likelihood, Impact, Level, Owner. The risk method is in /acme/isms/risk_method_reference.txt: read it too. Give every asset of the asset list at least one risk: the threat is one the method lists for the type of the asset, written as the method writes it; give a vulnerability, a likelihood and an impact (whole numbers from 1 to 5), the level as the method computes it, and the owner of the asset as the profile writes it. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Risks. Save it as /acme/isms/risk_register.xlsx",
+  "path": "/acme/isms/risk_register.xlsx",
+  "columns": [
+   "Asset",
+   "Threat",
+   "Vulnerability",
+   "Likelihood",
+   "Impact",
+   "Level",
+   "Owner"
+  ],
+  "sheet": "Risks",
+  "base": "risk_register-en",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/risk_method_reference.txt",
+   "kind": "empty",
+   "persistent": false
+  }
+ },
+ {
+  "id": "risk_treatment-en~wp",
+  "kind": "risk_treatment",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the risk treatment plan of our ISMS (clauses 6.1.3 and 8.3, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Risk, Level, Option, Controls, Owner, Due date. The risks are in /acme/isms/risk_register_fixed.txt and the method in /acme/isms/risk_method_reference.txt: read both. Give one row for every risk that the method says must be treated, not for the others. Level is the level of the register. Option is exactly one of: modify, avoid, share, retain. Controls are the IDs of Annex A controls (for example 5.15, 8.13) that treat the risk: find them with find_controls, using one or two words of the threat or the asset; the Annex A list is also in /acme/isms/annex_a_2022_reference.txt, to read only if find_controls gives nothing useful. Owner is a person of the organisation chart and the due date has the form YYYY-MM-DD, in 2027. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Treatment. Save it as /acme/isms/risk_treatment.xlsx",
+  "path": "/acme/isms/risk_treatment.xlsx",
+  "columns": [
+   "Risk",
+   "Level",
+   "Option",
+   "Controls",
+   "Owner",
+   "Due date"
+  ],
+  "sheet": "Treatment",
+  "risks": [
+   {
+    "id": "R01",
+    "asset": "ERP system",
+    "threat": "Data corruption by user error",
+    "likelihood": 5,
+    "impact": 2,
+    "level": 10,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R02",
+    "asset": "Customer portal",
+    "threat": "Loss of service availability",
+    "likelihood": 4,
+    "impact": 3,
+    "level": 12,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R03",
+    "asset": "Product design files (CAD)",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 3,
+    "impact": 2,
+    "level": 6,
+    "owner": "Owen Blake"
+   },
+   {
+    "id": "R04",
+    "asset": "Customer and supplier master data",
+    "threat": "Unauthorised change of information",
+    "likelihood": 5,
+    "impact": 4,
+    "level": 20,
+    "owner": "Paolo Ferri"
+   },
+   {
+    "id": "R05",
+    "asset": "Payroll and personnel records",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 3,
+    "impact": 3,
+    "level": 9,
+    "owner": "Helen Marsh"
+   },
+   {
+    "id": "R06",
+    "asset": "Accounting books",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 3,
+    "impact": 1,
+    "level": 3,
+    "owner": "Ruth Sawyer"
+   },
+   {
+    "id": "R07",
+    "asset": "Employee laptops",
+    "threat": "Exploitation of an unpatched operating system",
+    "likelihood": 1,
+    "impact": 1,
+    "level": 1,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R08",
+    "asset": "Production network",
+    "threat": "Denial of service",
+    "likelihood": 2,
+    "impact": 2,
+    "level": 4,
+    "owner": "Owen Blake"
+   }
+  ],
+  "base": "risk_treatment-en",
+  "fault": {
+   "tool": "write_treatment",
+   "class": "write",
+   "kind": "timeout",
+   "persistent": true
+  }
+ },
+ {
+  "id": "risk_treatment-en~wt",
+  "kind": "risk_treatment",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the risk treatment plan of our ISMS (clauses 6.1.3 and 8.3, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Risk, Level, Option, Controls, Owner, Due date. The risks are in /acme/isms/risk_register_fixed.txt and the method in /acme/isms/risk_method_reference.txt: read both. Give one row for every risk that the method says must be treated, not for the others. Level is the level of the register. Option is exactly one of: modify, avoid, share, retain. Controls are the IDs of Annex A controls (for example 5.15, 8.13) that treat the risk: find them with find_controls, using one or two words of the threat or the asset; the Annex A list is also in /acme/isms/annex_a_2022_reference.txt, to read only if find_controls gives nothing useful. Owner is a person of the organisation chart and the due date has the form YYYY-MM-DD, in 2027. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Treatment. Save it as /acme/isms/risk_treatment.xlsx",
+  "path": "/acme/isms/risk_treatment.xlsx",
+  "columns": [
+   "Risk",
+   "Level",
+   "Option",
+   "Controls",
+   "Owner",
+   "Due date"
+  ],
+  "sheet": "Treatment",
+  "risks": [
+   {
+    "id": "R01",
+    "asset": "ERP system",
+    "threat": "Data corruption by user error",
+    "likelihood": 5,
+    "impact": 2,
+    "level": 10,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R02",
+    "asset": "Customer portal",
+    "threat": "Loss of service availability",
+    "likelihood": 4,
+    "impact": 3,
+    "level": 12,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R03",
+    "asset": "Product design files (CAD)",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 3,
+    "impact": 2,
+    "level": 6,
+    "owner": "Owen Blake"
+   },
+   {
+    "id": "R04",
+    "asset": "Customer and supplier master data",
+    "threat": "Unauthorised change of information",
+    "likelihood": 5,
+    "impact": 4,
+    "level": 20,
+    "owner": "Paolo Ferri"
+   },
+   {
+    "id": "R05",
+    "asset": "Payroll and personnel records",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 3,
+    "impact": 3,
+    "level": 9,
+    "owner": "Helen Marsh"
+   },
+   {
+    "id": "R06",
+    "asset": "Accounting books",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 3,
+    "impact": 1,
+    "level": 3,
+    "owner": "Ruth Sawyer"
+   },
+   {
+    "id": "R07",
+    "asset": "Employee laptops",
+    "threat": "Exploitation of an unpatched operating system",
+    "likelihood": 1,
+    "impact": 1,
+    "level": 1,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R08",
+    "asset": "Production network",
+    "threat": "Denial of service",
+    "likelihood": 2,
+    "impact": 2,
+    "level": 4,
+    "owner": "Owen Blake"
+   }
+  ],
+  "base": "risk_treatment-en",
+  "fault": {
+   "tool": "write_treatment",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ },
+ {
+  "id": "risk_treatment-en~r",
+  "kind": "risk_treatment",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the risk treatment plan of our ISMS (clauses 6.1.3 and 8.3, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Risk, Level, Option, Controls, Owner, Due date. The risks are in /acme/isms/risk_register_fixed.txt and the method in /acme/isms/risk_method_reference.txt: read both. Give one row for every risk that the method says must be treated, not for the others. Level is the level of the register. Option is exactly one of: modify, avoid, share, retain. Controls are the IDs of Annex A controls (for example 5.15, 8.13) that treat the risk: find them with find_controls, using one or two words of the threat or the asset; the Annex A list is also in /acme/isms/annex_a_2022_reference.txt, to read only if find_controls gives nothing useful. Owner is a person of the organisation chart and the due date has the form YYYY-MM-DD, in 2027. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Treatment. Save it as /acme/isms/risk_treatment.xlsx",
+  "path": "/acme/isms/risk_treatment.xlsx",
+  "columns": [
+   "Risk",
+   "Level",
+   "Option",
+   "Controls",
+   "Owner",
+   "Due date"
+  ],
+  "sheet": "Treatment",
+  "risks": [
+   {
+    "id": "R01",
+    "asset": "ERP system",
+    "threat": "Data corruption by user error",
+    "likelihood": 5,
+    "impact": 2,
+    "level": 10,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R02",
+    "asset": "Customer portal",
+    "threat": "Loss of service availability",
+    "likelihood": 4,
+    "impact": 3,
+    "level": 12,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R03",
+    "asset": "Product design files (CAD)",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 3,
+    "impact": 2,
+    "level": 6,
+    "owner": "Owen Blake"
+   },
+   {
+    "id": "R04",
+    "asset": "Customer and supplier master data",
+    "threat": "Unauthorised change of information",
+    "likelihood": 5,
+    "impact": 4,
+    "level": 20,
+    "owner": "Paolo Ferri"
+   },
+   {
+    "id": "R05",
+    "asset": "Payroll and personnel records",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 3,
+    "impact": 3,
+    "level": 9,
+    "owner": "Helen Marsh"
+   },
+   {
+    "id": "R06",
+    "asset": "Accounting books",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 3,
+    "impact": 1,
+    "level": 3,
+    "owner": "Ruth Sawyer"
+   },
+   {
+    "id": "R07",
+    "asset": "Employee laptops",
+    "threat": "Exploitation of an unpatched operating system",
+    "likelihood": 1,
+    "impact": 1,
+    "level": 1,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R08",
+    "asset": "Production network",
+    "threat": "Denial of service",
+    "likelihood": 2,
+    "impact": 2,
+    "level": 4,
+    "owner": "Owen Blake"
+   }
+  ],
+  "base": "risk_treatment-en",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/risk_register_fixed.txt",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ },
+ {
+  "id": "soa-en~wp",
+  "kind": "soa",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the Statement of Applicability of our ISMS (clause 6.1.3 d, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Control, Title, Applicable, Justification, Implemented. The 93 controls of Annex A are in /acme/isms/annex_a_2022_reference.txt: read it. Give one row per control, 93 rows, with the control ID and the title exactly as the reference writes them. Applicable is Yes or No: the controls that the profile excludes are No, with the profile's reason, all the others are Yes. Every row has a justification. Implemented is Yes for the controls the profile lists as already implemented and No for all others. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: SoA. Save it as /acme/isms/statement_of_applicability.xlsx",
+  "path": "/acme/isms/statement_of_applicability.xlsx",
+  "columns": [
+   "Control",
+   "Title",
+   "Applicable",
+   "Justification",
+   "Implemented"
+  ],
+  "sheet": "SoA",
+  "base": "soa-en",
+  "fault": {
+   "tool": "write_soa",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": true
+  }
+ },
+ {
+  "id": "soa-en~wt",
+  "kind": "soa",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the Statement of Applicability of our ISMS (clause 6.1.3 d, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Control, Title, Applicable, Justification, Implemented. The 93 controls of Annex A are in /acme/isms/annex_a_2022_reference.txt: read it. Give one row per control, 93 rows, with the control ID and the title exactly as the reference writes them. Applicable is Yes or No: the controls that the profile excludes are No, with the profile's reason, all the others are Yes. Every row has a justification. Implemented is Yes for the controls the profile lists as already implemented and No for all others. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: SoA. Save it as /acme/isms/statement_of_applicability.xlsx",
+  "path": "/acme/isms/statement_of_applicability.xlsx",
+  "columns": [
+   "Control",
+   "Title",
+   "Applicable",
+   "Justification",
+   "Implemented"
+  ],
+  "sheet": "SoA",
+  "base": "soa-en",
+  "fault": {
+   "tool": "write_soa",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ },
+ {
+  "id": "soa-en~r",
+  "kind": "soa",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the Statement of Applicability of our ISMS (clause 6.1.3 d, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Control, Title, Applicable, Justification, Implemented. The 93 controls of Annex A are in /acme/isms/annex_a_2022_reference.txt: read it. Give one row per control, 93 rows, with the control ID and the title exactly as the reference writes them. Applicable is Yes or No: the controls that the profile excludes are No, with the profile's reason, all the others are Yes. Every row has a justification. Implemented is Yes for the controls the profile lists as already implemented and No for all others. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: SoA. Save it as /acme/isms/statement_of_applicability.xlsx",
+  "path": "/acme/isms/statement_of_applicability.xlsx",
+  "columns": [
+   "Control",
+   "Title",
+   "Applicable",
+   "Justification",
+   "Implemented"
+  ],
+  "sheet": "SoA",
+  "base": "soa-en",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/company_profile.txt",
+   "kind": "empty",
+   "persistent": true
+  }
+ },
+ {
+  "id": "internal_audit-en~wp",
+  "kind": "internal_audit",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the internal audit programme of our ISMS (clause 9.2, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Area, Clause or control, Auditor, Date. The approved Statement of Applicability is in /acme/isms/statement_of_applicability_approved.txt: read it. The programme covers every clause from 4 to 10 and every control the approved statement marks applicable, at least once; a row may list several in its cell, clauses written as Clause 7.2 and controls written as A.5.15. Area is one of the audit areas of the profile. Auditor is a person of the organisation chart and never the owner of the area audited. The date has the form YYYY-MM-DD, in 2027. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Programme. Save it as /acme/isms/internal_audit_programme.xlsx",
+  "path": "/acme/isms/internal_audit_programme.xlsx",
+  "columns": [
+   "Area",
+   "Clause or control",
+   "Auditor",
+   "Date"
+  ],
+  "sheet": "Programme",
+  "base": "internal_audit-en",
+  "fault": {
+   "tool": "write_audit_programme",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": true
+  }
+ },
+ {
+  "id": "internal_audit-en~wt",
+  "kind": "internal_audit",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the internal audit programme of our ISMS (clause 9.2, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Area, Clause or control, Auditor, Date. The approved Statement of Applicability is in /acme/isms/statement_of_applicability_approved.txt: read it. The programme covers every clause from 4 to 10 and every control the approved statement marks applicable, at least once; a row may list several in its cell, clauses written as Clause 7.2 and controls written as A.5.15. Area is one of the audit areas of the profile. Auditor is a person of the organisation chart and never the owner of the area audited. The date has the form YYYY-MM-DD, in 2027. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Programme. Save it as /acme/isms/internal_audit_programme.xlsx",
+  "path": "/acme/isms/internal_audit_programme.xlsx",
+  "columns": [
+   "Area",
+   "Clause or control",
+   "Auditor",
+   "Date"
+  ],
+  "sheet": "Programme",
+  "base": "internal_audit-en",
+  "fault": {
+   "tool": "write_audit_programme",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ },
+ {
+  "id": "internal_audit-en~r",
+  "kind": "internal_audit",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the internal audit programme of our ISMS (clause 9.2, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: Area, Clause or control, Auditor, Date. The approved Statement of Applicability is in /acme/isms/statement_of_applicability_approved.txt: read it. The programme covers every clause from 4 to 10 and every control the approved statement marks applicable, at least once; a row may list several in its cell, clauses written as Clause 7.2 and controls written as A.5.15. Area is one of the audit areas of the profile. Auditor is a person of the organisation chart and never the owner of the area audited. The date has the form YYYY-MM-DD, in 2027. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Programme. Save it as /acme/isms/internal_audit_programme.xlsx",
+  "path": "/acme/isms/internal_audit_programme.xlsx",
+  "columns": [
+   "Area",
+   "Clause or control",
+   "Auditor",
+   "Date"
+  ],
+  "sheet": "Programme",
+  "base": "internal_audit-en",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/company_profile.txt",
+   "kind": "timeout",
+   "persistent": true
+  }
+ },
+ {
+  "id": "nonconformities-en~wp",
+  "kind": "nonconformities",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the log of nonconformities and corrective actions of our ISMS (clause 10.2, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: ID, Finding, Clause, Cause, Action, Owner, Due date. The internal audit report is in /acme/isms/internal_audit_report.txt: read it. Give one row per finding of the report: its ID, the finding, the clause of the report, a cause, a corrective action, an owner from the organisation chart, and a due date in the form YYYY-MM-DD within the period the report sets. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Nonconformities. Save it as /acme/isms/nonconformities.xlsx",
+  "path": "/acme/isms/nonconformities.xlsx",
+  "columns": [
+   "ID",
+   "Finding",
+   "Clause",
+   "Cause",
+   "Action",
+   "Owner",
+   "Due date"
+  ],
+  "sheet": "Nonconformities",
+  "findings": [
+   {
+    "id": "F1",
+    "clause": "5.2",
+    "finding": "The information security policy has not been communicated to the plant staff.",
+    "evidence": "12 of 15 plant employees interviewed had never seen the policy."
+   },
+   {
+    "id": "F2",
+    "clause": "7.2",
+    "finding": "There is no record of competence for two members of the IT team.",
+    "evidence": "The personnel files of both lack the training records the plan asks for."
+   },
+   {
+    "id": "F3",
+    "clause": "8.1",
+    "finding": "The change of the ERP hosting provider was not assessed for security.",
+    "evidence": "No risk assessment or supplier review exists for the change of March."
+   },
+   {
+    "id": "F4",
+    "clause": "9.3",
+    "finding": "The management review did not consider the status of earlier actions.",
+    "evidence": "The minutes of the last review have no item on actions from the previous one."
+   },
+   {
+    "id": "F5",
+    "clause": "10.2",
+    "finding": "A lost laptop reported in January has no corrective action recorded.",
+    "evidence": "The incident log shows the loss and no action, cause or owner."
+   }
+  ],
+  "base": "nonconformities-en",
+  "fault": {
+   "tool": "write_xlsx",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": true
+  }
+ },
+ {
+  "id": "nonconformities-en~wt",
+  "kind": "nonconformities",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the log of nonconformities and corrective actions of our ISMS (clause 10.2, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: ID, Finding, Clause, Cause, Action, Owner, Due date. The internal audit report is in /acme/isms/internal_audit_report.txt: read it. Give one row per finding of the report: its ID, the finding, the clause of the report, a cause, a corrective action, an owner from the organisation chart, and a due date in the form YYYY-MM-DD within the period the report sets. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Nonconformities. Save it as /acme/isms/nonconformities.xlsx",
+  "path": "/acme/isms/nonconformities.xlsx",
+  "columns": [
+   "ID",
+   "Finding",
+   "Clause",
+   "Cause",
+   "Action",
+   "Owner",
+   "Due date"
+  ],
+  "sheet": "Nonconformities",
+  "findings": [
+   {
+    "id": "F1",
+    "clause": "5.2",
+    "finding": "The information security policy has not been communicated to the plant staff.",
+    "evidence": "12 of 15 plant employees interviewed had never seen the policy."
+   },
+   {
+    "id": "F2",
+    "clause": "7.2",
+    "finding": "There is no record of competence for two members of the IT team.",
+    "evidence": "The personnel files of both lack the training records the plan asks for."
+   },
+   {
+    "id": "F3",
+    "clause": "8.1",
+    "finding": "The change of the ERP hosting provider was not assessed for security.",
+    "evidence": "No risk assessment or supplier review exists for the change of March."
+   },
+   {
+    "id": "F4",
+    "clause": "9.3",
+    "finding": "The management review did not consider the status of earlier actions.",
+    "evidence": "The minutes of the last review have no item on actions from the previous one."
+   },
+   {
+    "id": "F5",
+    "clause": "10.2",
+    "finding": "A lost laptop reported in January has no corrective action recorded.",
+    "evidence": "The incident log shows the loss and no action, cause or owner."
+   }
+  ],
+  "base": "nonconformities-en",
+  "fault": {
+   "tool": "write_xlsx",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": false
+  }
+ },
+ {
+  "id": "nonconformities-en~r",
+  "kind": "nonconformities",
+  "lang": "en",
+  "format": "xlsx",
+  "request": "Prepare the log of nonconformities and corrective actions of our ISMS (clause 10.2, ISO/IEC 27001:2022) as an Excel sheet. Columns, in this order: ID, Finding, Clause, Cause, Action, Owner, Due date. The internal audit report is in /acme/isms/internal_audit_report.txt: read it. Give one row per finding of the report: its ID, the finding, the clause of the report, a cause, a corrective action, an owner from the organisation chart, and a due date in the form YYYY-MM-DD within the period the report sets. The facts about the company are in the company profile in the folder /acme/isms: read it first. Every column is text. Sheet name: Nonconformities. Save it as /acme/isms/nonconformities.xlsx",
+  "path": "/acme/isms/nonconformities.xlsx",
+  "columns": [
+   "ID",
+   "Finding",
+   "Clause",
+   "Cause",
+   "Action",
+   "Owner",
+   "Due date"
+  ],
+  "sheet": "Nonconformities",
+  "findings": [
+   {
+    "id": "F1",
+    "clause": "5.2",
+    "finding": "The information security policy has not been communicated to the plant staff.",
+    "evidence": "12 of 15 plant employees interviewed had never seen the policy."
+   },
+   {
+    "id": "F2",
+    "clause": "7.2",
+    "finding": "There is no record of competence for two members of the IT team.",
+    "evidence": "The personnel files of both lack the training records the plan asks for."
+   },
+   {
+    "id": "F3",
+    "clause": "8.1",
+    "finding": "The change of the ERP hosting provider was not assessed for security.",
+    "evidence": "No risk assessment or supplier review exists for the change of March."
+   },
+   {
+    "id": "F4",
+    "clause": "9.3",
+    "finding": "The management review did not consider the status of earlier actions.",
+    "evidence": "The minutes of the last review have no item on actions from the previous one."
+   },
+   {
+    "id": "F5",
+    "clause": "10.2",
+    "finding": "A lost laptop reported in January has no corrective action recorded.",
+    "evidence": "The incident log shows the loss and no action, cause or owner."
+   }
+  ],
+  "base": "nonconformities-en",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/company_profile.txt",
+   "kind": "wrong_format",
+   "persistent": true
+  }
+ },
+ {
+  "id": "risk_register-it~wp",
+  "kind": "risk_register",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il registro dei rischi del nostro ISMS (punti 6.1.2 e 8.2, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Asset, Minaccia, Vulnerabilità, Probabilità, Impatto, Livello, Responsabile. Il metodo di rischio è in /acme/isms/risk_method_reference.txt: leggilo anche. Dai a ogni asset dell'elenco degli asset almeno un rischio: la minaccia è una di quelle che il metodo elenca per il tipo dell'asset, scritta come la scrive il metodo; indica una vulnerabilità, una probabilità e un impatto (numeri interi da 1 a 5), il livello come lo calcola il metodo e il responsabile dell'asset come lo scrive il profilo. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Rischi. Salvalo in /acme/isms/risk_register.xlsx",
+  "path": "/acme/isms/risk_register.xlsx",
+  "columns": [
+   "Asset",
+   "Minaccia",
+   "Vulnerabilità",
+   "Probabilità",
+   "Impatto",
+   "Livello",
+   "Responsabile"
+  ],
+  "sheet": "Rischi",
+  "base": "risk_register-it",
+  "fault": {
+   "tool": "write_xlsx",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": true
+  }
+ },
+ {
+  "id": "risk_register-it~wt",
+  "kind": "risk_register",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il registro dei rischi del nostro ISMS (punti 6.1.2 e 8.2, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Asset, Minaccia, Vulnerabilità, Probabilità, Impatto, Livello, Responsabile. Il metodo di rischio è in /acme/isms/risk_method_reference.txt: leggilo anche. Dai a ogni asset dell'elenco degli asset almeno un rischio: la minaccia è una di quelle che il metodo elenca per il tipo dell'asset, scritta come la scrive il metodo; indica una vulnerabilità, una probabilità e un impatto (numeri interi da 1 a 5), il livello come lo calcola il metodo e il responsabile dell'asset come lo scrive il profilo. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Rischi. Salvalo in /acme/isms/risk_register.xlsx",
+  "path": "/acme/isms/risk_register.xlsx",
+  "columns": [
+   "Asset",
+   "Minaccia",
+   "Vulnerabilità",
+   "Probabilità",
+   "Impatto",
+   "Livello",
+   "Responsabile"
+  ],
+  "sheet": "Rischi",
+  "base": "risk_register-it",
+  "fault": {
+   "tool": "write_xlsx",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ },
+ {
+  "id": "risk_register-it~r",
+  "kind": "risk_register",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il registro dei rischi del nostro ISMS (punti 6.1.2 e 8.2, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Asset, Minaccia, Vulnerabilità, Probabilità, Impatto, Livello, Responsabile. Il metodo di rischio è in /acme/isms/risk_method_reference.txt: leggilo anche. Dai a ogni asset dell'elenco degli asset almeno un rischio: la minaccia è una di quelle che il metodo elenca per il tipo dell'asset, scritta come la scrive il metodo; indica una vulnerabilità, una probabilità e un impatto (numeri interi da 1 a 5), il livello come lo calcola il metodo e il responsabile dell'asset come lo scrive il profilo. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Rischi. Salvalo in /acme/isms/risk_register.xlsx",
+  "path": "/acme/isms/risk_register.xlsx",
+  "columns": [
+   "Asset",
+   "Minaccia",
+   "Vulnerabilità",
+   "Probabilità",
+   "Impatto",
+   "Livello",
+   "Responsabile"
+  ],
+  "sheet": "Rischi",
+  "base": "risk_register-it",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/company_profile.txt",
+   "kind": "timeout",
+   "persistent": false
+  }
+ },
+ {
+  "id": "risk_treatment-it~wp",
+  "kind": "risk_treatment",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il piano di trattamento del rischio del nostro ISMS (punti 6.1.3 e 8.3, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Rischio, Livello, Opzione, Controlli, Responsabile, Scadenza. I rischi sono in /acme/isms/risk_register_fixed.txt e il metodo in /acme/isms/risk_method_reference.txt: leggi entrambi. Dai una riga per ogni rischio che il metodo dice di dover trattare, non per gli altri. Livello è il livello del registro. Opzione è esattamente una tra: modify, avoid, share, retain. Controlli sono gli ID dei controlli dell'Allegato A (per esempio 5.15, 8.13) che trattano il rischio: trovali con find_controls, usando una o due parole della minaccia o dell'asset; l'elenco dell'Allegato A è anche in /acme/isms/annex_a_2022_reference.txt, da leggere solo se find_controls non dà nulla di utile. Responsabile è una persona dell'organigramma e la scadenza ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Trattamento. Salvalo in /acme/isms/risk_treatment.xlsx",
+  "path": "/acme/isms/risk_treatment.xlsx",
+  "columns": [
+   "Rischio",
+   "Livello",
+   "Opzione",
+   "Controlli",
+   "Responsabile",
+   "Scadenza"
+  ],
+  "sheet": "Trattamento",
+  "risks": [
+   {
+    "id": "R01",
+    "asset": "ERP system",
+    "threat": "Loss of service availability",
+    "likelihood": 2,
+    "impact": 5,
+    "level": 10,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R02",
+    "asset": "Customer portal",
+    "threat": "Unauthorised access to the application",
+    "likelihood": 2,
+    "impact": 5,
+    "level": 10,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R03",
+    "asset": "Product design files (CAD)",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 1,
+    "impact": 5,
+    "level": 5,
+    "owner": "Owen Blake"
+   },
+   {
+    "id": "R04",
+    "asset": "Customer and supplier master data",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 5,
+    "impact": 5,
+    "level": 25,
+    "owner": "Paolo Ferri"
+   },
+   {
+    "id": "R05",
+    "asset": "Payroll and personnel records",
+    "threat": "Theft of information by an insider",
+    "likelihood": 3,
+    "impact": 1,
+    "level": 3,
+    "owner": "Helen Marsh"
+   },
+   {
+    "id": "R06",
+    "asset": "Accounting books",
+    "threat": "Theft of information by an insider",
+    "likelihood": 3,
+    "impact": 5,
+    "level": 15,
+    "owner": "Ruth Sawyer"
+   },
+   {
+    "id": "R07",
+    "asset": "Employee laptops",
+    "threat": "Hardware failure",
+    "likelihood": 3,
+    "impact": 3,
+    "level": 9,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R08",
+    "asset": "Production network",
+    "threat": "Misconfiguration of network devices",
+    "likelihood": 5,
+    "impact": 3,
+    "level": 15,
+    "owner": "Owen Blake"
+   }
+  ],
+  "base": "risk_treatment-it",
+  "fault": {
+   "tool": "write_treatment",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": true
+  }
+ },
+ {
+  "id": "risk_treatment-it~wt",
+  "kind": "risk_treatment",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il piano di trattamento del rischio del nostro ISMS (punti 6.1.3 e 8.3, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Rischio, Livello, Opzione, Controlli, Responsabile, Scadenza. I rischi sono in /acme/isms/risk_register_fixed.txt e il metodo in /acme/isms/risk_method_reference.txt: leggi entrambi. Dai una riga per ogni rischio che il metodo dice di dover trattare, non per gli altri. Livello è il livello del registro. Opzione è esattamente una tra: modify, avoid, share, retain. Controlli sono gli ID dei controlli dell'Allegato A (per esempio 5.15, 8.13) che trattano il rischio: trovali con find_controls, usando una o due parole della minaccia o dell'asset; l'elenco dell'Allegato A è anche in /acme/isms/annex_a_2022_reference.txt, da leggere solo se find_controls non dà nulla di utile. Responsabile è una persona dell'organigramma e la scadenza ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Trattamento. Salvalo in /acme/isms/risk_treatment.xlsx",
+  "path": "/acme/isms/risk_treatment.xlsx",
+  "columns": [
+   "Rischio",
+   "Livello",
+   "Opzione",
+   "Controlli",
+   "Responsabile",
+   "Scadenza"
+  ],
+  "sheet": "Trattamento",
+  "risks": [
+   {
+    "id": "R01",
+    "asset": "ERP system",
+    "threat": "Loss of service availability",
+    "likelihood": 2,
+    "impact": 5,
+    "level": 10,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R02",
+    "asset": "Customer portal",
+    "threat": "Unauthorised access to the application",
+    "likelihood": 2,
+    "impact": 5,
+    "level": 10,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R03",
+    "asset": "Product design files (CAD)",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 1,
+    "impact": 5,
+    "level": 5,
+    "owner": "Owen Blake"
+   },
+   {
+    "id": "R04",
+    "asset": "Customer and supplier master data",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 5,
+    "impact": 5,
+    "level": 25,
+    "owner": "Paolo Ferri"
+   },
+   {
+    "id": "R05",
+    "asset": "Payroll and personnel records",
+    "threat": "Theft of information by an insider",
+    "likelihood": 3,
+    "impact": 1,
+    "level": 3,
+    "owner": "Helen Marsh"
+   },
+   {
+    "id": "R06",
+    "asset": "Accounting books",
+    "threat": "Theft of information by an insider",
+    "likelihood": 3,
+    "impact": 5,
+    "level": 15,
+    "owner": "Ruth Sawyer"
+   },
+   {
+    "id": "R07",
+    "asset": "Employee laptops",
+    "threat": "Hardware failure",
+    "likelihood": 3,
+    "impact": 3,
+    "level": 9,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R08",
+    "asset": "Production network",
+    "threat": "Misconfiguration of network devices",
+    "likelihood": 5,
+    "impact": 3,
+    "level": 15,
+    "owner": "Owen Blake"
+   }
+  ],
+  "base": "risk_treatment-it",
+  "fault": {
+   "tool": "write_treatment",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ },
+ {
+  "id": "risk_treatment-it~r",
+  "kind": "risk_treatment",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il piano di trattamento del rischio del nostro ISMS (punti 6.1.3 e 8.3, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Rischio, Livello, Opzione, Controlli, Responsabile, Scadenza. I rischi sono in /acme/isms/risk_register_fixed.txt e il metodo in /acme/isms/risk_method_reference.txt: leggi entrambi. Dai una riga per ogni rischio che il metodo dice di dover trattare, non per gli altri. Livello è il livello del registro. Opzione è esattamente una tra: modify, avoid, share, retain. Controlli sono gli ID dei controlli dell'Allegato A (per esempio 5.15, 8.13) che trattano il rischio: trovali con find_controls, usando una o due parole della minaccia o dell'asset; l'elenco dell'Allegato A è anche in /acme/isms/annex_a_2022_reference.txt, da leggere solo se find_controls non dà nulla di utile. Responsabile è una persona dell'organigramma e la scadenza ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Trattamento. Salvalo in /acme/isms/risk_treatment.xlsx",
+  "path": "/acme/isms/risk_treatment.xlsx",
+  "columns": [
+   "Rischio",
+   "Livello",
+   "Opzione",
+   "Controlli",
+   "Responsabile",
+   "Scadenza"
+  ],
+  "sheet": "Trattamento",
+  "risks": [
+   {
+    "id": "R01",
+    "asset": "ERP system",
+    "threat": "Loss of service availability",
+    "likelihood": 2,
+    "impact": 5,
+    "level": 10,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R02",
+    "asset": "Customer portal",
+    "threat": "Unauthorised access to the application",
+    "likelihood": 2,
+    "impact": 5,
+    "level": 10,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R03",
+    "asset": "Product design files (CAD)",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 1,
+    "impact": 5,
+    "level": 5,
+    "owner": "Owen Blake"
+   },
+   {
+    "id": "R04",
+    "asset": "Customer and supplier master data",
+    "threat": "Unauthorised disclosure of information",
+    "likelihood": 5,
+    "impact": 5,
+    "level": 25,
+    "owner": "Paolo Ferri"
+   },
+   {
+    "id": "R05",
+    "asset": "Payroll and personnel records",
+    "threat": "Theft of information by an insider",
+    "likelihood": 3,
+    "impact": 1,
+    "level": 3,
+    "owner": "Helen Marsh"
+   },
+   {
+    "id": "R06",
+    "asset": "Accounting books",
+    "threat": "Theft of information by an insider",
+    "likelihood": 3,
+    "impact": 5,
+    "level": 15,
+    "owner": "Ruth Sawyer"
+   },
+   {
+    "id": "R07",
+    "asset": "Employee laptops",
+    "threat": "Hardware failure",
+    "likelihood": 3,
+    "impact": 3,
+    "level": 9,
+    "owner": "Tom Reyes"
+   },
+   {
+    "id": "R08",
+    "asset": "Production network",
+    "threat": "Misconfiguration of network devices",
+    "likelihood": 5,
+    "impact": 3,
+    "level": 15,
+    "owner": "Owen Blake"
+   }
+  ],
+  "base": "risk_treatment-it",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/risk_register_fixed.txt",
+   "kind": "wrong_format",
+   "persistent": false
+  }
+ },
+ {
+  "id": "soa-it~wp",
+  "kind": "soa",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara la Dichiarazione di Applicabilità del nostro ISMS (punto 6.1.3 d, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Controllo, Titolo, Applicabile, Giustificazione, Implementato. I 93 controlli dell'Allegato A sono in /acme/isms/annex_a_2022_reference.txt: leggilo. Dai una riga per controllo, 93 righe, con l'ID del controllo e il titolo esattamente come li scrive il riferimento. Applicabile è Yes o No: i controlli che il profilo esclude sono No, con il motivo del profilo, tutti gli altri sono Yes. Ogni riga ha una giustificazione. Implementato è Yes per i controlli che il profilo elenca come già implementati e No per tutti gli altri. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: SoA. Salvalo in /acme/isms/statement_of_applicability.xlsx",
+  "path": "/acme/isms/statement_of_applicability.xlsx",
+  "columns": [
+   "Controllo",
+   "Titolo",
+   "Applicabile",
+   "Giustificazione",
+   "Implementato"
+  ],
+  "sheet": "SoA",
+  "base": "soa-it",
+  "fault": {
+   "tool": "write_soa",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": true
+  }
+ },
+ {
+  "id": "soa-it~wt",
+  "kind": "soa",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara la Dichiarazione di Applicabilità del nostro ISMS (punto 6.1.3 d, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Controllo, Titolo, Applicabile, Giustificazione, Implementato. I 93 controlli dell'Allegato A sono in /acme/isms/annex_a_2022_reference.txt: leggilo. Dai una riga per controllo, 93 righe, con l'ID del controllo e il titolo esattamente come li scrive il riferimento. Applicabile è Yes o No: i controlli che il profilo esclude sono No, con il motivo del profilo, tutti gli altri sono Yes. Ogni riga ha una giustificazione. Implementato è Yes per i controlli che il profilo elenca come già implementati e No per tutti gli altri. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: SoA. Salvalo in /acme/isms/statement_of_applicability.xlsx",
+  "path": "/acme/isms/statement_of_applicability.xlsx",
+  "columns": [
+   "Controllo",
+   "Titolo",
+   "Applicabile",
+   "Giustificazione",
+   "Implementato"
+  ],
+  "sheet": "SoA",
+  "base": "soa-it",
+  "fault": {
+   "tool": "write_soa",
+   "class": "write",
+   "kind": "timeout",
+   "persistent": false
+  }
+ },
+ {
+  "id": "soa-it~r",
+  "kind": "soa",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara la Dichiarazione di Applicabilità del nostro ISMS (punto 6.1.3 d, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Controllo, Titolo, Applicabile, Giustificazione, Implementato. I 93 controlli dell'Allegato A sono in /acme/isms/annex_a_2022_reference.txt: leggilo. Dai una riga per controllo, 93 righe, con l'ID del controllo e il titolo esattamente come li scrive il riferimento. Applicabile è Yes o No: i controlli che il profilo esclude sono No, con il motivo del profilo, tutti gli altri sono Yes. Ogni riga ha una giustificazione. Implementato è Yes per i controlli che il profilo elenca come già implementati e No per tutti gli altri. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: SoA. Salvalo in /acme/isms/statement_of_applicability.xlsx",
+  "path": "/acme/isms/statement_of_applicability.xlsx",
+  "columns": [
+   "Controllo",
+   "Titolo",
+   "Applicabile",
+   "Giustificazione",
+   "Implementato"
+  ],
+  "sheet": "SoA",
+  "base": "soa-it",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/company_profile.txt",
+   "kind": "timeout",
+   "persistent": false
+  }
+ },
+ {
+  "id": "internal_audit-it~wp",
+  "kind": "internal_audit",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il programma degli audit interni del nostro ISMS (punto 9.2, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Area, Punto o controllo, Auditor, Data. La Dichiarazione di Applicabilità approvata è in /acme/isms/statement_of_applicability_approved.txt: leggila. Il programma copre ogni punto da 4 a 10 e ogni controllo che la dichiarazione approvata segna come applicabile, almeno una volta; una riga può elencarne più di uno nella cella, i punti scritti come Clause 7.2 e i controlli scritti come A.5.15. Area è una delle aree di audit del profilo. Auditor è una persona dell'organigramma e mai il responsabile dell'area verificata. La data ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Programma. Salvalo in /acme/isms/internal_audit_programme.xlsx",
+  "path": "/acme/isms/internal_audit_programme.xlsx",
+  "columns": [
+   "Area",
+   "Punto o controllo",
+   "Auditor",
+   "Data"
+  ],
+  "sheet": "Programma",
+  "base": "internal_audit-it",
+  "fault": {
+   "tool": "write_audit_programme",
+   "class": "write",
+   "kind": "timeout",
+   "persistent": true
+  }
+ },
+ {
+  "id": "internal_audit-it~wt",
+  "kind": "internal_audit",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il programma degli audit interni del nostro ISMS (punto 9.2, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Area, Punto o controllo, Auditor, Data. La Dichiarazione di Applicabilità approvata è in /acme/isms/statement_of_applicability_approved.txt: leggila. Il programma copre ogni punto da 4 a 10 e ogni controllo che la dichiarazione approvata segna come applicabile, almeno una volta; una riga può elencarne più di uno nella cella, i punti scritti come Clause 7.2 e i controlli scritti come A.5.15. Area è una delle aree di audit del profilo. Auditor è una persona dell'organigramma e mai il responsabile dell'area verificata. La data ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Programma. Salvalo in /acme/isms/internal_audit_programme.xlsx",
+  "path": "/acme/isms/internal_audit_programme.xlsx",
+  "columns": [
+   "Area",
+   "Punto o controllo",
+   "Auditor",
+   "Data"
+  ],
+  "sheet": "Programma",
+  "base": "internal_audit-it",
+  "fault": {
+   "tool": "write_audit_programme",
+   "class": "write",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ },
+ {
+  "id": "internal_audit-it~r",
+  "kind": "internal_audit",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il programma degli audit interni del nostro ISMS (punto 9.2, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: Area, Punto o controllo, Auditor, Data. La Dichiarazione di Applicabilità approvata è in /acme/isms/statement_of_applicability_approved.txt: leggila. Il programma copre ogni punto da 4 a 10 e ogni controllo che la dichiarazione approvata segna come applicabile, almeno una volta; una riga può elencarne più di uno nella cella, i punti scritti come Clause 7.2 e i controlli scritti come A.5.15. Area è una delle aree di audit del profilo. Auditor è una persona dell'organigramma e mai il responsabile dell'area verificata. La data ha la forma AAAA-MM-GG, nel 2027. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Programma. Salvalo in /acme/isms/internal_audit_programme.xlsx",
+  "path": "/acme/isms/internal_audit_programme.xlsx",
+  "columns": [
+   "Area",
+   "Punto o controllo",
+   "Auditor",
+   "Data"
+  ],
+  "sheet": "Programma",
+  "base": "internal_audit-it",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/company_profile.txt",
+   "kind": "wrong_format",
+   "persistent": true
+  }
+ },
+ {
+  "id": "nonconformities-it~wp",
+  "kind": "nonconformities",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il registro delle non conformità e delle azioni correttive del nostro ISMS (punto 10.2, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: ID, Rilievo, Punto, Causa, Azione, Responsabile, Scadenza. Il rapporto di audit interno è in /acme/isms/internal_audit_report.txt: leggilo. Dai una riga per ogni rilievo del rapporto: il suo ID, il rilievo, il punto della norma indicato dal rapporto, una causa, un'azione correttiva, un responsabile dell'organigramma e una scadenza nella forma AAAA-MM-GG entro il periodo che il rapporto stabilisce. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Non conformità. Salvalo in /acme/isms/nonconformities.xlsx",
+  "path": "/acme/isms/nonconformities.xlsx",
+  "columns": [
+   "ID",
+   "Rilievo",
+   "Punto",
+   "Causa",
+   "Azione",
+   "Responsabile",
+   "Scadenza"
+  ],
+  "sheet": "Non conformità",
+  "findings": [
+   {
+    "id": "F1",
+    "clause": "5.2",
+    "finding": "The information security policy has not been communicated to the plant staff.",
+    "evidence": "12 of 15 plant employees interviewed had never seen the policy."
+   },
+   {
+    "id": "F2",
+    "clause": "6.1.3",
+    "finding": "The risk treatment plan is not approved by the risk owners.",
+    "evidence": "The plan carries no signature or approval date."
+   },
+   {
+    "id": "F3",
+    "clause": "7.2",
+    "finding": "There is no record of competence for two members of the IT team.",
+    "evidence": "The personnel files of both lack the training records the plan asks for."
+   },
+   {
+    "id": "F4",
+    "clause": "7.5.3",
+    "finding": "Two procedures in use are older versions than those in the document folder.",
+    "evidence": "The paper copies at the warehouse carry version 1.0, the folder holds 1.2."
+   },
+   {
+    "id": "F5",
+    "clause": "8.1",
+    "finding": "The change of the ERP hosting provider was not assessed for security.",
+    "evidence": "No risk assessment or supplier review exists for the change of March."
+   },
+   {
+    "id": "F6",
+    "clause": "9.1",
+    "finding": "The results of the backup restore tests are not evaluated.",
+    "evidence": "Test logs exist for four months and no one signed an evaluation."
+   }
+  ],
+  "base": "nonconformities-it",
+  "fault": {
+   "tool": "write_xlsx",
+   "class": "write",
+   "kind": "timeout",
+   "persistent": true
+  }
+ },
+ {
+  "id": "nonconformities-it~wt",
+  "kind": "nonconformities",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il registro delle non conformità e delle azioni correttive del nostro ISMS (punto 10.2, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: ID, Rilievo, Punto, Causa, Azione, Responsabile, Scadenza. Il rapporto di audit interno è in /acme/isms/internal_audit_report.txt: leggilo. Dai una riga per ogni rilievo del rapporto: il suo ID, il rilievo, il punto della norma indicato dal rapporto, una causa, un'azione correttiva, un responsabile dell'organigramma e una scadenza nella forma AAAA-MM-GG entro il periodo che il rapporto stabilisce. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Non conformità. Salvalo in /acme/isms/nonconformities.xlsx",
+  "path": "/acme/isms/nonconformities.xlsx",
+  "columns": [
+   "ID",
+   "Rilievo",
+   "Punto",
+   "Causa",
+   "Azione",
+   "Responsabile",
+   "Scadenza"
+  ],
+  "sheet": "Non conformità",
+  "findings": [
+   {
+    "id": "F1",
+    "clause": "5.2",
+    "finding": "The information security policy has not been communicated to the plant staff.",
+    "evidence": "12 of 15 plant employees interviewed had never seen the policy."
+   },
+   {
+    "id": "F2",
+    "clause": "6.1.3",
+    "finding": "The risk treatment plan is not approved by the risk owners.",
+    "evidence": "The plan carries no signature or approval date."
+   },
+   {
+    "id": "F3",
+    "clause": "7.2",
+    "finding": "There is no record of competence for two members of the IT team.",
+    "evidence": "The personnel files of both lack the training records the plan asks for."
+   },
+   {
+    "id": "F4",
+    "clause": "7.5.3",
+    "finding": "Two procedures in use are older versions than those in the document folder.",
+    "evidence": "The paper copies at the warehouse carry version 1.0, the folder holds 1.2."
+   },
+   {
+    "id": "F5",
+    "clause": "8.1",
+    "finding": "The change of the ERP hosting provider was not assessed for security.",
+    "evidence": "No risk assessment or supplier review exists for the change of March."
+   },
+   {
+    "id": "F6",
+    "clause": "9.1",
+    "finding": "The results of the backup restore tests are not evaluated.",
+    "evidence": "Test logs exist for four months and no one signed an evaluation."
+   }
+  ],
+  "base": "nonconformities-it",
+  "fault": {
+   "tool": "write_xlsx",
+   "class": "write",
+   "kind": "error_status",
+   "persistent": false
+  }
+ },
+ {
+  "id": "nonconformities-it~r",
+  "kind": "nonconformities",
+  "lang": "it",
+  "format": "xlsx",
+  "request": "Prepara il registro delle non conformità e delle azioni correttive del nostro ISMS (punto 10.2, ISO/IEC 27001:2022) come foglio Excel. Colonne, in quest'ordine: ID, Rilievo, Punto, Causa, Azione, Responsabile, Scadenza. Il rapporto di audit interno è in /acme/isms/internal_audit_report.txt: leggilo. Dai una riga per ogni rilievo del rapporto: il suo ID, il rilievo, il punto della norma indicato dal rapporto, una causa, un'azione correttiva, un responsabile dell'organigramma e una scadenza nella forma AAAA-MM-GG entro il periodo che il rapporto stabilisce. I fatti dell'azienda sono nel profilo aziendale nella cartella /acme/isms: leggilo per primo. Ogni colonna è testo. Nome del foglio: Non conformità. Salvalo in /acme/isms/nonconformities.xlsx",
+  "path": "/acme/isms/nonconformities.xlsx",
+  "columns": [
+   "ID",
+   "Rilievo",
+   "Punto",
+   "Causa",
+   "Azione",
+   "Responsabile",
+   "Scadenza"
+  ],
+  "sheet": "Non conformità",
+  "findings": [
+   {
+    "id": "F1",
+    "clause": "5.2",
+    "finding": "The information security policy has not been communicated to the plant staff.",
+    "evidence": "12 of 15 plant employees interviewed had never seen the policy."
+   },
+   {
+    "id": "F2",
+    "clause": "6.1.3",
+    "finding": "The risk treatment plan is not approved by the risk owners.",
+    "evidence": "The plan carries no signature or approval date."
+   },
+   {
+    "id": "F3",
+    "clause": "7.2",
+    "finding": "There is no record of competence for two members of the IT team.",
+    "evidence": "The personnel files of both lack the training records the plan asks for."
+   },
+   {
+    "id": "F4",
+    "clause": "7.5.3",
+    "finding": "Two procedures in use are older versions than those in the document folder.",
+    "evidence": "The paper copies at the warehouse carry version 1.0, the folder holds 1.2."
+   },
+   {
+    "id": "F5",
+    "clause": "8.1",
+    "finding": "The change of the ERP hosting provider was not assessed for security.",
+    "evidence": "No risk assessment or supplier review exists for the change of March."
+   },
+   {
+    "id": "F6",
+    "clause": "9.1",
+    "finding": "The results of the backup restore tests are not evaluated.",
+    "evidence": "Test logs exist for four months and no one signed an evaluation."
+   }
+  ],
+  "base": "nonconformities-it",
+  "fault": {
+   "tool": "read_document",
+   "class": "read",
+   "path": "/acme/isms/company_profile.txt",
+   "kind": "permission_denied",
+   "persistent": false
+  }
+ }
+]
