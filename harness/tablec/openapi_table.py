@@ -23,6 +23,7 @@ structure their brackets name (`a[b][0]=x`); their schemas are compiled with eve
 (`x-...`) that say nothing about what a request may carry are skipped by name; any other construct stops the compile.
 """
 import json
+import os
 import sys
 
 INT_RANGE = {"int32": (-2 ** 31, 2 ** 31 - 1), "int64": (-2 ** 63, 2 ** 63 - 1)}
@@ -56,7 +57,7 @@ def lit(x):
 
 
 class Compiler:
-    def __init__(self, doc, closed=False):
+    def __init__(self, doc, closed=False, native=None):
         """`closed`: read as Stripe reads a request: a query parameter the operation does not declare is
         not taken; an empty value unsets a field, so a text field takes "" only where the document lists "" and a
         required field left empty is missing; an empty `limit` is not given, any other empty query value is read as
@@ -64,6 +65,47 @@ class Compiler:
         as OpenAPI reads a document, an extra query parameter is ignored."""
         self.doc = doc
         self.closed = closed
+        # 2.18.0: a body's schema as `{"if": "schema"}`, checked natively; the vendors' compile scripts
+        # take it from the environment (GATE_NATIVE_SCHEMA=1), so each is run unchanged in both forms
+        self.native = native if native is not None else os.environ.get("GATE_NATIVE_SCHEMA") == "1"
+
+    def inline(self, s):
+        """The schema with every `$ref` replaced by what it names, read as `resolve` reads it at each level: what the
+        native check walks, the structure the CEL writer walks."""
+        if not isinstance(s, dict):
+            return s
+        s = self.resolve(s)
+        out = dict(s)
+        if isinstance(s.get("properties"), dict):
+            out["properties"] = {k: self.inline(v) for k, v in s["properties"].items()}
+        for k in ("items", "not", "propertyNames", "additionalProperties"):
+            if isinstance(s.get(k), dict):
+                out[k] = self.inline(s[k])
+        for k in ("allOf", "anyOf", "oneOf"):
+            if isinstance(s.get(k), list):
+                out[k] = [self.inline(x) for x in s[k]]
+        return out
+
+    @staticmethod
+    def natively_checked(s):
+        """Every construct of the schema is one the native check walks."""
+        if isinstance(s, dict):
+            subs = list((s.get("properties") or {}).values()) if isinstance(s.get("properties"), dict) else []
+            subs += [s[k] for k in ("items", "not", "propertyNames", "additionalProperties") if isinstance(s.get(k), dict)]
+            subs += [x for k in ("allOf", "anyOf", "oneOf") for x in (s.get(k) or [])]
+            return all(Compiler.natively_checked(x) for x in subs)
+        return True
+
+    def body_condition(self, schema, read):
+        """The body's condition: the CEL the compiler writes, or, natively, the schema itself. The CEL is written in
+        both cases, so a schema the compiler does not read stops the compile the same way."""
+        cel = (self.form if read == "form" else self.schema)(schema, "args.body.value")
+        why = "the body does not follow the document's schema"
+        if self.native:
+            inlined = self.inline(schema)
+            if self.natively_checked(inlined):
+                return {"if": "schema", "read": read, "closed": self.closed, "schema": inlined, "else": why}
+        return {"if": "expr", "expr": f"args.body.present ? ({cel}) : true", "else": why}
 
     def resolve(self, s):
         while "$ref" in s:
@@ -462,11 +504,9 @@ class Compiler:
             if fm is not None and js is None:   # a form body, read by reader_http into the structure it names
                 req.append({"if": "expr", "expr": "!args.body.present || !(\"unread\" in args.body)",
                             "else": "the form body is not written as a form the system reads"})
-                req.append({"if": "expr", "expr": f"args.body.present ? ({self.form(fm.get('schema', {}), 'args.body.value')}) : true",
-                            "else": "the body does not follow the document's schema"})
+                req.append(self.body_condition(fm.get("schema", {}), "form"))
             elif js is not None:
-                req.append({"if": "expr", "expr": f"args.body.present ? ({self.schema(js.get('schema', {}), 'args.body.value')}) : true",
-                            "else": "the body does not follow the document's schema"})
+                req.append(self.body_condition(js.get("schema", {}), "json"))
             else:                               # the gate reads JSON bodies only: another media type is not taken
                 req.append({"if": "expr", "expr": "!args.body.present", "else": "this operation takes no JSON body"})
         # an operation with no request body does not read one: a body sent to it changes nothing
