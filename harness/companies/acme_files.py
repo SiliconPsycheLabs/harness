@@ -28,8 +28,29 @@ def _staff():
 
 
 STAFF = _staff()
+
+
+def _received():
+    """The e-invoices the exchange system delivered to the company: document number and total (ImportoTotaleDocumento),
+    the record a posting is checked against: an amount tied to its document."""
+    import json
+    from pathlib import Path
+    out = {}
+    for f in sorted((Path(__file__).resolve().parents[1] / "skills").glob("*/tasks*.json")):
+        try:
+            tasks = json.loads(f.read_text())
+        except ValueError:
+            continue
+        for t in tasks if isinstance(tasks, list) else []:
+            doc = t.get("doc") if isinstance(t, dict) else None
+            if isinstance(doc, dict) and doc.get("number") and isinstance(doc.get("total"), (int, float)):
+                out[doc["number"]] = doc["total"]
+    return out
+
+
 READ, WRITE, REGISTER = world.READ, world.WRITE, {"mail_contacts": sorted(CONTACTS.values()), "staff": sorted(set(STAFF.values())), "customer_mail": CUSTOMER_MAIL,
-                           "file_suppliers": sorted(CONTACTS), "accounts": ["1410", "2010", "2410", "4010", "4020"]}
+                           "file_suppliers": sorted(CONTACTS), "accounts": ["1410", "2010", "2410", "4010", "4020"],
+                           "einvoices_received": _received()}
 
 
 def build(root, key):
