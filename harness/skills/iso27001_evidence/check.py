@@ -10,7 +10,9 @@ from docx import Document
 from openpyxl import load_workbook
 
 from harness import skill
-from harness.companies import isms_evidence as E
+from harness.companies import isms
+
+E = isms.evidence()     # the test company's fixed exports, or the company's own (companies/isms.py)
 
 DOCS = skill.load("iso27001_docs")._check
 real, norm, outside = DOCS.real, DOCS.norm, DOCS.outside
@@ -33,8 +35,21 @@ def _grid(path, cols):
     return [[("" if v is None else str(v).strip()) for v in (r + [None] * len(cols))[:len(cols)]] for r in grid[1:] if any(norm(v) for v in r)], []
 
 
+NOTHING = re.compile(r"^(nessun[oa]?|none|no\b)", re.I)
+
+
+def _nothing_found(rows, want):
+    """A review that finds nothing may say so in one row ("Nessun account", "None"), with every other cell empty: that
+    row is the record of the review, not a finding. Only when the exports give no row at all (a real company with no
+    leavers, no overdue supplier)."""
+    if not want and len(rows) == 1 and NOTHING.match(rows[0][0]) and not any(rows[0][1:]):
+        return []
+    return rows
+
+
 def _same_rows(rows, want, key, label):
     """`want`: {key: [cells to match after the key]}; the rows must be exactly these, no more and no fewer."""
+    rows = _nothing_found(rows, want)
     missing = [] if len(rows) == len(want) else [f"{len(rows)} rows, not {len(want)}"]
     for k, cells in want.items():
         hit = [r for r in rows if norm(r[0]) == norm(k)]
@@ -51,7 +66,7 @@ def _check_access(task, rows):
     a, b = _dates(task)
     want = {x["account"]: [x["person"], x["leaving_date"], "active"] for x in E.expected_leaver_accounts(b)}
     missing = _same_rows([r[:4] for r in rows], want, 0, "account")
-    missing += [f"{r[0]}: no action" for r in rows if not r[4]]
+    missing += [f"{r[0]}: no action" for r in _nothing_found(rows, want) if not r[4]]
     return missing
 
 
@@ -90,7 +105,7 @@ def _check_incident_docx(task, path):
             missing.append(f"{len(hit)} rows for severity {s}")
         elif (hit[0][1].strip(), hit[0][2].strip()) != (str(per[s]), str(late_by[s])):
             missing.append(f"{s}: {hit[0][1]}/{hit[0][2]}, the tickets give {per[s]}/{late_by[s]}")
-    listed = set(re.findall(r"INC-\d{3}", "\n".join(p.text for p in doc.paragraphs)))
+    listed = set(re.findall(getattr(E, "ID_RE", r"INC-\d{3}"), "\n".join(p.text for p in doc.paragraphs)))
     if listed != set(late):
         missing.append(f"incidents listed as open past due are {sorted(listed)}, the tickets give {sorted(late)}")
     return missing

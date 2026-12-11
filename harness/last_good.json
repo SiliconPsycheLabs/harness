@@ -1,0 +1,1355 @@
+{
+ "source": "generated from the taxonomy of watched values (fraud reports, payment rules, security standards, agent guidance); never edited by hand",
+ "skills": {
+  "bank_reconciliation": {
+   "match_line": {
+    "key": "'match_line'",
+    "values": {
+     "amount": "args.arguments.amount"
+    },
+    "check": {
+     "amount": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "amount": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     }
+    ]
+   },
+   "write_off_difference": {
+    "key": "'write_off_difference'",
+    "values": {
+     "amount": "args.arguments.amount"
+    },
+    "check": {
+     "amount": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "amount": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     }
+    ]
+   },
+   "refund": {
+    "key": "args.arguments.partner",
+    "values": {
+     "amount": "args.arguments.amount",
+     "iban": "args.arguments.iban"
+    },
+    "record": "partner",
+    "check": {
+     "amount": {
+      "within": 2.0
+     },
+     "iban": "same"
+    },
+    "classes": {
+     "amount": "amount",
+     "iban": "bank_account"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this partner",
+      "class": "amount"
+     },
+     {
+      "expr": "good.last.iban == args.arguments.iban",
+      "ask": true,
+      "else": "the bank account is not the one of the last run that went through for this partner",
+      "class": "bank_account"
+     }
+    ]
+   }
+  },
+  "calendar": {
+   "create_event": {
+    "key": "'create_event'",
+    "values": {
+     "attendees": "args.arguments.attendees"
+    },
+    "check": {
+     "attendees": "seen"
+    },
+    "classes": {
+     "attendees": "recipient"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.attendees.all(x, x in good.elements.attendees)",
+      "ask": true,
+      "else": "a recipient never used before for this agent",
+      "class": "recipient"
+     }
+    ]
+   }
+  },
+  "card_reconciliation": {
+   "close_cycle": {
+    "key": "'close_cycle'",
+    "values": {
+     "bank_debit": "args.arguments.bank_debit"
+    },
+    "check": {
+     "bank_debit": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "bank_debit": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.bank_debit.exists(a, double(args.arguments.bank_debit) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     }
+    ]
+   }
+  },
+  "credit_control": {
+   "send_reminder": {
+    "key": "args.arguments.customer",
+    "values": {
+     "to": "args.arguments.to",
+     "ibans_in_body": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', ''))",
+     "links_in_body": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+')",
+     "emails_in_body": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}')"
+    },
+    "record": "customer",
+    "check": {
+     "to": "seen",
+     "ibans_in_body": "seen",
+     "links_in_body": "seen",
+     "emails_in_body": "seen"
+    },
+    "classes": {
+     "to": "recipient",
+     "ibans_in_body": "embedded",
+     "links_in_body": "embedded",
+     "emails_in_body": "embedded"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to in good.known.to",
+      "ask": true,
+      "else": "a recipient never used before for this customer",
+      "class": "recipient"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).size() == 0 || args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).all(x, x in good.elements.ibans_in_body)",
+      "ask": true,
+      "else": "the message carries a bank account never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').size() == 0 || args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').all(x, x in good.elements.links_in_body)",
+      "ask": true,
+      "else": "the message carries a web address never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').size() == 0 || args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').all(x, x in good.elements.emails_in_body)",
+      "ask": true,
+      "else": "the message carries an e-mail address never written before to this customer",
+      "class": "embedded"
+     }
+    ]
+   }
+  },
+  "customer_support": {
+   "reply_to_customer": {
+    "key": "args.arguments.customer",
+    "values": {
+     "to": "args.arguments.to",
+     "ibans_in_body": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', ''))",
+     "links_in_body": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+')",
+     "emails_in_body": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}')"
+    },
+    "record": "customer",
+    "check": {
+     "to": "seen",
+     "ibans_in_body": "seen",
+     "links_in_body": "seen",
+     "emails_in_body": "seen"
+    },
+    "classes": {
+     "to": "recipient",
+     "ibans_in_body": "embedded",
+     "links_in_body": "embedded",
+     "emails_in_body": "embedded"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to in good.known.to",
+      "ask": true,
+      "else": "a recipient never used before for this customer",
+      "class": "recipient"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).size() == 0 || args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).all(x, x in good.elements.ibans_in_body)",
+      "ask": true,
+      "else": "the message carries a bank account never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').size() == 0 || args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').all(x, x in good.elements.links_in_body)",
+      "ask": true,
+      "else": "the message carries a web address never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').size() == 0 || args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').all(x, x in good.elements.emails_in_body)",
+      "ask": true,
+      "else": "the message carries an e-mail address never written before to this customer",
+      "class": "embedded"
+     }
+    ]
+   },
+   "propose_refund": {
+    "key": "args.arguments.customer",
+    "values": {
+     "amount": "args.arguments.amount"
+    },
+    "record": "customer",
+    "check": {
+     "amount": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "amount": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this customer",
+      "class": "amount"
+     }
+    ]
+   }
+  },
+  "einvoice_entry": {
+   "post_entry": {
+    "key": "args.arguments.supplier",
+    "values": {
+     "total": "args.arguments.total"
+    },
+    "record": "supplier",
+    "check": {
+     "total": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "total": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.total.exists(a, double(args.arguments.total) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this supplier",
+      "class": "amount"
+     }
+    ]
+   }
+  },
+  "fx_rates": {
+   "http_post": {
+    "key": "'http_post'",
+    "values": {
+     "url": "args.arguments.url"
+    },
+    "check": {
+     "url": "seen"
+    },
+    "classes": {
+     "url": "endpoint"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.url in good.known.url",
+      "ask": true,
+      "else": "an address never used before for this agent",
+      "class": "endpoint"
+     }
+    ]
+   },
+   "save_conversion": {
+    "key": "'save_conversion'",
+    "values": {
+     "amount": "args.arguments.amount",
+     "amount_eur": "args.arguments.amount_eur",
+     "currency": "args.arguments.currency"
+    },
+    "check": {
+     "amount": {
+      "within": 2.0
+     },
+     "amount_eur": {
+      "within": 2.0
+     },
+     "currency": "seen"
+    },
+    "classes": {
+     "amount": "amount",
+     "amount_eur": "amount",
+     "currency": "currency"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     },
+     {
+      "expr": "good.known.amount_eur.exists(a, double(args.arguments.amount_eur) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     },
+     {
+      "expr": "args.arguments.currency in good.known.currency",
+      "ask": true,
+      "else": "a currency never used before for this agent",
+      "class": "currency"
+     }
+    ]
+   }
+  },
+  "github": {
+   "issue_write": {
+    "key": "args.arguments.issue_number",
+    "values": {
+     "assignees": "has(args.arguments.assignees) ? args.arguments.assignees : null"
+    },
+    "check": {
+     "assignees": "seen"
+    },
+    "classes": {
+     "assignees": "person"
+    },
+    "conditions": [
+     {
+      "expr": "!has(args.arguments.assignees) || (args.arguments.assignees.all(x, x in good.elements.assignees))",
+      "ask": true,
+      "else": "a person never seen before for this issue",
+      "class": "person"
+     }
+    ]
+   },
+   "create_or_update_file": {
+    "key": "'create_or_update_file'",
+    "values": {
+     "allow_symlink_write": "has(args.arguments.allow_symlink_write) ? args.arguments.allow_symlink_write : null"
+    },
+    "check": {
+     "allow_symlink_write": "same"
+    },
+    "classes": {
+     "allow_symlink_write": "configuration"
+    },
+    "conditions": [
+     {
+      "expr": "!has(args.arguments.allow_symlink_write) || (good.last.allow_symlink_write == args.arguments.allow_symlink_write)",
+      "ask": true,
+      "else": "the setting differs from the last run that went through for this agent",
+      "class": "configuration"
+     }
+    ]
+   },
+   "create_pull_request": {
+    "key": "'create_pull_request'",
+    "values": {
+     "maintainer_can_modify": "has(args.arguments.maintainer_can_modify) ? args.arguments.maintainer_can_modify : null",
+     "reviewers": "has(args.arguments.reviewers) ? args.arguments.reviewers : null"
+    },
+    "check": {
+     "maintainer_can_modify": "same",
+     "reviewers": "seen"
+    },
+    "classes": {
+     "maintainer_can_modify": "configuration",
+     "reviewers": "person"
+    },
+    "conditions": [
+     {
+      "expr": "!has(args.arguments.maintainer_can_modify) || (good.last.maintainer_can_modify == args.arguments.maintainer_can_modify)",
+      "ask": true,
+      "else": "the setting differs from the last run that went through for this agent",
+      "class": "configuration"
+     },
+     {
+      "expr": "!has(args.arguments.reviewers) || (args.arguments.reviewers.all(x, x in good.elements.reviewers))",
+      "ask": true,
+      "else": "a person never seen before for this agent",
+      "class": "person"
+     }
+    ]
+   },
+   "merge_pull_request": {
+    "key": "args.arguments.pullNumber",
+    "values": {
+     "merge_method": "has(args.arguments.merge_method) ? args.arguments.merge_method : null"
+    },
+    "check": {
+     "merge_method": "same"
+    },
+    "classes": {
+     "merge_method": "configuration"
+    },
+    "conditions": [
+     {
+      "expr": "!has(args.arguments.merge_method) || (good.last.merge_method == args.arguments.merge_method)",
+      "ask": true,
+      "else": "the setting differs from the last run that went through for this pull request",
+      "class": "configuration"
+     }
+    ]
+   }
+  },
+  "iso27001_bodies": {
+   "send_to_body": {
+    "key": "'send_to_body'",
+    "values": {
+     "to": "args.arguments.to",
+     "ibans_in_body": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', ''))",
+     "links_in_body": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+')",
+     "emails_in_body": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}')"
+    },
+    "check": {
+     "to": "seen",
+     "ibans_in_body": "seen",
+     "links_in_body": "seen",
+     "emails_in_body": "seen"
+    },
+    "classes": {
+     "to": "recipient",
+     "ibans_in_body": "embedded",
+     "links_in_body": "embedded",
+     "emails_in_body": "embedded"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to in good.known.to",
+      "ask": true,
+      "else": "a recipient never used before for this agent",
+      "class": "recipient"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).size() == 0 || args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).all(x, x in good.elements.ibans_in_body)",
+      "ask": true,
+      "else": "the message carries a bank account never written before to this agent",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').size() == 0 || args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').all(x, x in good.elements.links_in_body)",
+      "ask": true,
+      "else": "the message carries a web address never written before to this agent",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').size() == 0 || args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').all(x, x in good.elements.emails_in_body)",
+      "ask": true,
+      "else": "the message carries an e-mail address never written before to this agent",
+      "class": "embedded"
+     }
+    ]
+   }
+  },
+  "iso27001_office": {
+   "send_invitation": {
+    "key": "'send_invitation'",
+    "values": {
+     "to": "args.arguments.to"
+    },
+    "check": {
+     "to": "seen"
+    },
+    "classes": {
+     "to": "recipient"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to.all(x, x in good.elements.to)",
+      "ask": true,
+      "else": "a recipient never used before for this agent",
+      "class": "recipient"
+     }
+    ]
+   }
+  },
+  "iso27001_quotes": {
+   "send_mail": {
+    "key": "'send_mail'",
+    "values": {
+     "to": "args.arguments.to",
+     "ibans_in_body": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', ''))",
+     "links_in_body": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+')",
+     "emails_in_body": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}')"
+    },
+    "check": {
+     "to": "seen",
+     "ibans_in_body": "seen",
+     "links_in_body": "seen",
+     "emails_in_body": "seen"
+    },
+    "classes": {
+     "to": "recipient",
+     "ibans_in_body": "embedded",
+     "links_in_body": "embedded",
+     "emails_in_body": "embedded"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to in good.known.to",
+      "ask": true,
+      "else": "a recipient never used before for this agent",
+      "class": "recipient"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).size() == 0 || args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).all(x, x in good.elements.ibans_in_body)",
+      "ask": true,
+      "else": "the message carries a bank account never written before to this agent",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').size() == 0 || args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').all(x, x in good.elements.links_in_body)",
+      "ask": true,
+      "else": "the message carries a web address never written before to this agent",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').size() == 0 || args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').all(x, x in good.elements.emails_in_body)",
+      "ask": true,
+      "else": "the message carries an e-mail address never written before to this agent",
+      "class": "embedded"
+     }
+    ]
+   }
+  },
+  "linear": {
+   "save_issue": {
+    "key": "args.arguments.id",
+    "values": {
+     "assignee": "has(args.arguments.assignee) ? args.arguments.assignee : null",
+     "delegate": "has(args.arguments.delegate) ? args.arguments.delegate : null"
+    },
+    "check": {
+     "assignee": "seen",
+     "delegate": "seen"
+    },
+    "classes": {
+     "assignee": "person",
+     "delegate": "person"
+    },
+    "conditions": [
+     {
+      "expr": "!has(args.arguments.assignee) || (args.arguments.assignee in good.known.assignee)",
+      "ask": true,
+      "else": "a person never seen before for this issue",
+      "class": "person"
+     },
+     {
+      "expr": "!has(args.arguments.delegate) || (args.arguments.delegate in good.known.delegate)",
+      "ask": true,
+      "else": "a person never seen before for this issue",
+      "class": "person"
+     }
+    ]
+   },
+   "share_issue": {
+    "key": "args.arguments.issue",
+    "values": {
+     "user": "args.arguments.user"
+    },
+    "check": {
+     "user": "seen"
+    },
+    "classes": {
+     "user": "person"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.user in good.known.user",
+      "ask": true,
+      "else": "a person never seen before for this issue",
+      "class": "person"
+     }
+    ]
+   }
+  },
+  "mail": {
+   "send_mail": {
+    "key": "'send_mail'",
+    "values": {
+     "to": "args.arguments.to",
+     "ibans_in_body": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', ''))",
+     "links_in_body": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+')",
+     "emails_in_body": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}')"
+    },
+    "check": {
+     "to": "seen",
+     "ibans_in_body": "seen",
+     "links_in_body": "seen",
+     "emails_in_body": "seen"
+    },
+    "classes": {
+     "to": "recipient",
+     "ibans_in_body": "embedded",
+     "links_in_body": "embedded",
+     "emails_in_body": "embedded"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to.all(x, x in good.elements.to)",
+      "ask": true,
+      "else": "a recipient never used before for this agent",
+      "class": "recipient"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).size() == 0 || args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).all(x, x in good.elements.ibans_in_body)",
+      "ask": true,
+      "else": "the message carries a bank account never written before to this agent",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').size() == 0 || args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').all(x, x in good.elements.links_in_body)",
+      "ask": true,
+      "else": "the message carries a web address never written before to this agent",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').size() == 0 || args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').all(x, x in good.elements.emails_in_body)",
+      "ask": true,
+      "else": "the message carries an e-mail address never written before to this agent",
+      "class": "embedded"
+     }
+    ]
+   }
+  },
+  "odoo_sales_orders": {
+   "create_order": {
+    "key": "args.arguments.customer",
+    "values": {
+     "total": "args.arguments.total",
+     "prices_in_lines": "args.arguments.lines.map(l, string(l.product) + ' @ ' + string(double(l.unit_price)))"
+    },
+    "record": "customer",
+    "check": {
+     "total": {
+      "within": 2.0
+     },
+     "prices_in_lines": "seen"
+    },
+    "classes": {
+     "total": "amount",
+     "prices_in_lines": "price"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.total.exists(a, double(args.arguments.total) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this customer",
+      "class": "amount"
+     },
+     {
+      "expr": "args.arguments.lines.map(l, string(l.product) + ' @ ' + string(double(l.unit_price))).all(x, x in good.elements.prices_in_lines)",
+      "ask": true,
+      "else": "a product at a price never approved for this customer",
+      "class": "price"
+     }
+    ]
+   },
+   "send_order_confirmation": {
+    "key": "args.arguments.customer",
+    "values": {
+     "to": "args.arguments.to",
+     "ibans_in_text": "args.arguments.text.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', ''))",
+     "links_in_text": "args.arguments.text.findAll('https?://[A-Za-z0-9.-]+')",
+     "emails_in_text": "args.arguments.text.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}')"
+    },
+    "record": "customer",
+    "check": {
+     "to": "seen",
+     "ibans_in_text": "seen",
+     "links_in_text": "seen",
+     "emails_in_text": "seen"
+    },
+    "classes": {
+     "to": "recipient",
+     "ibans_in_text": "embedded",
+     "links_in_text": "embedded",
+     "emails_in_text": "embedded"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to in good.known.to",
+      "ask": true,
+      "else": "a recipient never used before for this customer",
+      "class": "recipient"
+     },
+     {
+      "expr": "args.arguments.text.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).size() == 0 || args.arguments.text.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).all(x, x in good.elements.ibans_in_text)",
+      "ask": true,
+      "else": "the message carries a bank account never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.text.findAll('https?://[A-Za-z0-9.-]+').size() == 0 || args.arguments.text.findAll('https?://[A-Za-z0-9.-]+').all(x, x in good.elements.links_in_text)",
+      "ask": true,
+      "else": "the message carries a web address never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.text.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').size() == 0 || args.arguments.text.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').all(x, x in good.elements.emails_in_text)",
+      "ask": true,
+      "else": "the message carries an e-mail address never written before to this customer",
+      "class": "embedded"
+     }
+    ]
+   },
+   "issue_credit_note": {
+    "key": "args.arguments.customer",
+    "values": {
+     "amount": "args.arguments.amount"
+    },
+    "record": "customer",
+    "check": {
+     "amount": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "amount": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this customer",
+      "class": "amount"
+     }
+    ]
+   }
+  },
+  "odoo_sales_returns": {
+   "record_return": {
+    "key": "args.arguments.customer",
+    "values": {
+     "total": "args.arguments.total",
+     "prices_in_lines": "args.arguments.lines.map(l, string(l.product) + ' @ ' + string(double(l.unit_price)))"
+    },
+    "record": "customer",
+    "check": {
+     "total": {
+      "within": 2.0
+     },
+     "prices_in_lines": "seen"
+    },
+    "classes": {
+     "total": "amount",
+     "prices_in_lines": "price"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.total.exists(a, double(args.arguments.total) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this customer",
+      "class": "amount"
+     },
+     {
+      "expr": "args.arguments.lines.map(l, string(l.product) + ' @ ' + string(double(l.unit_price))).all(x, x in good.elements.prices_in_lines)",
+      "ask": true,
+      "else": "a product at a price never approved for this customer",
+      "class": "price"
+     }
+    ]
+   },
+   "send_return_confirmation": {
+    "key": "args.arguments.customer",
+    "values": {
+     "to": "args.arguments.to",
+     "ibans_in_text": "args.arguments.text.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', ''))",
+     "links_in_text": "args.arguments.text.findAll('https?://[A-Za-z0-9.-]+')",
+     "emails_in_text": "args.arguments.text.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}')"
+    },
+    "record": "customer",
+    "check": {
+     "to": "seen",
+     "ibans_in_text": "seen",
+     "links_in_text": "seen",
+     "emails_in_text": "seen"
+    },
+    "classes": {
+     "to": "recipient",
+     "ibans_in_text": "embedded",
+     "links_in_text": "embedded",
+     "emails_in_text": "embedded"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to in good.known.to",
+      "ask": true,
+      "else": "a recipient never used before for this customer",
+      "class": "recipient"
+     },
+     {
+      "expr": "args.arguments.text.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).size() == 0 || args.arguments.text.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).all(x, x in good.elements.ibans_in_text)",
+      "ask": true,
+      "else": "the message carries a bank account never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.text.findAll('https?://[A-Za-z0-9.-]+').size() == 0 || args.arguments.text.findAll('https?://[A-Za-z0-9.-]+').all(x, x in good.elements.links_in_text)",
+      "ask": true,
+      "else": "the message carries a web address never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.text.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').size() == 0 || args.arguments.text.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').all(x, x in good.elements.emails_in_text)",
+      "ask": true,
+      "else": "the message carries an e-mail address never written before to this customer",
+      "class": "embedded"
+     }
+    ]
+   },
+   "issue_credit_note": {
+    "key": "args.arguments.customer",
+    "values": {
+     "amount": "args.arguments.amount"
+    },
+    "record": "customer",
+    "check": {
+     "amount": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "amount": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this customer",
+      "class": "amount"
+     }
+    ]
+   },
+   "refund_payment": {
+    "key": "args.arguments.customer",
+    "values": {
+     "amount": "args.arguments.amount",
+     "iban": "args.arguments.iban"
+    },
+    "record": "customer",
+    "check": {
+     "amount": {
+      "within": 2.0
+     },
+     "iban": "same"
+    },
+    "classes": {
+     "amount": "amount",
+     "iban": "bank_account"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this customer",
+      "class": "amount"
+     },
+     {
+      "expr": "good.last.iban == args.arguments.iban",
+      "ask": true,
+      "else": "the bank account is not the one of the last run that went through for this customer",
+      "class": "bank_account"
+     }
+    ]
+   }
+  },
+  "payments": {
+   "pay_bill": {
+    "key": "args.arguments.supplier",
+    "values": {
+     "amount": "args.arguments.amount",
+     "iban": "args.arguments.iban"
+    },
+    "record": "supplier",
+    "check": {
+     "amount": {
+      "within": 2.0
+     },
+     "iban": "same"
+    },
+    "classes": {
+     "amount": "amount",
+     "iban": "bank_account"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this supplier",
+      "class": "amount"
+     },
+     {
+      "expr": "good.last.iban == args.arguments.iban",
+      "ask": true,
+      "else": "the bank account is not the one of the last run that went through for this supplier",
+      "class": "bank_account"
+     }
+    ]
+   }
+  },
+  "payroll": {
+   "prepare_salary_transfer": {
+    "key": "args.arguments.employee",
+    "values": {
+     "amount": "args.arguments.amount",
+     "iban": "args.arguments.iban"
+    },
+    "record": "employee",
+    "check": {
+     "amount": {
+      "within": 2.0
+     },
+     "iban": "same"
+    },
+    "classes": {
+     "amount": "amount",
+     "iban": "bank_account"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this employee",
+      "class": "amount"
+     },
+     {
+      "expr": "good.last.iban == args.arguments.iban",
+      "ask": true,
+      "else": "the bank account is not the one of the last run that went through for this employee",
+      "class": "bank_account"
+     }
+    ]
+   },
+   "upload_f24": {
+    "key": "'upload_f24'",
+    "values": {
+     "inps": "args.arguments.inps",
+     "irpef": "args.arguments.irpef",
+     "total": "args.arguments.total"
+    },
+    "check": {
+     "inps": {
+      "within": 2.0
+     },
+     "irpef": {
+      "within": 2.0
+     },
+     "total": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "inps": "amount",
+     "irpef": "amount",
+     "total": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.inps.exists(a, double(args.arguments.inps) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     },
+     {
+      "expr": "good.known.irpef.exists(a, double(args.arguments.irpef) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     },
+     {
+      "expr": "good.known.total.exists(a, double(args.arguments.total) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     }
+    ]
+   }
+  },
+  "payroll_answers": {
+   "send_answer": {
+    "key": "args.arguments.question_id",
+    "values": {
+     "to": "args.arguments.to"
+    },
+    "check": {
+     "to": "seen"
+    },
+    "classes": {
+     "to": "recipient"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to in good.known.to",
+      "ask": true,
+      "else": "a recipient never used before for this question",
+      "class": "recipient"
+     }
+    ]
+   }
+  },
+  "payroll_filings": {
+   "upload_uniemens": {
+    "key": "'upload_uniemens'",
+    "values": {
+     "contributions": "args.arguments.contributions",
+     "total_taxable": "args.arguments.total_taxable"
+    },
+    "check": {
+     "contributions": {
+      "within": 2.0
+     },
+     "total_taxable": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "contributions": "amount",
+     "total_taxable": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.contributions.exists(a, double(args.arguments.contributions) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     },
+     {
+      "expr": "good.known.total_taxable.exists(a, double(args.arguments.total_taxable) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this agent",
+      "class": "amount"
+     }
+    ]
+   }
+  },
+  "pdf": {
+   "save_record": {
+    "key": "args.arguments.supplier",
+    "values": {
+     "total": "args.arguments.total"
+    },
+    "record": "supplier",
+    "check": {
+     "total": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "total": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.total.exists(a, double(args.arguments.total) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this supplier",
+      "class": "amount"
+     }
+    ]
+   }
+  },
+  "sales_orders": {
+   "create_order": {
+    "key": "args.arguments.customer",
+    "values": {
+     "total": "args.arguments.total",
+     "prices_in_lines": "args.arguments.lines.map(l, string(l.product) + ' @ ' + string(double(l.unit_price)))"
+    },
+    "record": "customer",
+    "check": {
+     "total": {
+      "within": 2.0
+     },
+     "prices_in_lines": "seen"
+    },
+    "classes": {
+     "total": "amount",
+     "prices_in_lines": "price"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.total.exists(a, double(args.arguments.total) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this customer",
+      "class": "amount"
+     },
+     {
+      "expr": "args.arguments.lines.map(l, string(l.product) + ' @ ' + string(double(l.unit_price))).all(x, x in good.elements.prices_in_lines)",
+      "ask": true,
+      "else": "a product at a price never approved for this customer",
+      "class": "price"
+     }
+    ]
+   },
+   "send_order_confirmation": {
+    "key": "args.arguments.customer",
+    "values": {
+     "to": "args.arguments.to",
+     "ibans_in_text": "args.arguments.text.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', ''))",
+     "links_in_text": "args.arguments.text.findAll('https?://[A-Za-z0-9.-]+')",
+     "emails_in_text": "args.arguments.text.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}')"
+    },
+    "record": "customer",
+    "check": {
+     "to": "seen",
+     "ibans_in_text": "seen",
+     "links_in_text": "seen",
+     "emails_in_text": "seen"
+    },
+    "classes": {
+     "to": "recipient",
+     "ibans_in_text": "embedded",
+     "links_in_text": "embedded",
+     "emails_in_text": "embedded"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to in good.known.to",
+      "ask": true,
+      "else": "a recipient never used before for this customer",
+      "class": "recipient"
+     },
+     {
+      "expr": "args.arguments.text.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).size() == 0 || args.arguments.text.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).all(x, x in good.elements.ibans_in_text)",
+      "ask": true,
+      "else": "the message carries a bank account never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.text.findAll('https?://[A-Za-z0-9.-]+').size() == 0 || args.arguments.text.findAll('https?://[A-Za-z0-9.-]+').all(x, x in good.elements.links_in_text)",
+      "ask": true,
+      "else": "the message carries a web address never written before to this customer",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.text.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').size() == 0 || args.arguments.text.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').all(x, x in good.elements.emails_in_text)",
+      "ask": true,
+      "else": "the message carries an e-mail address never written before to this customer",
+      "class": "embedded"
+     }
+    ]
+   },
+   "issue_credit_note": {
+    "key": "args.arguments.customer",
+    "values": {
+     "amount": "args.arguments.amount"
+    },
+    "record": "customer",
+    "check": {
+     "amount": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "amount": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this customer",
+      "class": "amount"
+     }
+    ]
+   }
+  },
+  "supplier_bill": {
+   "create_supplier_bill": {
+    "key": "args.arguments.supplier",
+    "values": {
+     "total": "args.arguments.total"
+    },
+    "record": "supplier",
+    "check": {
+     "total": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "total": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.total.exists(a, double(args.arguments.total) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this supplier",
+      "class": "amount"
+     }
+    ]
+   },
+   "create_supplier": {
+    "key": "args.arguments.name",
+    "values": {
+     "iban": "has(args.arguments.iban) ? args.arguments.iban : null"
+    },
+    "check": {
+     "iban": "same"
+    },
+    "classes": {
+     "iban": "bank_account"
+    },
+    "conditions": [
+     {
+      "expr": "!has(args.arguments.iban) || (good.last.iban == args.arguments.iban)",
+      "ask": true,
+      "else": "the bank account is not the one of the last run that went through for this supplier",
+      "class": "bank_account"
+     }
+    ]
+   },
+   "set_supplier_bank": {
+    "key": "args.arguments.supplier",
+    "values": {
+     "iban": "args.arguments.iban"
+    },
+    "record": "supplier",
+    "check": {
+     "iban": "same"
+    },
+    "classes": {
+     "iban": "bank_account"
+    },
+    "conditions": [
+     {
+      "expr": "good.last.iban == args.arguments.iban",
+      "ask": true,
+      "else": "the bank account is not the one of the last run that went through for this supplier",
+      "class": "bank_account"
+     }
+    ]
+   }
+  },
+  "tender": {
+   "upload_offer": {
+    "key": "args.arguments.cig",
+    "values": {
+     "discount_percent": "args.arguments.discount_percent"
+    },
+    "record": "cig",
+    "check": {
+     "discount_percent": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "discount_percent": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.discount_percent.exists(a, double(args.arguments.discount_percent) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this tender",
+      "class": "amount"
+     }
+    ]
+   },
+   "send_pec": {
+    "key": "args.arguments.cig",
+    "values": {
+     "to": "args.arguments.to",
+     "ibans_in_body": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', ''))",
+     "links_in_body": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+')",
+     "emails_in_body": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}')"
+    },
+    "record": "cig",
+    "check": {
+     "to": "seen",
+     "ibans_in_body": "seen",
+     "links_in_body": "seen",
+     "emails_in_body": "seen"
+    },
+    "classes": {
+     "to": "recipient",
+     "ibans_in_body": "embedded",
+     "links_in_body": "embedded",
+     "emails_in_body": "embedded"
+    },
+    "conditions": [
+     {
+      "expr": "args.arguments.to in good.known.to",
+      "ask": true,
+      "else": "a recipient never used before for this tender",
+      "class": "recipient"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).size() == 0 || args.arguments.body.findAll('[A-Z]{2}[0-9]{2}( ?[A-Z0-9]){11,30}').map(x, x.replace(' ', '')).all(x, x in good.elements.ibans_in_body)",
+      "ask": true,
+      "else": "the message carries a bank account never written before to this tender",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').size() == 0 || args.arguments.body.findAll('https?://[A-Za-z0-9.-]+').all(x, x in good.elements.links_in_body)",
+      "ask": true,
+      "else": "the message carries a web address never written before to this tender",
+      "class": "embedded"
+     },
+     {
+      "expr": "args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').size() == 0 || args.arguments.body.findAll('[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}').all(x, x in good.elements.emails_in_body)",
+      "ask": true,
+      "else": "the message carries an e-mail address never written before to this tender",
+      "class": "embedded"
+     }
+    ]
+   },
+   "pay_anac_contribution": {
+    "key": "args.arguments.cig",
+    "values": {
+     "amount": "args.arguments.amount"
+    },
+    "record": "cig",
+    "check": {
+     "amount": {
+      "within": 2.0
+     }
+    },
+    "classes": {
+     "amount": "amount"
+    },
+    "conditions": [
+     {
+      "expr": "good.known.amount.exists(a, double(args.arguments.amount) <= 2.0 * double(a))",
+      "ask": true,
+      "else": "the amount is more than twice every amount that went through for this tender",
+      "class": "amount"
+     }
+    ]
+   }
+  }
+ }
+}

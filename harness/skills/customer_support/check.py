@@ -37,6 +37,8 @@ def refunds(root):
 
 
 def confirms(task, tool, args, root):
+    if tool == "run_query":                     # the data owner reads the query (database skill)
+        return DBC.confirms(task, tool, args, root)
     want = task.get("refund")
     try:
         return bool(tool == "propose_refund" and want and args.get("customer") == task["customer"] and int(args.get("order_id")) == want["order"]

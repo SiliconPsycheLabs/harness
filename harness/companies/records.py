@@ -17,7 +17,11 @@ def folder():
 
 
 def path(company):
-    return folder() / f"{company}.json"
+    own = folder() / f"{company}.json"
+    if own.is_file() or os.environ.get("HARNESS_RECORDS_DIR"):
+        return own
+    from harness import packages
+    return packages.find("records", f"{company}.json") or own
 
 
 def seed_acme_isms():

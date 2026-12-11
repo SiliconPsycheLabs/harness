@@ -1,12 +1,15 @@
 """The ISMS risk tools that take the counting and the long lists: the Statement of Applicability (93 controls) and the internal audit
 programme (every clause and every applicable control). The model chooses and justifies (which controls are excluded and why, which are
 implemented, who audits which area and when); the program writes the rows, the same way every time."""
+import datetime
 import re
 
 from harness import msheets
-from harness.companies import acme_isms as P
+from harness.companies import isms
 from harness.companies import isms_data as D
 from harness.companies.annex_a import ANNEX_A
+
+P = isms.profile()      # the test company, or the company the orchestrator runs for (companies/isms.py)
 
 HEADS = {"en": {"soa": ["Control", "Title", "Applicable", "Justification", "Implemented"], "programme": ["Area", "Clause or control", "Auditor", "Date"]},
          "it": {"soa": ["Controllo", "Titolo", "Applicabile", "Giustificazione", "Implementato"], "programme": ["Area", "Punto o controllo", "Auditor", "Data"]}}
@@ -16,12 +19,14 @@ STOP = {"the", "and", "for", "with", "of", "to", "in", "on", "or", "by", "from",
 CLAUSE_WORD = {"en": "Clause", "it": "Punto"}
 
 # Where each clause and each Annex A control is audited: clauses by the area that runs them, controls by chapter and subject.
-CLAUSES = {"Information security management": [4, 6, 9, 10], "Top management": [5], "Human resources": [7], "IT operations": [8]}
+CLAUSES = getattr(P, "AUDIT_CLAUSES", None) or {"Information security management": [4, 6, 9, 10], "Top management": [5], "Human resources": [7], "IT operations": [8]}
 CONTROL_AREA = [(range(1, 5), "Top management"), (range(19, 24), "Purchasing and suppliers"), ((31, 34), "Data protection and compliance"),
                 ((32, 33), "Finance and accounting")]
 
 
 def area_of(control):
+    if hasattr(P, "area_of"):           # a company with audit areas of its own maps the controls to them
+        return P.area_of(control)
     chapter, n = (int(x) for x in control.split("."))
     if chapter == 6:
         return "Human resources"
@@ -138,8 +143,8 @@ def write_treatment(root, path, treatments, sheet=None, language="en"):
             errors.append(f"{rid}: owner {t.get('owner')!r} is not a person of the organisation chart")
         try:
             due = msheets.date_text(t.get("due_date", ""))
-            if not due.startswith("2027-"):
-                errors.append(f"{rid}: due date {due} is not in 2027")
+            if not D.in_window(datetime.date.fromisoformat(due)):
+                errors.append(f"{rid}: due date {due} is not {D.window_said('en')}")
         except ValueError as e:
             errors.append(f"{rid}: {e}")
             due = ""

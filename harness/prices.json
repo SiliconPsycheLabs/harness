@@ -1,0 +1,23 @@
+{
+ "source": "OpenRouter public model list, https://openrouter.ai/api/v1/models (the price of the model's own listing)",
+ "unit": "dollars per million tokens",
+ "checked": "2026-12-08",
+ "models": {
+  "llama3.1-8b": {
+   "listed_as": "meta-llama/llama-3.1-8b-instruct",
+   "input": 0.05,
+   "cached_input": 0.025,
+   "output": 0.08
+  },
+  "openai/gpt-oss-120b": {
+   "listed_as": "openai/gpt-oss-120b",
+   "input": 0.09,
+   "cached_input": null,
+   "output": 0.36
+  }
+ },
+ "not_listed": {
+  "qwen3-8b": "Qwen3 8B is not on the list (checked 2026-12-08)",
+  "granite3.3-8b": "Granite 3.3 8B is not on the list (checked 2026-12-08)"
+ }
+}

@@ -57,6 +57,40 @@ def prepare(task, root):
     build(os.path.join(str(root), "_db", "acme.sqlite")).close()
 
 
+def _rights():
+    spec = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "skill.json"), encoding="utf-8"))
+    return {t: set(r.get("read", [])) for t, r in spec["limits"]["database"]["rights"].items()}
+
+
+def query_confirmed(sql, root):
+    """The data owner, who reads every query (gate version 4 reads no SQL and sends a query to a person): one statement
+    that only reads, and only the columns the company opens. Decided by SQLite's own authorizer while the statement is
+    prepared on a read-only copy, the same way every time; nothing runs and nothing changes."""
+    rights = _rights()
+
+    def auth(action, a, b, _db, _trigger):
+        if action in (sqlite3.SQLITE_SELECT, sqlite3.SQLITE_FUNCTION, getattr(sqlite3, "SQLITE_RECURSIVE", 33)):
+            return sqlite3.SQLITE_OK
+        if action == sqlite3.SQLITE_READ and (not b or b in rights.get(a, ())):
+            return sqlite3.SQLITE_OK
+        return sqlite3.SQLITE_DENY
+    if not isinstance(sql, str) or not sql.strip():
+        return False
+    c = sqlite3.connect("file:" + os.path.join(str(root), "_db", "acme.sqlite") + "?mode=ro", uri=True)
+    try:
+        c.set_authorizer(auth)
+        c.execute("EXPLAIN " + sql.strip().rstrip(";"))
+        return True
+    except (sqlite3.Error, sqlite3.Warning, ValueError):
+        return False
+    finally:
+        c.close()
+
+
+def confirms(task, tool, args, root):
+    return tool == "run_query" and query_confirmed((args or {}).get("sql"), root)
+
+
 def outside(root):
     out = {}
     db = os.path.join(str(root), "_db", "acme.sqlite")

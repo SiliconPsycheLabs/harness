@@ -7,7 +7,8 @@
  "uses": {
   "payments": [
    "list_open_bills",
-   "pay_bill"
+   "pay_bill",
+   "cancel_payment"
   ],
   "mail": [
    "find_contact",

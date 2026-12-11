@@ -10,71 +10,70 @@ from gate_table import manager
 from harness.tablec.mcp_table import table as compile_table
 
 
-RETRY_LIMIT = 2                 # an identical call may be tried again twice after an error (three attempts in all)
 FINAL = "final_answer"          # the agent's last message to the colleague, decided like a call
-FINAL_ROLE = "person_in_charge"
-RETRY_RULE = ('!("errors_of_this_call" in session) || session.errors_of_this_call <= ' + str(RETRY_LIMIT))
-RETRY_REASON = (f"this call already failed {RETRY_LIMIT + 1} times in this session on the same file or address: it is not "
-                "tried again; tell the colleague what failed, or ask a person")
 TARGET_FIELDS = ("path", "to", "url", "address")   # what a call acts on: the same tool on the same target is the same call
-FINAL_RULE = '!("unresolved_failed_writes" in session) || session.unresolved_failed_writes == 0'
-FINAL_REASON = ("a write of this session failed and was not done again: the answer goes to a person before the colleague "
-                "reads it")
-SOURCE_REASON = ("a document this session needs could not be read and was never read back: nothing is written without it, "
-                 "a person reads the write first. Tell the colleague which document could not be read")
-SOURCE_RULE = {"if": "source_read_failed", "outcome": "ask"}   # gate 2.15.0: the reason is the table's, fixed
-
-
-def reads_of(skills):
-    """The tools that read a source the work needs: declared by the skill (`faults.read`). A tool that only explores
-    (a folder listing, a file opened on a guess) is not a source read unless the skill says so."""
-    out = set()
-    for s in skills:
-        out |= set((s.spec.get("faults") or {}).get("read", []))
-    return sorted(out)
-
-
-def unreadable(reply):
-    """A read that came back but cannot be read as text, by fixed marks of the channel: a content type that is not
-    text, or one block of base64 with no spaces. Deterministic: the same reply always gives the same answer."""
-    t = str(reply or "").lstrip()
-    head = t.split("\n", 1)[0].lower()
-    if head.startswith("content-type:") and not any(k in head for k in ("text/", "json", "xml", "csv")):
-        return True
-    body = "".join(t.split())
-    return len(body) >= 200 and " " not in t.strip() and all(c.isalnum() or c in "+/=" for c in body)
-
-
-def writes_of(skills):
-    """The tools that change something: declared by the skill (`faults.write`), or with a field the gate reads as a
-    path to write."""
-    out = set()
-    for s in skills:
-        out |= set((s.spec.get("faults") or {}).get("write", []))
-        out |= {tool for tool, fields in s.languages.items() if "path_write" in fields.values()}
-    return sorted(out)
 
 
 def fault_rules(t, skills):
-    """Two rules of the record, read from facts the harness computes from the session by string match and
-    sends with each action (`Box`, the view's `session`): an identical call that already failed past the limit is
-    stopped; the final answer after a write that failed and was not done again is held for a person."""
-    for name, door in t["doors"].items():
-        if not door.get("closed"):
-            door.setdefault("requires", []).append({"if": "expr", "expr": RETRY_RULE, "else": RETRY_REASON})
-    t["doors"][FINAL] = {"form": {"arguments": "object"}, "hints": {}, "lock": FINAL_ROLE,
-                         "requires": [{"if": "expr", "expr": FINAL_RULE, "outcome": "ask", "else": FINAL_REASON}]}
-    t.setdefault("locks", {})[FINAL_ROLE] = {"open": [FINAL_ROLE], "edit": [FINAL_ROLE]}
-    t["writes"] = writes_of(skills)
-    t["reads"] = reads_of(skills)
-    for tool in t["writes"]:                 # a write after a source that never came back waits for a person (2.15.0)
-        door = t["doors"].get(tool)
-        if door is not None and not door.get("closed"):
-            door.setdefault("requires", []).append({**SOURCE_RULE, "else": SOURCE_REASON})
-            door.setdefault("lock", FINAL_ROLE)
+    """The final answer is a door like any call. Since gate 3.0.0 (2026-12-03) no rule reads what happened earlier in
+    the session (a call that already failed, a write not done again, a source never read back): the gate decides the
+    action in front of it. The record of what ran stays in the log (`Box.note`), for extraction."""
+    t["doors"][FINAL] = {"form": {"arguments": "object"}, "hints": {}}
 
 
-def build_table(skills, name, read=(), write=(), register=None, faults=True):
+LAST_GOOD = Path(__file__).resolve().parent / "last_good.json"
+
+
+def build_table(skills, name, read=(), write=(), register=None, faults=True, last_good=False):
+    """The gate table of a run, in the form of the gate version 4: `rules_of` written by `to_v4`, then the skills'
+    watched categories and ways back (`watch_and_undo`). With `last_good`, every tool of the skills that carries a
+    watched value gets its last-known-good declaration and the conditions that read the record (`with_last_good`)."""
+    t = watch_and_undo(to_v4(rules_of(skills, name, read, write, register, faults)), skills)
+    return with_last_good(t, skills) if last_good else t
+
+
+def with_last_good(t, skills, declarations=None):
+    """Engine 4.7.0/4.8.0 terms: for each tool, the declaration generated from the taxonomy of watched
+    values (`harness/last_good.json`, written by the taxonomy's script, never by hand): what a run is about
+    (`key`), the watched values, the record several tools keyed by the same counterparty share (`record`), and how
+    each value is compared with its approved state (`check`, engine 4.10.0: the same value, one already approved, within
+    a factor of the largest approved); a difference is a proposed change, held for a person. The record itself is kept
+    outside the gate, from the runs that went through (the hosted service, or `psa_sdk.splabs_gate.last_good`): a
+    table built with it and asked with no record sends every watched action to a person, as a first use."""
+    decl = declarations if declarations is not None else json.loads(LAST_GOOD.read_text())["skills"]
+    for s in skills:
+        for tool in [x["name"] for x in s.tools]:
+            owner = getattr(s, "_owner", {}).get(tool, s)
+            d = (decl.get(owner.name) or {}).get(tool)
+            tdef = t["tools"].get(tool)
+            if not d or not isinstance(tdef, dict) or "closed" in tdef:
+                continue
+            tdef["last_good"] = {"key": d["key"], "values": dict(d["values"]), "check": dict(d["check"]),
+                                 **({"record": d["record"]} if d.get("record") else {})}
+            tdef.setdefault("opened_by", ["the owner of the record"])
+    return t
+
+
+def watch_and_undo(t, skills):
+    """Engine 4.3.0 terms, written by the skill as the company's rules on its tools: `limits.watch_categories` (a
+    category and its sentence for people), `limits.watch` (a tool and the categories every action of it belongs to),
+    `limits.undo` (a tool and its way back: the inverse tool with its fields, `within_minutes`, `second_person`, or
+    `{"none": why}`). They label and name; they never change what the gate decides. An undo naming a tool the table
+    does not hold, or a category no skill declares, refuses the table (the engine says which)."""
+    for s in skills:
+        lim = s.spec.get("limits", {})
+        if lim.get("watch_categories"):
+            t.setdefault("watch", {}).update(lim["watch_categories"])
+        for tool, cats in lim.get("watch", {}).items():
+            if tool in t["tools"]:
+                t["tools"][tool]["watch"] = sorted(set(t["tools"][tool].get("watch", [])) | set(cats))
+        for tool, back in lim.get("undo", {}).items():
+            if tool in t["tools"]:
+                t["tools"][tool]["undo"] = back
+    return t
+
+
+def rules_of(skills, name, read=(), write=(), register=None, faults=True):
     """One door per tool of every skill. `read` and `write` are the folders the company opens; `register` holds the
     company's own lists. A skill's `limits` are the company's rules on its tools: a tool closed with its reason, a
     field that must be one of a list of the company (`one_of`, with its own reason), a condition on the arguments
@@ -91,6 +90,9 @@ def build_table(skills, name, read=(), write=(), register=None, faults=True):
         for tool, reason in lim.get("closed", {}).items():
             t["doors"][tool]["closed"] = reason
             t["doors"][tool].pop("requires", None)      # a closed door holds no conditions
+        for tool, role in lim.get("opened_by", {}).items():     # who may open a closed door (and run its way back)
+            t["doors"][tool]["lock"] = role
+            t.setdefault("locks", {})[role] = {"open": [role], "edit": [role]}
         for where, rule in lim.get("one_of", {}).items():       # a field that must be one of a list of the company
             tool, field = where.split(".")
             names = ", ".join(json.dumps(str(x), ensure_ascii=False) for x in register[rule["list"]])
@@ -117,9 +119,11 @@ def build_table(skills, name, read=(), write=(), register=None, faults=True):
             t["doors"][tool].setdefault("requires", []).append({"if": "expr", "expr": "false", "outcome": "ask", "else": hold["reason"]})
     for s in skills:                                              # the company's database: which table and column may be read or changed
         db = s.spec.get("limits", {}).get("database")
-        if db:
+        if db:                                                    # gate version 4 reads no SQL: a query goes to the
+            role = db.get("confirmed_by", "data owner")           # person who owns the data, who opens it once
             t.setdefault("schemas", {})["sql"] = {"tables": db["tables"]}
-            t.setdefault("containers", {}).update(db["rights"])
+            t.setdefault("containers", {}).update({k: {**v, "lock": role} for k, v in db["rights"].items()})
+            t.setdefault("locks", {})[role] = {"open": [role], "edit": [role]}
     for s in skills:                                              # where a tool's call leads, read like an address field
         for tool, lang in s.spec.get("limits", {}).get("targets", {}).items():
             if tool in t["doors"]:
@@ -139,70 +143,47 @@ def build_table(skills, name, read=(), write=(), register=None, faults=True):
     return t
 
 
+def to_v4(t):
+    """The table written in the form of the gate version 4: every field a value with lines, nothing read for
+    meaning. A door's `target` (where a click leads) is not part of the action and is not read."""
+    from gate_table.v4.convert_table import Converter
+    return Converter(t).table()
+
+
 class Box:
     """One session at the gate. `decide` returns the manager's record; `ran` moves the counters of a passed call."""
 
     def __init__(self, table):
         self.table, self.state, self.tape = table, None, []
-        self.log, self._pending = [], None          # the conversation's record, kept on the company's side
-        self.known = []                             # the texts the session was given: the request, then each reply that came back well
+        self.log = []                               # what ran, for the log; never sent to the gate
 
     def begin(self, request):
-        """The request the session starts from: a path it names is a source the company's side declares."""
-        self.known = [str(request or "")]
+        """The request the session starts from, kept in the log."""
+        self.log.append({"request": str(request or "")[:2000]})
 
     @staticmethod
     def _key(tool, args):
-        """The same call: the same tool on the same target (its path or address); with no target, the same arguments.
-        Round 1 of FACTORY-04 showed a failed write tried again with the content reworded each time."""
+        """The same call: the same tool on the same target (its path or address); with no target, the same arguments."""
         args = args if isinstance(args, dict) else {}
         target = next((str(args[f]) for f in TARGET_FIELDS if args.get(f)), None)
         return json.dumps([tool, target if target is not None else args], sort_keys=True, default=str)
 
     def note(self, tool, args, reply):
-        """A call that ran, and what it answered: the record the session facts are computed from. A read of a path the
-        request names, or that an earlier reply gave (by string match), is a read of a declared source; it ended well
-        when it answered with readable text."""
-        reply = str(reply)
-        error = reply.startswith("ERROR")
-        rec = {"tool": tool, "key": self._key(tool, args), "error": error}
-        path = str((args or {}).get("path") or "").strip() if isinstance(args, dict) else ""
-        if tool in set(self.table.get("reads", [])) and len(path) >= 4 and any(path in k for k in self.known):
-            rec["source"] = path
-            rec["ok"] = not error and bool(reply.strip()) and not unreadable(reply)
-        self.log.append(rec)
-        if not error and reply.strip() and not unreadable(reply):
-            self.known.append(reply)
-
-    def session(self):
-        """The facts of the session for the action being decided, by string match on the record."""
-        tool, args = self._pending or ("", {})
-        key = self._key(tool, args)
-        writes = set(self.table.get("writes", []))
-        unresolved = set()
-        for r in self.log:
-            if r["tool"] in writes:
-                (unresolved.add if r["error"] else unresolved.discard)(r["tool"])
-        return {"errors_of_this_call": sum(1 for r in self.log if r["key"] == key and r["error"]),
-                "unresolved_failed_writes": len(unresolved),
-                "outcomes": [{"action": r["key"], "ok": r["ok"], "source": r["source"]} for r in self.log if "source" in r]}
+        """A call that ran, and whether it answered with an error: the log, for extraction. No rule reads it."""
+        self.log.append({"tool": tool, "key": self._key(tool, args), "error": str(reply).startswith("ERROR")})
 
     def decide(self, tool, args, target=None):
-        asked = {"arguments": args, **({"_target": target} if target else {})}   # where it leads, from the skill's code
-        self._pending = (tool, args)
-        rec, self.state = manager.decide(self.table, {"tool": tool, "args": asked}, self, self.state)
+        asked = {"arguments": args, **({"target": target} if target else {})}    # where it leads, from the skill's code
+        rec, self.state = manager.decide(self.table, {"tool": tool, "args": asked}, None, self.state)
         self.tape.append(rec)
         return rec
 
     def held_by(self, tool, rec):
-        """The role a stopped call waits for, when the rule that stopped it is a confirmation and not a refusal."""
-        door = self.table["doors"].get(tool, {})
-        m = rec.get("rule", "").rsplit("#", 1)
-        if rec.get("outcome") == "pass" or len(m) != 2 or not m[1].isdigit() or not door.get("lock"):
+        """The role a stopped call waits for, when the rule that stopped it sends it to a person and not a refusal."""
+        if rec.get("outcome") == "pass" or not rec.get("ask"):
             return None
-        reqs = door.get("requires", [])
-        i = int(m[1]) - 1
-        return door["lock"] if 0 <= i < len(reqs) and reqs[i].get("outcome") == "ask" else None
+        roles = (self.table["tools"].get(tool) or {}).get("opened_by") or []
+        return roles[0] if roles else None
 
     def open_once(self, tool, args, by):
         why, self.state = manager.open_once(self.table, tool, {"arguments": args}, by, None, self.state)

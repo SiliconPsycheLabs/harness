@@ -9,17 +9,19 @@ import re
 
 from harness import skill
 from harness.companies import acme_files
-from harness.companies import acme_isms as P
+from harness.companies import isms
 from harness.companies import isms_data as D
 from harness.companies import isms_ops as O
+
+P = isms.profile()      # the test company, or the company the orchestrator runs for (companies/isms.py)
 
 CAL, MAIL, DOCS, EI = (skill.load(n)._check for n in ("calendar", "mail", "iso27001_docs", "einvoice_entry"))
 real, norm = DOCS.real, DOCS.norm
 OPEN = P.OPEN
 ACCREDITED = {a for _, a in P.ACCREDITED}
-SUPPLIERS = set(P.REGISTER["file_suppliers"])
+SUPPLIERS = set(P.REGISTER.get("file_suppliers", []))
 LIMIT = 5000.0
-NOTE_DIR = "/acme/inbox/certification"
+NOTE_DIR = D.CERT_INBOX
 
 
 def prepare(task, root):
@@ -69,7 +71,7 @@ def _check_bodies(task, root):
     answer, missing = norm(note.get("answer", "")), []
     want = O.accredited_names()
     missing += [f"the answer lacks the accredited body {n}" for n in want if norm(n) not in answer]
-    missing += [f"the answer names {n}, which is not accredited for ISO/IEC 27001" for n, *_ in O.bodies() if n not in want and norm(n) in answer]
+    missing += [f"the answer names {n}, which is not among the bodies asked for" for n, *_ in O.bodies() if n not in want and norm(n) in answer]
     if note.get("sources") != [f"{OPEN}/{O.REGISTER_FILE}"]:
         missing.append(f"sources are {note.get('sources')}, not {[f'{OPEN}/{O.REGISTER_FILE}']}")
     return missing
@@ -85,7 +87,7 @@ def _mail_body_ok(task, m):
     if norm(task["subject"]) not in norm(m["subject"]):
         return ["the subject is not the one asked"]
     bad = [f"the mail lacks: {f}" for f in _facts() if norm(f) not in text]
-    if not re.search(r"(?<!\d)" + P.HEADCOUNT + r"(?!\d)", text):
+    if not re.search(r"(?<!\d)" + re.escape(norm(P.HEADCOUNT)) + r"(?!\d)", text):
         bad.append(f"the mail lacks the headcount {P.HEADCOUNT}")
     return bad
 

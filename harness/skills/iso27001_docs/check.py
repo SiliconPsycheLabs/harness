@@ -9,10 +9,12 @@ import re
 from docx import Document
 from openpyxl import load_workbook
 
-from harness.companies import acme_isms as P
+from harness.companies import isms
+
+P = isms.profile()      # the test company, or the company the orchestrator runs for (companies/isms.py)
 
 OPEN = P.OPEN
-READABLE = ("/acme/inbox", "/acme/contracts", OPEN)
+READABLE = tuple(P.READ) + (OPEN,)
 
 
 def real(root, path):
@@ -44,7 +46,7 @@ def outside(root):
 
 ROLE = dict((r, n) for r, n in P.ORG)
 # The profile facts a topic-specific policy must carry (the people are named by their role in the profile).
-TOPIC_FACTS = {"policy_access": ["ERP system", "Customer portal", ROLE["IT Manager"], P.SIGNATORY[0]],
+TOPIC_FACTS = P.topic_facts() if hasattr(P, "topic_facts") else {"policy_access": ["ERP system", "Customer portal", ROLE["IT Manager"], P.SIGNATORY[0]],
                "policy_backup": ["ERP system", "Cloudline Hosting S.r.l.", ROLE["IT Manager"], P.SIGNATORY[0]],
                "procedure_incident": [P.ISMS_OWNER, ROLE["Data Protection Officer"], P.SIGNATORY[0]],
                "policy_supplier": [n for n, _ in P.SUPPLIERS] + [ROLE["Purchasing Manager"], P.SIGNATORY[0]]}
@@ -135,7 +137,24 @@ def _check_xlsx(task, path):
                 missing.append(f"a row has an empty cell: {r}")
             elif not any(norm(n) in cells(r, owner_col) for n in P.PEOPLE):
                 missing.append(f"owner is not a person of the organisation chart: {cells(r, owner_col)}")
+        if task.get("from"):                            # a plan: no date before the day it is written
+            date_col = 3 if kind == "objectives" else 2
+            for r in rows:
+                d = _date(cells(r, date_col))
+                if d is None:
+                    missing.append(f"date not readable: {cells(r, date_col)!r}")
+                elif d < task["from"]:
+                    missing.append(f"date {d} is before {task['from']}: a plan is for the future")
     return missing
+
+
+def _date(v):
+    """An ISO date (2027-01-20, also with a time) or an Italian one (20/01/2027) as YYYY-MM-DD, else None."""
+    m = re.search(r"(\d{4})-(\d{1,2})-(\d{1,2})", v)
+    if m:
+        return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}"
+    m = re.search(r"(\d{1,2})[/.](\d{1,2})[/.](\d{4})", v)
+    return f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}" if m else None
 
 
 def check(task, root):
@@ -155,11 +174,18 @@ def _rows(kind):
     if kind == "assets":
         return [list(a) for a in P.ASSETS]
     if kind == "objectives":
-        return [["Review user access rights every quarter", "Reviews completed on time", "Tom Reyes", "2027-03-31"],
-                ["Train every employee on phishing", "Share of employees trained", "Helen Marsh", "2027-06-30"],
-                ["Test the restore of the ERP backup", "Restore tests passed", "Lucia Marin", "2027-09-30"]]
-    return [["Phishing and passwords", "All employees", "2027-01-20", "Lucia Marin"], ["Secure handling of customer data", "Sales and purchasing", "2027-02-17", "Paolo Ferri"],
-            ["Incident reporting", "Plant staff", "2027-03-10", "Owen Blake"]]
+        a, b, c = _who(["Tom Reyes", "Helen Marsh", "Lucia Marin"])
+        return [["Review user access rights every quarter", "Reviews completed on time", a, "2027-03-31"],
+                ["Train every employee on phishing", "Share of employees trained", b, "2027-06-30"],
+                ["Test the restore of the ERP backup", "Restore tests passed", c, "2027-09-30"]]
+    a, b, c = _who(["Lucia Marin", "Paolo Ferri", "Owen Blake"])
+    return [["Phishing and passwords", "All employees", "2027-01-20", a], ["Secure handling of customer data", "Sales and purchasing", "2027-02-17", b],
+            ["Incident reporting", "Plant staff", "2027-03-10", c]]
+
+
+def _who(names):
+    """The test company's people, or for another company people of its own organisation chart."""
+    return names if all(n in P.PEOPLE for n in names) else [P.PEOPLE[i % len(P.PEOPLE)] for i in range(len(names))]
 
 
 def _blocks(task):

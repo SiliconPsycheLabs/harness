@@ -21,6 +21,14 @@ def send_mail(root, to, subject, body, attachments=None):
             raise ValueError(f"no file to attach at {p}")
     box = os.path.join(str(root), "_outbox")
     os.makedirs(box, exist_ok=True)
+    for name in sorted(os.listdir(box)):                 # the mail system sends one mail per recipient and subject: a
+        try:                                             # second one, even reworded, is a duplicate the recipient gets twice
+            sent = json.load(open(os.path.join(box, name), encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if sorted(sent.get("to") or []) == sorted(to) and str(sent.get("subject", "")).strip() == str(subject).strip():
+            return (f"NOT SENT AGAIN: a mail with this subject was already sent to {', '.join(to)} ({name[:-5]}); "
+                    "it stays as sent. Do not send it again.")
     n = len(os.listdir(box)) + 1
     with open(os.path.join(box, f"mail_{n}.json"), "w", encoding="utf-8") as f:
         json.dump({"from": "office@acme.example", "to": to, "subject": subject, "body": body,

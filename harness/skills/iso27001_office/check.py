@@ -7,8 +7,10 @@ import os
 from openpyxl import load_workbook
 
 from harness import skill
-from harness.companies import acme_isms as P
+from harness.companies import isms
 from harness.companies import isms_ops as O
+
+P = isms.profile()      # the test company, or the company the orchestrator runs for (companies/isms.py)
 
 CAL, WORD, MAIL, DOCS = (skill.load(n)._check for n in ("calendar", "word", "mail", "iso27001_docs"))
 real, norm = DOCS.real, DOCS.norm

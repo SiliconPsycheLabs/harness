@@ -1,6 +1,6 @@
 {
  "name": "iso27001_office",
- "version": "0.1.0",
+ "version": "0.1.1",
  "max_steps": 12,
  "must_act": true,
  "must_call": [

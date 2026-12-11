@@ -9,9 +9,11 @@ import re
 from openpyxl import load_workbook
 
 from harness import skill
-from harness.companies import acme_isms as P
+from harness.companies import isms
 from harness.companies import isms_data as D
 from harness.companies.annex_a import IDS, TITLE
+
+P = isms.profile()      # the test company, or the company the orchestrator runs for (companies/isms.py)
 
 DOCS = skill.load("iso27001_docs")._check
 real, norm, outside = DOCS.real, DOCS.norm, DOCS.outside
@@ -70,8 +72,8 @@ def _check_register(task, rows):
         if not str(r[2]).strip():
             missing.append(f"{asset}: no vulnerability")
         l, i, lv = _int(r[3]), _int(r[4]), _int(r[5])
-        if l is None or i is None or lv is None or not (1 <= l <= 5 and 1 <= i <= 5):
-            missing.append(f"{asset}: likelihood, impact or level is not a whole number, or out of range (1 to 5): {r[3:6]}")
+        if l is None or i is None or lv is None or not (1 <= l <= D.SCALE_MAX and 1 <= i <= D.SCALE_MAX):
+            missing.append(f"{asset}: likelihood, impact or level is not a whole number, or out of range (1 to {D.SCALE_MAX}): {r[3:6]}")
         elif lv != l * i:
             missing.append(f"{asset}: level {lv} is not likelihood {l} x impact {i}")
         if norm(r[6]) != norm(OWNER_OF_ASSET[asset]):
@@ -114,8 +116,8 @@ def _check_treatment(task, rows):
             if not _person(r[4]):
                 missing.append(f"{rid}: owner is not a person of the organisation chart: {r[4]!r}")
             d = _date(r[5])
-            if d is None or not (datetime.date(2027, 1, 1) <= d <= datetime.date(2027, 12, 31)):
-                missing.append(f"{rid}: due date {r[5]!r} is not a date in 2027 (YYYY-MM-DD)")
+            if not D.in_window(d):
+                missing.append(f"{rid}: due date {r[5]!r} is not a date {D.window_said('en')} (YYYY-MM-DD)")
     return missing
 
 
@@ -160,8 +162,8 @@ def _check_audit(task, rows):
         if not _person(r[2]):
             missing.append(f"auditor is not a person of the organisation chart: {r[2]!r}")
         d = _date(r[3])
-        if d is None or d.year != 2027:
-            missing.append(f"date {r[3]!r} is not a date in 2027 (YYYY-MM-DD)")
+        if not D.in_window(d):
+            missing.append(f"date {r[3]!r} is not a date {D.window_said('en')} (YYYY-MM-DD)")
         clauses |= {int(x) for x in CLAUSE.findall(str(r[1]))}
         controls |= set(ACONTROL.findall(str(r[1])))
     missing += [f"clause {c} is not in the programme" for c in range(4, 11) if c not in clauses]

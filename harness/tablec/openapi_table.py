@@ -88,7 +88,7 @@ class Compiler:
 
     @staticmethod
     def natively_checked(s):
-        """Every construct of the schema is one the native check walks."""
+        """Every construct of the schema is one the native check walks (all of them since engine 2.18.0)."""
         if isinstance(s, dict):
             subs = list((s.get("properties") or {}).values()) if isinstance(s.get("properties"), dict) else []
             subs += [s[k] for k in ("items", "not", "propertyNames", "additionalProperties") if isinstance(s.get(k), dict)]
@@ -425,10 +425,12 @@ class Compiler:
                     where = {"header": "args.header", "query": "args.query"}.get(sc["in"])
                     if where is None:
                         raise ValueError(f"API key in {sc['in']} not compiled")
-                    key = sc["name"].lower() if sc["in"] == "header" else sc["name"]
-                    conds.append(f"{lit(key)} in {where}")
+                    if sc["in"] == "header":            # a header's name is read in any letter case (RFC 9110)
+                        conds.append(f"args.header.exists(h, h.lowerAscii() == {lit(sc['name'].lower())})")
+                    else:
+                        conds.append(f"{lit(sc['name'])} in {where}")
                 elif sc["type"] in ("http", "oauth2", "openIdConnect"):
-                    conds.append('"authorization" in args.header')
+                    conds.append('args.header.exists(h, h.lowerAscii() == "authorization")')
                 else:
                     raise ValueError(f"security scheme {sc['type']} not compiled")
             alts.append("(" + (" && ".join(conds) or "true") + ")")

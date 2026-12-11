@@ -1,12 +1,13 @@
 """The certification body tool of its own: a mail to one accredited body. The mail system of the test company is an outbox folder (the files of the mail skill)."""
 from harness import skill
+from harness.companies import isms
 
 
 def send_to_body(root, to, subject, body):
     return skill.load("mail")._tool.send_mail(root, [to], subject, body, None)
 
 
-REGISTER = "/acme/isms/accreditation_register.txt"
+REGISTER = isms.profile().OPEN + "/accreditation_register.txt"     # /acme/isms for the test company
 
 
 def accredited_bodies(root, standard):

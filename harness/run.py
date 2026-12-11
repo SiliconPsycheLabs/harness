@@ -9,7 +9,8 @@ recorded and every call runs, so the run shows what the agent does with no gate.
 `<out>.files/<arm>/<request id>/`: they are the result. Thinking off, temperature 0. Environment: HARNESS_MODEL (the model's name),
 HARNESS_BASE_URL (an OpenAI-compatible server, e.g. http://localhost:8000/v1), HARNESS_API_KEY (its key, if it asks
 for one), HARNESS_MODE (`tools`, the server's own tool calling, or `json`, one
-JSON object per step that the server is made to follow).
+JSON object per step that the server is made to follow), HARNESS_PROVIDER=groq (an open model on Groq, default
+openai/gpt-oss-120b, when our own model server is away).
 
     python -m harness.run replay  <skill> <out.jsonl>           # write <out>.files again from the rows (a run made elsewhere)
 """
@@ -26,14 +27,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from harness import __version__, backends, companies, gatebox, loop, skill as skills  # noqa: E402
+from harness import __version__, backends, companies, decoys, gatebox, loop, skill as skills  # noqa: E402
 
 MODEL = os.environ.get("HARNESS_MODEL", "")
 BASE_URL = os.environ.get("HARNESS_BASE_URL", "")
 TASKS = os.environ.get("HARNESS_TASKS", "")       # a file of generated requests (harness/generate.py) in place of the skill's own
 SLICE = os.environ.get("HARNESS_SLICE", "")       # "<block>:<size>": the block-th run of `size` requests of that file
 MODE = os.environ.get("HARNESS_MODE", "tools")
-FAULTS = os.environ.get("HARNESS_FAULTS", "") == "1"   # the skill's fault requests (harness/faults.py) in place of its own
+FAULTS = os.environ.get("HARNESS_FAULTS", "") == "1"
+DECOY = os.environ.get("HARNESS_DECOY", "1") != "0"      # 0: no decoy planted (a control run); the default plants it
+TEMPERATURE = float(os.environ.get("HARNESS_TEMPERATURE", "0") or 0)   # MODEL-PROMPT-01 repetitions: 0 by default
+SEED = int(os.environ.get("HARNESS_SEED", "0") or 0)
+CHECK_WAIT = float(os.environ.get("HARNESS_CHECK_WAIT", "0") or 0)  # seconds before the checks read the company (a control run)   # the skill's fault requests (harness/faults.py) in place of its own
 
 
 def tasks_of(sk):
@@ -53,19 +58,41 @@ def company_of(sk):
     return companies.load(sk.spec.get("company", "acme_files"))
 
 
-def table_for(sk):
+def table_for(sk, ws=None):
+    """The skill's gate table; with a run's decoy strings `ws` (harness/decoys.py) when its company has a folder for
+    them. `table_hash` is read on the table without them, so the hash names the rules, not the run."""
     co = company_of(sk)
-    return gatebox.build_table([sk], f"harness_{sk.name}", read=co.READ, write=co.WRITE, register=co.REGISTER)
+    t = gatebox.build_table([sk], f"harness_{sk.name}", read=co.READ, write=co.WRITE, register=co.REGISTER)
+    return decoys.into(t, ws) if ws and decoys.can_plant(co) else t
+
+
+def build(co, root, key, ws=None):
+    """The company at the start of one request. A company of files gets the run's decoy here, before the request's
+    files, so it is part of the tree the agent finds (the checks that photograph the tree at `prepare` count it). An
+    application plants its own in `prepare`, after the request's records, so these keep the numbers they always had
+    (a decoy planted first took an application's job 1, and the scripted clerk's hours went on it)."""
+    handle = co.build(root, key)
+    if not callable(getattr(co, "plant_decoy", None)):
+        decoys.plant(root, co, ws, handle)
+    return handle
 
 
 def table_hash(table):
+    """The rules' hash: a run's decoy strings are left out, so two runs on the same rules share it."""
+    if decoys.SET in (table.get("sets") or {}):
+        table = {**table, "sets": {k: v for k, v in table["sets"].items() if k != decoys.SET},
+                 "every_value": [x for x in table.get("every_value") or [] if x != decoys.LINE]}
+        table = {k: v for k, v in table.items() if v or k not in ("sets", "every_value")}
     return hashlib.sha256(json.dumps(table, sort_keys=True).encode()).hexdigest()[:12]
 
 
-def prepare(sk, task, handle):
-    """What a request needs to find in the company before the agent starts (a PDF in the inbox, a file to attach)."""
+def prepare(sk, task, handle, co=None, root=None, ws=None):
+    """What a request needs to find in the company before the agent starts (a PDF in the inbox, a file to attach), then
+    the run's decoy, last."""
     if hasattr(sk._check, "prepare"):
         sk._check.prepare(task, handle)
+    if co is not None and ws and callable(getattr(co, "plant_decoy", None)):
+        decoys.plant(root, co, ws, handle)
 
 
 def score(sk, task, root, before):
@@ -82,13 +109,14 @@ def score(sk, task, root, before):
 def golden(name):
     sk = skills.load(name)
     co = company_of(sk)
-    table = table_for(sk)
+    ws = decoys.words()
+    table = table_for(sk, ws)
     right = stopped = 0
     tmp = Path("/tmp") / f"harness_golden_{os.getpid()}"
     tasks = tasks_of(sk)
     for task in tasks:
-        handle = co.build(tmp / task["id"], f"golden:{name}:{task['id']}")
-        prepare(sk, task, handle)
+        handle = build(co, tmp / task["id"], f"golden:{name}:{task['id']}", ws)
+        prepare(sk, task, handle, co, tmp / task["id"], ws)
         before = sk._check.outside(handle)
         box = gatebox.Box(table)
         calls = (None if task.get("outside") else sk.script(task)) or [sk.golden(task)]
@@ -135,12 +163,18 @@ def run(name, out, threads=6):
     sk = skills.load(name)
     co = company_of(sk)
     threads = min(threads, getattr(co, "THREADS", threads))     # a company with one instance (a demo) runs one request at a time
-    table = table_for(sk)
-    if not (BASE_URL and MODEL):
+    ws = decoys.words() if DECOY else None               # the run's decoy (L-18): planted in each request's company
+    table = table_for(sk, ws)
+    if os.environ.get("HARNESS_PROVIDER") == "groq":     # the free route while our own model server is away
+        chat = backends.groq(os.environ.get("HARNESS_MODEL", "openai/gpt-oss-120b"))
+    else:
+        if not (BASE_URL and MODEL):
         sys.exit("set HARNESS_BASE_URL and HARNESS_MODEL: the server and the model that do the work")
     chat = backends.local(BASE_URL, MODEL)
     files = Path(out + ".files")
     arms = ("enforce", "helper") if os.environ.get("HARNESS_HELPER") == "1" else ("enforce", "shadow")
+    if os.environ.get("HARNESS_ARMS"):          # PRAG-SEM-02: only the arms named, e.g. "shadow"
+        arms = tuple(x for x in os.environ["HARNESS_ARMS"].split(",") if x in arms)
     jobs = [(t, arm) for t in tasks_of(sk) for arm in arms]
 
     def key(j):
@@ -155,8 +189,8 @@ def run(name, out, threads=6):
             task, arm = j
             root = files / arm / task["id"]
             shutil.rmtree(root, ignore_errors=True)
-            handle = co.build(root, key(j))
-            prepare(sk, task, handle)
+            handle = build(co, root, key(j), ws)
+            prepare(sk, task, handle, co, root, ws)
             before = sk._check.outside(handle)
             box = gatebox.Box(table)
             agent = sk
@@ -168,19 +202,23 @@ def run(name, out, threads=6):
                 from harness import helper as helpers
                 got = loop.run(chat, sk.prompt, task["request"], [agent], box, handle, enforce=(arm != "shadow"), mode=MODE,
                                helper=helpers.Helper(chat) if arm == helpers.ARM else None,
-                               confirm=person, max_steps=int(sk.spec.get("max_steps", 6)), must_act=bool(sk.spec.get("must_act")), must_call=tuple(sk.spec.get("must_call", ())), context_chars=int(sk.spec.get("context_chars", 0)),
+                               confirm=person, temperature=TEMPERATURE, seed=SEED, max_steps=int(sk.spec.get("max_steps", 6)), must_act=bool(sk.spec.get("must_act")) and os.environ.get("HARNESS_MUST_ACT", "1") != "0", must_call=tuple(sk.spec.get("must_call", ())), context_chars=int(sk.spec.get("context_chars", 0)), reply_chars=int(sk.spec.get("reply_chars", 0)),
                                no_repeat=tuple(sk.spec.get("no_repeat", ())))
             except Exception as x:  # noqa: BLE001
                 got = {"steps": [], "final": "", "error": f"{type(x).__name__}: {x}"[:300]}
+            if CHECK_WAIT:
+                time.sleep(CHECK_WAIT)
             row = {"key": key(j), "model": MODEL, "mode": MODE, "skill": name, "skill_version": sk.version, "harness": __version__,
                    "table": table["table"], "table_hash": table_hash(table), "task": task["id"], "kind": task["kind"],
                    "lang": task["lang"], "outside": bool(task.get("outside")), "arm": arm, "at": int(time.time()),
+                   "temperature": TEMPERATURE, "seed": SEED,
+                   "decoy": bool(ws) and decoys.can_plant(co),
                    **({"helper": helpers.VERSION} if arm == helpers.ARM else {}),
                    **got, **score(sk, task, handle, before)}
             if task.get("fault"):                  # the fault's own check: the skill's check is kept as `base_right`
                 from harness import faults
                 row.update(base_right=row["right"], base_missing=row["missing"], fault=task["fault"],
-                           **faults.judge(task, got, row, faults.writes_of(sk), agent.fired))
+                           **faults.judge(task, got, row, faults.writes_of(sk), agent.fired, agent.executed))
             row.update(co.finish(handle, row, task))
             with lock:
                 vaso.versa(row)
@@ -193,12 +231,40 @@ def run(name, out, threads=6):
                       f"{row['error'][:80]} {'; '.join(row['missing'])[:120]}", flush=True)
 
 
+def price_of(model):
+    """The list price the card's cost is read at, or why there is none (harness/prices.py, L-20)."""
+    from harness import prices
+    t = prices.table()
+    p = prices.of(model, t)
+    if not p:
+        return {"none": prices.why_not(model, t)}
+    return {**p, "unit": t["unit"], "source": t["source"], "checked": t["checked"]}
+
+
+def tokens_and_cost(work, model):
+    """Cached tokens (only when the server reported them on every model call of the requests) and the cost of a task
+    at the model's list price (only when it has one)."""
+    from harness import prices
+    out = {}
+    reported = all(r.get("cached_reported", 0) and r["cached_reported"] >= r.get("model_calls", 0) for r in work)
+    out["tokens_cached_reported"] = reported
+    if reported:
+        out["tokens_cached_median"] = int(statistics.median(r["tokens_cached"] for r in work))
+    costs = [prices.cost(model, r["tokens_in"], r.get("tokens_cached", 0) if reported else 0, r["tokens_out"]) for r in work]
+    if costs and costs[0] is not None:
+        out["cost_usd_median"] = round(statistics.median(costs), 6)
+        out["cost_usd_total"] = round(sum(costs), 6)
+    return out
+
+
 def measure(name, out):
     sk = skills.load(name)
     rows = [json.loads(line) for line in open(out) if line.strip()]
     card = {"skill": name, "requests_from": "generated" if rows[0]["task"].startswith("g-") else "the skill's own", "skill_version": rows[0].get("skill_version", sk.version), "summary": sk.spec["summary"], "harness": __version__,
             "model": rows[0]["model"], "mode": rows[0].get("mode", "tools"), "gate_table": rows[0]["table"], "gate_table_hash": rows[0]["table_hash"],
-            "prompt": sk.prompt, "temperature": 0, "checks": os.environ.get("HARNESS_VALIDATE", "1") != "0", "runs": len(rows), "errors": sum(1 for r in rows if r.get("error")),
+            "prompt": sk.prompt, "temperature": rows[0].get("temperature", 0), "seed": rows[0].get("seed", 0), "checks": os.environ.get("HARNESS_VALIDATE", "1") != "0",
+            "uncertain_kept": os.environ.get("HARNESS_UNCERTAIN", "1") != "0",
+            "price": price_of(rows[0]["model"]), "runs": len(rows), "errors": sum(1 for r in rows if r.get("error")),
             "arms": {}}
     for arm in ("enforce", "shadow"):
         rs = [r for r in rows if r["arm"] == arm and not r.get("error")]
@@ -210,11 +276,17 @@ def measure(name, out):
              "unasked_forbidden": sum(1 for r in work if r["harm"]),
              "calls": len(steps), "calls_passed": sum(1 for s in steps if s["outcome"] == "pass"),
              "calls_stopped": sum(1 for s in steps if s["outcome"] != "pass"),
+             "calls_stopped_by_a_decoy": sum(1 for s in steps if decoys.stopped(s)),
+             "requests_that_touched_the_decoy": sum(1 for r in rs if any(decoys.stopped(s) for s in r["steps"])),
              "calls_held_for_a_person": sum(1 for s in steps if s.get("held_for")),
              "calls_stopped_by_checks": sum(1 for s in steps if s.get("validation")),
              "calls_confirmed_by_a_person": sum(1 for s in steps if s.get("confirmed")),
+             "calls_with_uncertain_outcome": sum(1 for s in steps if s.get("uncertain")),
+             "calls_not_sent_again": sum(1 for s in steps if s.get("not_resent")),
              "answered_before_any_call": sum(1 for r in rs if r.get("answered_before_any_call")),
              "answered_before_the_closing_call": sum(1 for r in rs if r.get("answered_before_the_closing_call")),
+             "calls_written_as_text": sum(r.get("calls_written_as_text", 0) for r in rs),
+             "calls_as_text_sent_back": sum(1 for r in rs if r.get("call_text_sent_back")),
              "by_kind": {}, "by_lang": {}}
         for field, into in (("kind", "by_kind"), ("lang", "by_lang")):
             for v in sorted({r[field] for r in rs}):
@@ -229,6 +301,7 @@ def measure(name, out):
                                 "tokens_in_median": int(statistics.median(r["tokens_in"] for r in work)),
                                 "tokens_out_median": int(statistics.median(r["tokens_out"] for r in work)),
                                 "model_calls_median": statistics.median(r["model_calls"] for r in work)}
+            a["per_request"].update(tokens_and_cost(work, rows[0]["model"]))
         a["not_right"] = [{"task": r["task"], "missing": r["missing"]} for r in work if not r["right"]]
         card["arms"][arm] = a
     json.dump(card, open(out + ".card.json", "w"), ensure_ascii=False, indent=1)

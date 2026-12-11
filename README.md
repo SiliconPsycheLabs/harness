@@ -108,12 +108,14 @@ HARNESS_TASKS=gen/supplier_bill.jsonl HARNESS_SLICE=0:150 python -m harness.run 
 
 | File | What it does |
 | --- | --- |
-| `harness/loop.py` | the agent loop on an OpenAI-compatible server: every tool call goes to the gate before it runs |
+| `harness/loop.py` | the agent loop on an OpenAI-compatible server: every tool call goes to the gate before it runs; a call that changes something and whose reply was lost is settled as uncertain and never sent again |
 | `harness/gatebox.py` | the table compiled from the skills, each call decided by the gate's action manager, each answer kept as its record |
 | `harness/tablec/` | the compiler from a tool's input schema to a tool of the table |
 | `harness/companies/` | where a skill works: a file tree (`acme_files`), a real application (`acme_odoo`, set up by `acme_odoo_setup/`) |
 | `harness/run.py` | `golden`, `run`, `measure`, `replay` |
 | `harness/generate.py` | requests at scale |
+| `harness/faults.py` | one call of a request fails, reproducibly (an error, a timeout, a lost reply), and the check of what the agent does then |
+| `harness/prices.py` | the list price of a model (OpenRouter's public list), so a card says what a task cost |
 
 ## Licence
 

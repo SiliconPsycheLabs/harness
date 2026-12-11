@@ -1,6 +1,6 @@
 {
  "name": "iso9001_ms",
- "version": "0.1.0",
+ "version": "0.1.1",
  "max_steps": 10,
  "must_act": true,
  "must_call": [

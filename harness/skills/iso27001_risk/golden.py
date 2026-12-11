@@ -1,7 +1,9 @@
 """The calls of a correct agent in round 4: the Statement of Applicability, the audit programme and the risk treatment plan go through their own tools; the other
 sheets are written as before. The check (`check.py`) is unchanged: it reads the written sheet. `CHECK` is set by the loader."""
-from harness.companies import acme_isms as P
+from harness.companies import isms
 from harness.companies import isms_data as D
+
+P = isms.profile()
 
 CHECK = None
 

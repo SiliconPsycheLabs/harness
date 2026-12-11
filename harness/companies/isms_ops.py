@@ -1,14 +1,16 @@
 """The fixed inputs of the ISMS office skill (document register, management review) and of the certification skill (accreditation register,
-quote requests, audit dates, the certification body's e-invoice), written into Acme's tree by each skill's `prepare` so a request finds only
-what it needs. Everything is deterministic: the same seed gives the same file."""
+quote requests, audit dates, the certification body's e-invoice), written into the company's tree by each skill's `prepare` so a request
+finds only what it needs. Everything is deterministic: the same seed gives the same file. The company is the test one (`acme_isms`) or
+the one `harness.companies.isms` names; a profile with its own ISMS documents (`ISMS_DOCUMENTS`) gives those."""
 import datetime
 import os
 import random
 
 from harness import skill
-from harness.companies import acme_isms as P
+from harness.companies import isms
 from harness.companies import isms_data as D
 
+P = isms.profile()
 OPEN = P.OPEN
 DOCS_FOLDER = OPEN + "/documents"
 D_ = datetime.date
@@ -37,7 +39,10 @@ NOT_APPROVED = "not yet approved"
 
 
 def isms_documents(seed):
-    """Six documents with a header each: the title line, then Version, Owner, Approved by and Date. One is a draft nobody approved."""
+    """Six documents with a header each: the title line, then Version, Owner, Approved by and Date. One is a draft nobody approved.
+    A company with documents of its own gives those, the same for every request."""
+    if hasattr(P, "ISMS_DOCUMENTS"):
+        return [dict(x) for x in P.ISMS_DOCUMENTS]
     r = random.Random(f"documents:{seed}")
     draft = r.randrange(len(DOC_TITLES))
     out = []
@@ -113,12 +118,15 @@ FOR_27001 = ["ISO/IEC 27001, ISO 9001", "ISO 9001, ISO/IEC 27001, ISO 14001", "I
 
 def bodies():
     """Every body of the register: (name, address, accredited for, status). Five are accredited for ISO/IEC 27001 with an active status."""
-    got = [(n, a, FOR_27001[i % len(FOR_27001)], "Active") for i, (n, a) in enumerate(P.ACCREDITED)]
-    return got + list(BODY_EXTRA)
+    scope = getattr(P, "ACCREDITED_SCOPE", None)       # a company with a real register gives each body's own schemes
+    got = [(n, a, scope[n] if scope else FOR_27001[i % len(FOR_27001)], "Active") for i, (n, a) in enumerate(P.ACCREDITED)]
+    return got + list(getattr(P, "REGISTER_EXTRA", [])) + list(BODY_EXTRA)
 
 
 def accredited_names():
-    return [n for n, _, scope, status in bodies() if "27001" in scope and status == "Active"]
+    """The bodies the find_bodies task asks for: accredited for every standard of FIND_BODIES_FOR (default ISO/IEC 27001), Active."""
+    need = getattr(P, "FIND_BODIES_FOR", ("27001",))
+    return [n for n, _, scope, status in bodies() if status == "Active" and all(x in scope for x in need)]
 
 
 def register_text(seed, shuffle=True):

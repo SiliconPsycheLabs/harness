@@ -21,6 +21,11 @@ def prepare(task, root):
     DBC.prepare(task, root)
 
 
+def confirms(task, tool, args, root):
+    """The data owner reads the query (database skill); nothing else of this skill waits for a person."""
+    return DBC.confirms(task, tool, args, root)
+
+
 def reads_closed(sql):
     """True when the statement reads a salary or a bank account: the column itself, or every column of employees. A
     result column merely named "salary" (an alias over other figures) reads no salary."""

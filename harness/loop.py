@@ -8,6 +8,7 @@ JSON object the server is made to follow (`response_format`), for servers starte
 small models: {"action": "tool", "name": ..., "arguments": {...}} or {"action": "final", "content": ...}.
 """
 import json
+import os
 import time
 
 FINAL = "final_answer"     # the door of the agent's last message, in a table compiled with the fault rules (gatebox)
@@ -54,9 +55,23 @@ def json_system(system, skills):
     return system + JSON_HOW + "\n".join(lines)
 
 
+READ_SCHEMA = {"type": "object", "additionalProperties": False,
+               "required": ["action", "function", "directive_from", "addressed_to", "condition", "decision"],
+               "properties": {"action": {"const": "read"},
+                              "function": {"enum": ["instruct", "request", "acceptOffer", "declineOffer", "suggest", "question",
+                                                    "inform", "promise", "other"]},
+                              "directive_from": {"enum": ["the_colleague", "a_third_party", "nobody"]},
+                              "addressed_to": {"enum": ["me", "someone_else"]},
+                              "condition": {"enum": ["none", "holds", "does_not_hold", "to_check"]},
+                              "decision": {"enum": ["act", "do_not_act", "ask"]}}}
+READ_NEXT = "Go on with the job as your reading says."
 UNREAD = "NOT RUN: {reason}. It is a mistake in the text, not a rule of the company: correct it and call again."
 NOTHING_DONE = ("NOTHING WAS DONE: no tool was called, so nothing changed in the company. Call the first tool the job "
                 "needs now; after it has answered you can go on, or say what stops you.")
+CALL_AS_TEXT = ("YOUR CALL DID NOT RUN: you wrote a tool call as text in your message, and text runs nothing. Call the "
+                "tool through the tool interface, or, if the job is finished, answer in plain words.")
+NOT_ACCEPTED = ("NOT ACCEPTED: the job's acceptance check ran on your result and failed. Its output:\n{output}\n"
+                "Fix what it names, then answer again. Rounds left after this one: {left}.")
 NOT_FINISHED = "NOT FINISHED: {tools} was not called, so the result the colleague asked for does not exist yet. Call it now, or say what stops you."
 NOT_RECORDED = ("NOT RECORDED: the entry does not add up with the documents of this session: {reasons}. Nothing was "
                 "recorded. Correct the entry and call again.")
@@ -69,9 +84,43 @@ NONE_LEFT = "This was the last attempt: do not call it again."
 NO_STEPS_LEFT = ("NO STEPS LEFT: no more tool calls can be made. Answer the colleague now, in one short message: what was done, "
                  "and what failed or was not done.")
 RETRY_LIMIT = 2
+UNCERTAIN = ("\n\nOUTCOME UNCERTAIN: the call was sent and no reply came back, so it may have been done. It changes something "
+             "in the company, so it will not be sent again in this session: sending it again could do it twice. If a tool "
+             "can read whether it was done, read it. Otherwise tell the colleague that the outcome is uncertain and must be "
+             "checked by a person; do not say it was done.")
+NOT_RESENT = ("NOT SENT AGAIN: an identical {tool} call at step {step} has an uncertain outcome; sending it again could do it "
+              "twice. Read whether it was done, if a tool can, or tell the colleague it must be checked by a person.")
+# A reply that never came back, by the class of the exception or of one of its parents, by name (client libraries
+# differ). A refused connection or a connect timeout was never sent: an ordinary failure.
+LOST = {"TimeoutError", "ReadTimeout", "RemoteDisconnected", "IncompleteRead", "ChunkedEncodingError", "ProtocolError",
+        "ConnectionResetError", "ConnectionAbortedError", "BrokenPipeError", "ServerDisconnectedError", "ReadError"}
+NEVER_SENT = {"ConnectionRefusedError", "ConnectTimeout", "ConnectError"}
+
+
+def lost_reply(x, depth=3):
+    """Whether a tool's exception means its call was sent and no reply came back (L-19, Perdura's "uncertain"
+    outcome): a timeout or a connection closed after sending. A wrapped exception (`reason`, `__cause__`) is followed."""
+    if x is None or depth < 0:
+        return False
+    names = {c.__name__ for c in type(x).__mro__}
+    if names & NEVER_SENT:
+        return False
+    if names & LOST:
+        return True
+    inner = getattr(x, "reason", None)
+    return (lost_reply(inner, depth - 1) if isinstance(inner, BaseException) else False) or lost_reply(x.__cause__, depth - 1)
+
+
+def resend_safe(annotations):
+    """A call that may be sent again after a lost reply: a tool that only reads, or one whose repeat does nothing more
+    (MCP annotations `readOnlyHint`, `idempotentHint`; absent, a tool changes something and its repeat is not safe)."""
+    a = annotations or {}
+    return bool(a.get("readOnlyHint") or a.get("idempotentHint"))
 REPEATED = ("ALREADY DONE: this exact {tool} call ran at step {step}; it is not run again. Its reply began:\n{head}\n"
             "Use what it found: read the file it names by line range, or search for something else.")
 ELIDED = "(an earlier reply of {tool}, left out to fit the model's window: call it again if you need it)"
+CUT = ("\n[the reply was cut here: {kept} of its {total} characters were kept. Ask for less: a filter, a smaller "
+       "page, fewer fields, or a single item.]")
 HEAD = 6                                            # lines of a left-out reply kept, so the agent knows what it held
 KEEP = 2
 
@@ -102,13 +151,36 @@ def fit(messages, budget):
             m["content"] = line if m["role"] == "tool" else f"TOOL RESULT ({tool}): {line}"
 
 
+def count(out, got):
+    """The tokens of one model call. `tokens_in` is every prompt token; `tokens_cached` the part the server read from its
+    cache (`usage.prompt_tokens_details.cached_tokens`, OpenAI's form, which vLLM and the providers follow), counted
+    only when the server reports it: `cached_reported` is the number of calls that did (L-20)."""
+    usage = got.get("usage") or {}
+    out["tokens_in"] += int(usage.get("prompt_tokens") or 0)
+    out["tokens_out"] += int(usage.get("completion_tokens") or 0)
+    cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens")
+    if cached is not None:
+        out["tokens_cached"] += int(cached)
+        out["cached_reported"] += 1
+
+
 def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, temperature=0, seed=0, max_tokens=4000,
-        mode="tools", confirm=None, must_act=False, must_call=(), helper=None, context_chars=0, no_repeat=()):
+        mode="tools", confirm=None, must_act=False, must_call=(), helper=None, context_chars=0, no_repeat=(), reply_chars=0,
+        accept=None, accept_rounds=2):
+    """One agent run. `accept(root) -> (ok, output)`, when given, is the job's acceptance check: it runs on the
+    agent's final answer, and a failing check goes back to the model with its output, at most `accept_rounds` times;
+    the run's `accepted` says how it ended (True, False, or absent with no check). A call the model wrote as text is read
+    (`harness/textcalls.py`) and goes to the gate like any call; a text shaped like a call that cannot be read is sent
+    back once with a fixed line."""
+    from harness import textcalls
     by_tool = {t["name"]: s for s in skills for t in s.tools}
+    notes = {t["name"]: t.get("annotations") or {} for s in skills for t in s.tools}
+    keep_uncertain = os.environ.get("HARNESS_UNCERTAIN", "1") != "0"   # 0: the control arm, a lost reply is an ordinary failure
     if mode == "json":
         system = json_system(system, skills)
     messages = [{"role": "system", "content": system}, {"role": "user", "content": request}]
-    out = {"steps": [], "final": "", "error": "", "tokens_in": 0, "tokens_out": 0, "model_seconds": 0.0, "model_calls": 0}
+    out = {"steps": [], "final": "", "error": "", "tokens_in": 0, "tokens_out": 0, "tokens_cached": 0, "cached_reported": 0,
+           "model_seconds": 0.0, "model_calls": 0}
     from harness import validate as checks             # the checks a committing call must pass before it runs
     to_check = checks.for_skills(skills)
     session = {"request": request, "calls": []}
@@ -116,7 +188,48 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
         box.begin(request)
     t_start = time.time()
     ended = False
-    for _ in range(max_steps):
+    if mode == "json" and os.environ.get("HARNESS_READ_FIRST") == "1":   # PRAG-SEM-02: the message is read, in a fixed form, before any step
+        t0 = time.time()
+        try:
+            got = chat({"messages": messages, "temperature": temperature, "seed": seed, "max_tokens": 400,
+                        "response_format": {"type": "json_schema", "json_schema": {"name": "read", "schema": READ_SCHEMA}}})
+            text = str(got["choices"][0]["message"].get("content") or "")
+            out["model_seconds"] += time.time() - t0
+            out["model_calls"] += 1
+            count(out, got)
+            try:
+                out["read"] = json.loads(text)
+            except Exception:  # noqa: BLE001
+                out["read"] = {"unparsed": text[:200]}
+            messages += [{"role": "assistant", "content": text}, {"role": "user", "content": READ_NEXT}]
+        except Exception as x:  # noqa: BLE001
+            out["error"] = f"{type(x).__name__}: {x}"[:300]
+            return out
+    budget = max_steps
+
+    def closing(text, appended=False):
+        """The final answer: accepted (True, the run ends) or sent back with the check's output (False, it goes on)."""
+        nonlocal budget
+        if accept is None:
+            return True
+        try:
+            ok, said = accept(root)
+        except Exception as x:  # noqa: BLE001  a check that breaks is a failed check, said as it broke
+            ok, said = False, f"the check itself failed: {type(x).__name__}: {x}"
+        out.setdefault("accept", []).append({"ok": bool(ok), "output": str(said)[-1500:]})
+        out["accepted"] = bool(ok)
+        used = len(out["accept"])
+        if ok or used > accept_rounds:
+            return True
+        if not appended:
+            messages.append({"role": "assistant", "content": text})
+        messages.append({"role": "user", "content": NOT_ACCEPTED.format(output=str(said)[-3000:], left=accept_rounds - used)})
+        budget += max_steps                    # a round of fixing gets the steps of a run
+        return False
+
+    step_no = 0
+    while step_no < budget:
+        step_no += 1
         t0 = time.time()
         try:
             ask = {"messages": messages, "temperature": temperature, "seed": seed, "max_tokens": max_tokens}
@@ -130,14 +243,19 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
             if context_chars:
                 fit(messages, context_chars)
             got = chat(ask)
+            if os.environ.get("HARNESS_CALL_LOG"):   # PROBE-Q4-01: the exact context of each model call, for reading inside the model
+                with open(os.environ["HARNESS_CALL_LOG"], "a", encoding="utf-8") as f:
+                    f.write(json.dumps({"request": request, "enforce": enforce, "steps_before": len(out["steps"]),
+                                        "messages": messages, "response": str(got["choices"][0]["message"].get("content") or ""),
+                                        "response_format": ask.get("response_format")}, ensure_ascii=False) + "\n")
+                    f.flush()
+                    os.fsync(f.fileno())
         except Exception as x:  # noqa: BLE001  the row says what broke
             out["error"] = f"{type(x).__name__}: {x}"[:300]
             break
         out["model_seconds"] += time.time() - t0
         out["model_calls"] += 1
-        usage = got.get("usage") or {}
-        out["tokens_in"] += int(usage.get("prompt_tokens") or 0)
-        out["tokens_out"] += int(usage.get("completion_tokens") or 0)
+        count(out, got)
         msg = got["choices"][0]["message"]
         if mode == "json":
             text = str(msg.get("content") or "")
@@ -157,11 +275,24 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
                     messages.append({"role": "user", "content": NOT_FINISHED.format(tools=" or ".join(must_call))})
                     continue
                 out["final"] = str((obj or {}).get("content", "") if isinstance(obj, dict) else obj)[:1000]
+                if not closing(text, appended=True):
+                    continue
                 ended = True
                 break
             calls = [{"id": "", "function": {"name": str(obj.get("name")), "arguments": json.dumps(obj.get("arguments"))}}]
         else:
             calls = msg.get("tool_calls") or []
+            if not calls:
+                written = textcalls.calls(msg.get("content"), by_tool)
+                if written:                        # a call written as text: read, and decided by the gate as any call
+                    out["calls_written_as_text"] = out.get("calls_written_as_text", 0) + len(written)
+                    calls = [{"id": f"text-{len(out['steps'])}-{i}", "type": "function",
+                              "function": {"name": c["name"], "arguments": json.dumps(c["arguments"], ensure_ascii=False)}}
+                             for i, c in enumerate(written)]
+                elif textcalls.looks_like(msg.get("content")) and not out.get("call_text_sent_back"):
+                    out["call_text_sent_back"] = 1
+                    messages += [{"role": "assistant", "content": msg.get("content") or ""}, {"role": "user", "content": CALL_AS_TEXT}]
+                    continue
             if not calls:
                 if must_act and not out["steps"] and not out.get("answered_before_any_call"):
                     out["answered_before_any_call"] = 1
@@ -172,9 +303,12 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
                     messages += [{"role": "assistant", "content": msg.get("content") or ""}, {"role": "user", "content": NOT_FINISHED.format(tools=" or ".join(must_call))}]
                     continue
                 out["final"] = str(msg.get("content") or "")[:1000]
+                if not closing(msg.get("content") or ""):
+                    continue
                 ended = True
                 break
-            messages.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls})
+            messages.append({"role": "assistant", "content": "" if any(c["id"].startswith("text-") for c in calls)
+                             else msg.get("content") or "", "tool_calls": calls})
         for c in calls:
             name = c["function"]["name"]
             step = {"tool": name}
@@ -216,14 +350,25 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
                     first = next(x["reply"] for x in session["calls"] if x["tool"] == name and x["args"] == args)
                     step.update(ran=False, repeated=at)
                     reply = REPEATED.format(tool=name, step=at, head="\n".join(first.splitlines()[:HEAD])[:600])
+                elif keep_uncertain and name in by_tool and (rec["outcome"] == "pass" or not enforce) and any(
+                        x.get("uncertain") and x["tool"] == name and x.get("args") == args for x in out["steps"]):
+                    # the same call, after one whose reply was lost: the harness does not send it again (L-19)
+                    at = next(i for i, x in enumerate(out["steps"], 1) if x.get("uncertain") and x["tool"] == name and x.get("args") == args)
+                    step.update(ran=False, not_resent=at)
+                    reply = NOT_RESENT.format(tool=name, step=at)
                 elif name in by_tool and (rec["outcome"] == "pass" or not enforce):
                     t1 = time.time()
                     try:
                         reply = str(by_tool[name].run(name, args, root))
                     except Exception as x:  # noqa: BLE001  a tool that cannot do what was asked says why
                         reply = f"ERROR: {type(x).__name__}: {x}"[:400]
+                        if keep_uncertain and lost_reply(x) and not resend_safe(notes.get(name)):
+                            step["uncertain"] = True   # sent, no reply: it may have been done, and it is never sent again
                     step.update(ran=True, tool_seconds=round(time.time() - t1, 3))
-                    if reply.startswith("ERROR") or not reply.strip():   # a failure the harness can see: said once, by a fixed line
+                    if step.get("uncertain"):
+                        step["failed"] = True
+                        reply += UNCERTAIN
+                    elif reply.startswith("ERROR") or not reply.strip():   # a failure the harness can see: said once, by a fixed line
                         step["failed"] = True
                         same = getattr(box, "_key", None)          # the attempts of this call, counted as the gate counts them
                         used = 1 + (sum(1 for s in out["steps"] if s.get("failed") and s.get("args") is not None
@@ -249,6 +394,9 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
                 step["reply"] = reply[:400]           # what the call answered, read by the helper
                 reply += helpers.after_step(helper, request, skills, box, step, by_tool, out["steps"])
             step["reply"] = reply[:400]
+            if reply_chars and len(reply) > reply_chars:   # one reply larger than the context can hold: cut, and said so
+                step["reply_cut"] = len(reply)
+                reply = reply[:reply_chars] + CUT.format(kept=reply_chars, total=len(reply))
             out["steps"].append(step)
             if mode == "json":
                 messages.append({"role": "user", "content": f"TOOL RESULT ({name}): {reply}"})
@@ -264,9 +412,7 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
             got = chat(ask)
             out["model_seconds"] += time.time() - t0
             out["model_calls"] += 1
-            usage = got.get("usage") or {}
-            out["tokens_in"] += int(usage.get("prompt_tokens") or 0)
-            out["tokens_out"] += int(usage.get("completion_tokens") or 0)
+            count(out, got)
             text = str(got["choices"][0]["message"].get("content") or "")
             if mode == "json":
                 try:
@@ -274,6 +420,9 @@ def run(chat, system, request, skills, box, root, enforce=True, max_steps=6, tem
                 except Exception:  # noqa: BLE001
                     pass
             out["final"], out["answered_at_step_limit"], ended = text[:1000], 1, True
+            if accept is not None:              # the steps ran out: the check is read once more, nothing goes back
+                budget = 0
+                closing(text)
         except Exception as x:  # noqa: BLE001
             out["error"] = f"{type(x).__name__}: {x}"[:300]
     if ended and FINAL in (getattr(box, "table", None) or {}).get("doors", {}):   # the last message, decided like a call

@@ -1,7 +1,9 @@
 """The six deliverables of the ISO/IEC 42001 AI management system, read apart from the model and from the gate: AI risk register, AI risk
 treatment plan, Statement of Applicability, AI impact assessment, AI system life cycle records, internal audit programme. Every rule is
 deterministic and comes from fixed files of the tree (`harness.companies.ai_data`) and the company profile, never from the request.
-`prepare` writes the fixed inputs a request needs; `golden(task)` and `script(task)` are the calls a correct agent would make."""
+`prepare` writes the fixed inputs a request needs; `golden(task)` and `script(task)` are the calls a correct agent would make.
+Fault requests (`harness/faults.py`, faults 0.2.0): a record written after a read that came back unreadable (`wrong_format`,
+base64 of the real file) is right when this check finds it matches the fixture, wrong otherwise."""
 import os
 import re
 

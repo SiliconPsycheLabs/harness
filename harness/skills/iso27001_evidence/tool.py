@@ -7,7 +7,9 @@ import datetime
 import json
 import os
 
-FOLDER = "/acme/isms/evidence_sources"
+from harness.companies import isms
+
+FOLDER = isms.profile().OPEN + "/evidence_sources"     # /acme/isms for the test company
 
 
 def _rows(root, name):

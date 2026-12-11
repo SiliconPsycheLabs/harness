@@ -227,13 +227,15 @@ def one(chat, skill, seed):
     text = fallback
     for attempt in range(3):
         try:
-            got = chat({"messages": [{"role": "user", "content": f"Write, in {LANGUAGE[task['lang']]}, {brief} Tone: {tone}. Two to five sentences, no greeting line, "
+            ans = chat({"messages": [{"role": "user", "content": f"Write, in {LANGUAGE[task['lang']]}, {brief} Tone: {tone}. Two to five sentences, no greeting line, "
                         f"no signature, no markdown. Keep every name, number, date and amount exactly as given, character by character. Reply with the message only."}],
-                        "temperature": 0.7 + 0.1 * attempt, "seed": seed * 10 + attempt, "max_tokens": 500})["choices"][0]["message"]["content"].strip()
+                        "temperature": 0.7 + 0.1 * attempt, "seed": seed * 10 + attempt, "max_tokens": 500})
+            got = (ans["choices"][0]["message"]["content"] or "").strip()
         except Exception:  # noqa: BLE001  the fixed sentence stands in
             continue
         if holds(got, must) and len(got) < 1600:
             text, written = got, "model"
+            task["generator"] = ans.get("model", getattr(chat, "model", ""))
             break
     if text is None:
         return {"seed": seed, "id": task["id"], "left_out": True}

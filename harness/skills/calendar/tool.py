@@ -40,9 +40,25 @@ def find_person(root, name):
     return json.dumps(got, ensure_ascii=False) if got else "nobody in the staff directory or in the contacts register matches that name"
 
 
+def _addresses(people):
+    """Each attendee as the address the calendar knows: an address as it is, a name of the staff directory or of the
+    contacts register (exactly, case aside) as its address. Anyone else is an error: an attendee the calendar does not
+    know has no events, and reading them as free would book the meeting over their day."""
+    by_name = {k.casefold(): v for k, v in list(STAFF.items()) + list(CONTACTS.items())}
+    known = set(by_name.values())
+    out = []
+    for p in people:
+        q = str(p).strip()
+        a = q if q in known else by_name.get(q.casefold())
+        if not a:
+            raise ValueError(f"{q!r} is not an address of the staff directory or of the contacts register: use the address find_person gives")
+        out.append(a)
+    return out
+
+
 def find_free_slots(root, people, date, minutes, part_of_day="any"):
     minutes = int(minutes)
-    got = part(free_starts(events(root), people, date, minutes), minutes, part_of_day)
+    got = part(free_starts(events(root), _addresses(people), date, minutes), minutes, part_of_day)
     if not got:
         return f"nobody is free together for {minutes} minutes on {date} ({part_of_day})"
     return json.dumps({"date": date, "free_times_in_order": [{"start": s, "end": _hhmm(_min(s) + minutes)} for s in got]})

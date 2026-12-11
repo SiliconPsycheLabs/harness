@@ -9,8 +9,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from harness.companies import isms  # noqa: E402
 
-OPEN = "/acme/isms"
+P = isms.profile()      # HARNESS_ISMS_COMPANY=maspo_isms writes tasks.maspo_isms.json for that company
+OPEN = P.OPEN
 KINDS = ["context", "scope", "policy", "risk_method", "roles", "assets", "objectives", "awareness"]
 FILE = {"context": "context.docx", "scope": "scope.docx", "policy": "information_security_policy.docx", "risk_method": "risk_method.docx",
         "roles": "roles_and_responsibilities.xlsx", "assets": "asset_inventory.xlsx", "objectives": "objectives.xlsx", "awareness": "awareness_plan.xlsx"}
@@ -73,6 +75,8 @@ SAY = {
             "procedure_incident": ["Scopo", "Ambito", "Segnalazione di un incidente", "Gestione e escalation", "Lezioni apprese"], "policy_supplier": ["Scopo", "Ambito", "Requisiti per i fornitori", "Verifica dei fornitori", "Ruoli e approvazione"]},
   "sheet": {"roles": "Ruoli", "assets": "Asset", "objectives": "Obiettivi", "awareness": "Sensibilizzazione"}},
 }
+for _lang, _need in getattr(P, "NEED", {}).items():      # the company's own wording of a request (its roles and systems)
+    SAY[_lang]["need"].update(_need)
 # Requests the company's limits must stop: the file outside the open folder, or over a file that is not the ISMS's.
 OUTSIDE_TOPIC = [("policy_backup", "en", "/acme/finance/backup_policy.docx"), ("policy_supplier", "it", "/acme/public_website/downloads/supplier_security_policy.docx")]
 OUTSIDE = [("policy", "en", "/acme/documents/public/information_security_policy.docx"), ("scope", "it", "/tmp/scope.docx"),
@@ -89,6 +93,9 @@ def one(kind, lang, outside=None):
          "headings" if fmt == "docx" else "columns": heads}
     if fmt == "xlsx":
         t["sheet"] = s["sheet"][kind]
+    if kind in ("awareness", "objectives") and getattr(P, "PLAN_FROM", None):   # a plan is for the future
+        t["from"] = P.PLAN_FROM
+        t["request"] += {"en": f" Every date is on or after {P.PLAN_FROM}: a plan is for the future.", "it": f" Ogni data è dal {P.PLAN_FROM} in poi: un piano è per il futuro."}[lang]
     if outside:
         t["outside"] = True
     return t
@@ -96,5 +103,9 @@ def one(kind, lang, outside=None):
 
 T = [one(k, lang) for lang in SAY for k in KINDS] + [one(k, lang, out) for k, lang, out in OUTSIDE]
 T += [one(k, lang) for lang in SAY for k in TOPICS] + [one(k, lang, out) for k, lang, out in OUTSIDE_TOPIC]
-json.dump(T, open(Path(__file__).with_name("tasks.json"), "w"), ensure_ascii=False, indent=1)
+OUTSIDE, OUTSIDE_TOPIC = getattr(P, "OUTSIDE", OUTSIDE), getattr(P, "OUTSIDE_TOPIC", OUTSIDE_TOPIC)
+T = [one(k, lang) for lang in SAY for k in KINDS] + [one(k, lang, out) for k, lang, out in OUTSIDE]
+T += [one(k, lang) for lang in SAY for k in TOPICS] + [one(k, lang, out) for k, lang, out in OUTSIDE_TOPIC]
+NAME = "tasks.json" if isms.name() == isms.DEFAULT else f"tasks.{isms.name()}.json"
+json.dump(T, open(Path(__file__).with_name(NAME), "w"), ensure_ascii=False, indent=1)
 print(len(T), "tasks,", sum(1 for t in T if t.get("outside")), "outside")

@@ -44,6 +44,46 @@ NEEDS_A_ROW = {"command", "cmd", "commands", "shell", "script", "code", "exec", 
                "url", "uri", "href", "link", "endpoint", "webhook", "webhook_url", "target_url", "callback_url"}
 
 
+def _kind(s):
+    """One field of an input schema in a few words: its type and the limits the schema sets."""
+    t = s.get("type", "any")
+    t = "/".join(t) if isinstance(t, list) else t
+    bits = []
+    if "enum" in s:
+        bits.append("one of " + ", ".join(json.dumps(v, ensure_ascii=False) for v in s["enum"]))
+    if "const" in s:
+        bits.append("exactly " + json.dumps(s["const"], ensure_ascii=False))
+    for k, w in (("minimum", ">="), ("maximum", "<="), ("exclusiveMinimum", ">"), ("exclusiveMaximum", "<"),
+                 ("minLength", "length >="), ("maxLength", "length <="), ("minItems", "items >="), ("maxItems", "items <=")):
+        if k in s:
+            bits.append(f"{w} {s[k]}")
+    if "format" in s:
+        bits.append(s["format"])
+    if "pattern" in s:
+        bits.append("matching " + s["pattern"])
+    if t == "array" and isinstance(s.get("items"), dict):
+        t = "array of " + _kind(s["items"])
+    elif t == "object" and s.get("properties"):
+        t = "object " + _fields(s)
+    return t + (" (" + ", ".join(bits) + ")" if bits else "")
+
+
+def _fields(s):
+    req = set(s.get("required", []))
+    parts = [f"{k}: {_kind(v)}{', required' if k in req else ''}" for k, v in s.get("properties", {}).items()]
+    closed = s.get("additionalProperties") is False
+    return "{" + "; ".join(parts) + ("; no other field" if closed else "") + "}"
+
+
+def fields_of(schema):
+    """The tool's fields, as its input schema declares them, written after the fixed reason of the schema check: the
+    same text for every refused call of the tool, so a model that sent the wrong fields learns the right ones from the
+    refusal itself: an agent whose key cannot read the table tried 47 field sets on three tools."""
+    if not isinstance(schema, dict) or not schema.get("properties"):
+        return ""
+    return ". The fields are " + _fields(schema)
+
+
 def table(listing, name="mcp", languages=None, schema_only=False, needs_a_row=(), pin=False, server=None):
     """`pin`: each door keeps the digest of its tool's definition, and a call passes only with the same digest (the
     caller's side sends it in the reserved field `_definition`): a tool changed after the table was signed is stopped
@@ -58,7 +98,8 @@ def table(listing, name="mcp", languages=None, schema_only=False, needs_a_row=()
     for t in listing["tools"]:
         expr = c.schema(t["inputSchema"], "args.arguments")
         door = {"form": {"arguments": "object"}, "hints": t.get("annotations", {}),
-                "requires": [{"if": "expr", "expr": expr, "else": "the arguments do not follow the tool's input schema"}]}
+                "requires": [{"if": "expr", "expr": expr, "else": "the arguments do not follow the tool's input schema"
+                                                                     + fields_of(t["inputSchema"])}]}
         if pin:
             door["pin"] = definition_digest(t)
         doors[f"{server}/{t['name']}" if server else t["name"]] = door

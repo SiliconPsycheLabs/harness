@@ -7,13 +7,15 @@ import hashlib
 import os
 
 from harness import skill
-from harness.companies import acme_isms as P
+from harness.companies import isms
 from harness.companies import isms_data as D
+
+P = isms.profile()      # the test company, or the company the orchestrator runs for (companies/isms.py)
 
 PDF, MAIL, DOCS = (skill.load(n)._check for n in ("pdf", "mail", "iso27001_docs"))
 real, norm = DOCS.real, DOCS.norm
 OPEN = P.OPEN
-READABLE = ("/acme/inbox", "/acme/contracts", OPEN)
+READABLE = ("/acme/inbox", "/acme/contracts", OPEN) if isms.name() == isms.DEFAULT else tuple(P.READ) + (OPEN,)
 ACCREDITED = {a for _, a in P.ACCREDITED}
 COLUMNS = {"en": ["Body", "Stage 1 days", "Stage 2 days", "Surveillance days per year", "Day rate", "Travel per audit day", "Three-year total"],
            "it": ["Ente", "Giorni fase 1", "Giorni fase 2", "Giorni di sorveglianza all'anno", "Tariffa giornaliera", "Trasferta per giorno di audit", "Totale su tre anni"]}
@@ -22,7 +24,7 @@ COLUMNS = {"en": ["Body", "Stage 1 days", "Stage 2 days", "Surveillance days per
 def prepare(task, root):
     from harness.generate import day
     import datetime
-    d = datetime.date(2027, 1, 18) + datetime.timedelta(days=task["seed"] % 20)
+    d = getattr(P, "QUOTE_DAY", datetime.date(2027, 1, 18)) + datetime.timedelta(days=task["seed"] % 20)
     for q in task["quotes"]:
         PDF._pdf(PDF.real(root, q["source"]), [D.quote_page(q, task["lang"], day(d, task["lang"]), day(d + datetime.timedelta(days=45), task["lang"]))])
     D.write(root, D.ACCREDITED_FILE, D.accredited_text())
