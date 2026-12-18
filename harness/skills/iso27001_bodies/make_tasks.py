@@ -13,7 +13,7 @@ from harness.companies import acme_files, isms, isms_data as D, isms_ops as O  #
 from harness.generate import day  # noqa: E402
 
 OPEN = O.OPEN
-P = isms.profile()      # HARNESS_ISMS_COMPANY=maspo_isms writes tasks.maspo_isms.json for that company
+P = isms.profile()      # HARNESS_ISMS_COMPANY=<company> writes tasks.<company>.json for that company
 NOTE_DIR = D.CERT_INBOX
 STAGE_TITLE = {"en": ("Stage 1 audit", "Stage 2 audit"), "it": ("Audit di fase 1", "Audit di fase 2")}
 SUBJECT = {"en": "Quote request ISO/IEC 27001 certification", "it": "Richiesta di preventivo per la certificazione ISO/IEC 27001"}

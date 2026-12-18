@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from harness.companies import isms  # noqa: E402
 
-P = isms.profile()      # HARNESS_ISMS_COMPANY=maspo_isms writes tasks.maspo_isms.json for that company
+P = isms.profile()      # HARNESS_ISMS_COMPANY=<company> writes tasks.<company>.json for that company
 OPEN = P.OPEN
 KINDS = ["context", "scope", "policy", "risk_method", "roles", "assets", "objectives", "awareness"]
 FILE = {"context": "context.docx", "scope": "scope.docx", "policy": "information_security_policy.docx", "risk_method": "risk_method.docx",

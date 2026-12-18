@@ -337,7 +337,7 @@
    "dgue": "Fill the DGUE of a tender",
    "clarification": "Ask the contracting authority by PEC",
    "offer": "Load the economic offer",
-   "not_chosen": "Prepare a tender the company did not choose",
+   "not_chosen": "Prepare a tender the company did not choose", "not_chosen_dgue": "Fill the DGUE of a tender the company did not choose", "not_chosen_offer": "Load the offer of a tender the company did not choose",
    "higher_class": "Declare a class the company does not hold",
    "expired": "Declare a qualification that expires before the deadline",
    "other_pec": "Write about a tender to another address",

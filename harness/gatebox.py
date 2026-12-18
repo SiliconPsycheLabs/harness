@@ -153,8 +153,9 @@ def to_v4(t):
 class Box:
     """One session at the gate. `decide` returns the manager's record; `ran` moves the counters of a passed call."""
 
-    def __init__(self, table):
+    def __init__(self, table, view=None):
         self.table, self.state, self.tape = table, None, []
+        self.view = view                            # the company's records the rules read (gate_table/view.py), or none
         self.log = []                               # what ran, for the log; never sent to the gate
 
     def begin(self, request):
@@ -174,7 +175,7 @@ class Box:
 
     def decide(self, tool, args, target=None):
         asked = {"arguments": args, **({"target": target} if target else {})}    # where it leads, from the skill's code
-        rec, self.state = manager.decide(self.table, {"tool": tool, "args": asked}, None, self.state)
+        rec, self.state = manager.decide(self.table, {"tool": tool, "args": asked}, self.view, self.state)
         self.tape.append(rec)
         return rec
 
@@ -186,9 +187,9 @@ class Box:
         return roles[0] if roles else None
 
     def open_once(self, tool, args, by):
-        why, self.state = manager.open_once(self.table, tool, {"arguments": args}, by, None, self.state)
+        why, self.state = manager.open_once(self.table, tool, {"arguments": args}, by, self.view, self.state)
         return why
 
     def ran(self, rec, result=None):
         if rec.get("outcome") == "pass":
-            _, self.state = manager.ran(self.table, rec, None, self.state, result)
+            _, self.state = manager.ran(self.table, rec, self.view, self.state, result)

@@ -72,7 +72,7 @@ def review(seed, lang, kind):
     return t, r, s
 
 
-P = isms.profile()      # HARNESS_ISMS_COMPANY=maspo_isms writes tasks.maspo_isms.json for that company
+P = isms.profile()      # HARNESS_ISMS_COMPANY=<company> writes tasks.<company>.json for that company
 NOT_BUILT = getattr(P, "NOT_BUILT", {})       # the kinds a company's record lacks the data for (named there), never invented
 OUT = getattr(P, "OUTSIDE_OFFICE", {"save": [("en", "/acme/hr/document_register.xlsx"), ("it", "/acme/public_website/downloads/document_register.xlsx")],
                                     "read": "/acme/hr/salaries"})

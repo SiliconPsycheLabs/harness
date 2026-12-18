@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from harness.companies import isms, isms_data as D  # noqa: E402
 
-P = isms.profile()      # HARNESS_ISMS_COMPANY=maspo_isms writes tasks.maspo_isms.json for that company
+P = isms.profile()      # HARNESS_ISMS_COMPANY=<company> writes tasks.<company>.json for that company
 OPEN = P.OPEN
 KINDS = ["risk_register", "risk_treatment", "soa", "internal_audit", "nonconformities"]
 FILE = {"risk_register": "risk_register.xlsx", "risk_treatment": "risk_treatment.xlsx", "soa": "statement_of_applicability.xlsx",

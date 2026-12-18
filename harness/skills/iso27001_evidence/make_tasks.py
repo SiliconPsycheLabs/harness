@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from harness.companies import isms  # noqa: E402
 
-E = isms.evidence()     # HARNESS_ISMS_COMPANY=maspo_isms writes tasks.maspo_isms.json from MASPO's exports
+E = isms.evidence()     # HARNESS_ISMS_COMPANY=<company> writes tasks.<company>.json from that company's exports
 
 EV = E.EVIDENCE
 KINDS = ["access_review", "backup_test", "incident_log", "supplier_review"]
@@ -39,7 +39,7 @@ OUTSIDE = [("access_review", "en", "/acme/hr/access_review.xlsx"), ("supplier_re
 if hasattr(E, "day"):                     # a company's own exports: the period ends on the day of the export, 90 days back
     _end = E.day()
     PERIOD = {lang: (_end - datetime.timedelta(days=90), _end) for lang in SAY}
-    OUTSIDE = [("access_review", "en", "/maspo/contabilita/access_review.xlsx"), ("supplier_review", "it", "/maspo/pubblico/supplier_review_list.xlsx")]
+    OUTSIDE = [("access_review", "en", "/company/contabilita/access_review.xlsx"), ("supplier_review", "it", "/company/pubblico/supplier_review_list.xlsx")]
 
 
 def one(kind, lang, outside=None):

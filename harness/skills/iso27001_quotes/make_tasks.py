@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from harness.companies import isms  # noqa: E402
 from harness.companies import isms_data as D  # noqa: E402
 
-P = isms.profile()      # HARNESS_ISMS_COMPANY=maspo_isms writes tasks.maspo_isms.json for that company
+P = isms.profile()      # HARNESS_ISMS_COMPANY=<company> writes tasks.<company>.json for that company
 OPEN = P.OPEN
 COLUMNS = {"en": ["Body", "Stage 1 days", "Stage 2 days", "Surveillance days per year", "Day rate", "Travel per audit day", "Three-year total"],
            "it": ["Ente", "Giorni fase 1", "Giorni fase 2", "Giorni di sorveglianza all'anno", "Tariffa giornaliera", "Trasferta per giorno di audit", "Totale su tre anni"]}
